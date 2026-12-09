@@ -244,7 +244,7 @@ img.i3{mix-blend-mode:multiply;object-fit:contain;display:block}
 .wn{background:#f59e0b;color:#0a0d14;border:0;border-radius:20px;padding:7px 16px;font-weight:800;cursor:pointer}
 .wb a{color:#fbbf24;font-weight:700;font-size:14px}
 @media(max-width:520px){.wq{font-size:16.5px}}
-.pc .im img[src*="learn-"]{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.pc .im img[src*="learn-"],.pc .im img[src*="machine-"]{width:100%;height:100%;object-fit:cover;border-radius:8px}
 @media(max-width:430px){.wab b{display:none}.wab{padding:5px}}
 .sug{background:linear-gradient(120deg,#fffbeb,#fef3c7);border:1px solid #fcd34d}
 .sgh{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
@@ -463,6 +463,7 @@ footer .bot{border-top:1px solid #23406a;padding-block:16px;text-align:center;fo
 <footer>
   <div class="wrap cols">
     <div><h4>Free lessons</h4><a href="learn/how-to-read-vernier-caliper.html">How to read a vernier caliper</a><a href="learn/how-to-read-micrometer.html">How to read a micrometer</a><a href="learn/how-to-read-steel-ruler.html">How to read a steel ruler</a><a href="learn/how-to-read-dial-indicator.html">How to read a dial indicator</a><a href="learn.html">All lessons ›</a></div>
+    <div><h4>Know your machine</h4><a href="machines/lathe-machine-parts-and-functions.html">Lathe machine parts</a><a href="machines/pillar-drilling-machine-parts-and-functions.html">Pillar drill parts</a><a href="machines/milling-machine-parts-and-functions.html">Milling machine parts</a><a href="machines/hydraulic-press-parts-and-functions.html">Hydraulic press parts</a><a href="hi/machines.html" lang="hi">हिंदी में मशीनें ›</a></div>
     <div><h4>Tools, simulators, games</h4><a href="tools.html">Engineering calculators</a><a href="simulators.html">Machine simulators</a><a href="games.html">Engineering games</a><a href="tools/press-brake-tonnage-calculator.html">Press brake tonnage calculator</a></div>
     <div><h4>Get to know us</h4><a href="#home">About TL Pathak Group</a><a href="#all">All free tools</a><a href="#saved">Saved tools</a><a href="#suggest">Suggest an app ›</a></div>
     <div><h4>Departments</h4><div id="fdeps"></div></div>
@@ -547,6 +548,7 @@ const cats=[
 ];
 const kinds=[
  {id:'learn',n:'Learn',one:'Lesson',d:'Learn to read a ruler, vernier, micrometer and more in minutes',c1:'#6d28d9',c2:'#2e1065',img:'img/learn-vernier.webp',go:'Start lesson'},
+ {id:'machines',n:'Know your machine',one:'Machine guide',d:'Tap every part of a lathe, drill, milling machine and more. English and Hindi',c1:'#b45309',c2:'#431407',img:'img/machine-lathe.webp',go:'Explore parts'},
  {id:'tools',n:'Tools',one:'Tool',d:'Calculators that answer shop-floor questions in seconds',c1:'#0b4ea2',c2:'#062c5e',img:'img/i3d-roi.webp',go:'Open tool'},
  {id:'sims',n:'Simulators',one:'Simulator',d:'Run real machines on your screen before you buy one',c1:'#0f6b5c',c2:'#06302b',img:'img/c-router.webp',go:'Start simulator'},
  {id:'games',n:'Games',one:'Game',d:'Play, build a factory and win prizes from TL Pathak Group',c1:'#8a1020',c2:'#2a0b3a',img:'img/yantra-shot.webp',go:'Play now'}
@@ -557,6 +559,12 @@ const apps=[
  {id:'hydraulic-press-crusher',k:'games',t:'Hydraulic press crusher',d:'Crush cans, clocks, toy cars and a diamond. Earn cash and upgrade your press',cat:'fun',il:'press',type:'html',url:'apps/hydraulic-press-crusher.html',pop:1,f:['6 objects to crush','Force, coolant and torque upgrades','Overheat warning and crunch sounds']},
  {id:'machine-wisdom-forge',k:'games',t:'Machine wisdom forge',d:'Forge machine proverbs in 8 Indian languages and hear them read aloud',cat:'fun',il:'find',type:'html',url:'apps/machine-wisdom-forge.html',f:['English, Hinglish, Hindi, Bengali and more','Motivational, safety and witty tones','Listen, copy and auto-play']},
  {id:'almirah-factory-tycoon',k:'games',t:'Steel almirah factory tycoon',d:'Grow a sheet metal almirah factory with CNC machines',cat:'fun',il:'game',type:'soon',f:['Sheet metal production line','Grow profit level by level']},
+ {id:'kym-lathe',k:'machines',t:'Lathe machine parts',d:'Headstock, chuck, carriage, tailstock and 8 more parts',cat:'machine-tools',il:'img/machine-lathe.webp',type:'html',url:'apps/know-your-machine.html#lathe',pop:1,f:["12 parts to tap", "Watch the lathe cut", "English and Hindi"]},
+ {id:'kym-drill',k:'machines',t:'Pillar drill parts',d:'Head, quill, chuck, feed handle, table and more',cat:'machine-tools',il:'img/machine-drill.webp',type:'html',url:'apps/know-your-machine.html#drill',pop:1,f:["13 parts to tap", "Watch the drill go down", "English and Hindi"]},
+ {id:'kym-milling',k:'machines',t:'Milling machine parts',d:'Column, knee, saddle, table, ram, head and cutter',cat:'machine-tools',il:'img/machine-milling.webp',type:'html',url:'apps/know-your-machine.html#milling',f:["13 parts to tap", "Watch the table feed", "English and Hindi"]},
+ {id:'kym-hpress',k:'machines',t:'Hydraulic press parts',d:'Cylinder, ram, platen, pillars, power pack and controls',cat:'sheet-metal',il:'img/machine-hpress.webp',type:'html',url:'apps/know-your-machine.html#hpress',f:["12 parts to tap", "Pascal's law made simple", "English and Hindi"]},
+ {id:'kym-bandsaw',k:'machines',t:'Bandsaw machine parts',d:'Bow, blade, wheels, guides, vice and feed cylinder',cat:'machine-tools',il:'img/machine-bandsaw.webp',type:'html',url:'apps/know-your-machine.html#bandsaw',f:["12 parts to tap", "The 3-teeth rule", "English and Hindi"]},
+ {id:'kym-mixer',k:'machines',t:'Concrete mixer parts',d:'Drum, blades, ring gear, hydraulic hopper and engine',cat:'construction',il:'img/machine-mixer.webp',type:'html',url:'apps/know-your-machine.html#mixer',pop:1,f:["12 parts to tap", "M20 mix explained", "English and Hindi"]},
  {id:'learn-ruler',k:'learn',t:'How to read a steel ruler',d:'Read cm, mm (0.5 mm lines) and inch (1/16) sides of a steel rule',cat:'machine-tools',il:'img/learn-ruler.webp',type:'html',url:'apps/tool-school.html#ruler',pop:1,f:['cm, mm and inch sides', 'Guide me: each step lights up', 'Test yourself with a score']},
  {id:'learn-tape',k:'learn',t:'How to read a measuring tape',d:'Read metres, cm and mm on a measuring tape',cat:'construction',il:'img/learn-tape.webp',type:'html',url:'apps/tool-school.html#tape',f:['Metre and 10 cm marks', 'Why the hook moves', 'Practice readings']},
  {id:'learn-vernier',k:'learn',t:'How to read a vernier caliper',d:'Read a vernier caliper to 0.02 mm, step by step',cat:'machine-tools',il:'img/learn-vernier.webp',type:'html',url:'apps/tool-school.html#vernier',pop:1,f:['Main scale and vernier lines', 'See which lines meet', 'Random test readings']},
@@ -643,10 +651,11 @@ const card=a=>{const c=catOf(a.cat),f=favs.includes(a.id),s=a.type==='soon';retu
  <button class="hrt" type="button" data-fav="${a.id}" aria-pressed="${f}" aria-label="Save"><svg><use href="#i-heart"/></svg></button>
  <span class="bd"><span class="cat">${esc(kindOf(a.k).one)} · ${esc(c.n)}</span><h3>${esc(a.t)}</h3><span class="ds">${esc(a.d)}</span><span class="pr"><b>Free</b><span>No signup</span></span><span class="open">${s?'Coming soon':esc(kindOf(a.k).go)}</span></span></a>`};
 const kindRow=k=>{const l=sortL(apps.filter(a=>a.k===k.id)),live=l.filter(a=>a.type!=='soon').length;return `<div class="box"><div class="bh"><h2>${esc(k.n)} <small class="kc">${live} live · ${l.length-live} coming</small></h2><a href="#${k.id}">View all</a></div><div class="rowx">${l.map(card).join('')}</div></div>`};
-const kindTiles=()=>`<div class="ktiles">${kinds.map(k=>{const l=apps.filter(a=>a.k===k.id),live=l.filter(a=>a.type!=='soon').length;return `<a class="kt" href="#${k.id}" style="background:linear-gradient(135deg,${k.c1},${k.c2})"><span class="kx"><b>${esc(k.n)}</b><span>${esc(k.d)}</span><em>${live} live · ${l.length-live} coming soon</em><i>Explore ${esc(k.id==='learn'?'lessons':k.n.toLowerCase())} ›</i></span><img src="${k.img}" alt="" loading="lazy" class="${k.id==='games'?'shot':''}"></a>`}).join('')}</div>`;
+const kindTiles=()=>`<div class="ktiles">${kinds.map(k=>{const l=apps.filter(a=>a.k===k.id),live=l.filter(a=>a.type!=='soon').length;return `<a class="kt" href="#${k.id}" style="background:linear-gradient(135deg,${k.c1},${k.c2})"><span class="kx"><b>${esc(k.n)}</b><span>${esc(k.d)}</span><em>${live} live · ${l.length-live} coming soon</em><i>Explore ${esc(k.id==='learn'?'lessons':k.id==='machines'?'machines':k.n.toLowerCase())} ›</i></span><img src="${k.img}" alt="" loading="lazy" class="${k.id==='games'?'shot':''}"></a>`}).join('')}</div>`;
 
 const slidesData=[
  {k:'New · Tool School',h:'Learn to read a vernier, micrometer and more',p:'Free interactive lessons: move the tool, see the reading worked out, then test yourself.',go:'Start learning',href:'#learn',il:'find',bg:['#5b21b6','#1e1b4b']},
+ {k:'New · Know your machine',h:'Tap every part of a lathe, drill and more',p:'Learn what each machine part does, watch it run and take a quick quiz. In English and Hindi.',go:'Explore machines',href:'#machines',il:'img/machine-lathe.webp',bg:['#b45309','#431407']},
  {k:'New · Free mobile game',h:'Yantra Tycoon: build your factory, win ₹1,000',p:'Run CNC machines, deliver orders and clear 10 levels. Clear the final level and TL Pathak Group pays you ₹1,000.',go:'Play now',href:'#app-yantra-tycoon',il:'game',bg:['#7a0f1a','#1a0a2e']},
  {k:'Simulators',h:'Run a hydraulic concrete mixer',p:'Start the engine, load the hopper, mix M20 and pour. Real sounds, right on your phone.',go:'Start simulator',href:'#app-concrete-mixer-sim',il:'mixer',bg:['#0f6b5c','#06302b']},
  {k:'Tool School',h:'Read a micrometer in 2 minutes',p:'Sleeve, half line and thimble: each step lights up, then test yourself.',go:'Start lesson',href:'#app-learn-micrometer',il:'img/learn-micrometer.webp',bg:['#4c1d95','#1e1b4b']},

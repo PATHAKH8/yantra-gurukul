@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Know Your Machine · TLP Yantra Gurukul</title>
+<meta name="description" content="Tap each part of a lathe, drill, milling machine, hydraulic press, bandsaw and concrete mixer to learn what it does. English and Hindi. Free, by TL Pathak Group.">
+<style>
+:root{--blue:#0b3d91;--blue2:#062a66;--red:#d92f35;--ink:#14213d;--mut:#5a6680;--line:#dfe4ee;--bg:#eef2f8;--yel:#ffcc00;--ok:#14833a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .bk{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{font-size:17px;margin:0;flex:1;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+main{max-width:1060px;margin:0 auto;padding:14px 12px 40px}
+.embed .top .bk,.embed .intro,.embed .foot,.embed .nxc{display:none}
+/* list */
+.hero{background:linear-gradient(120deg,#0b3d91,#5b21b6);color:#fff;border-radius:18px;padding:18px 18px;margin-bottom:14px}
+.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,61,145,.06);transition:transform .15s}
+.mc:active{transform:scale(.98)}
+.mc .th{background:linear-gradient(180deg,#f7f9fc,#e6ecf5);aspect-ratio:16/10;display:block}
+.mc .th svg{width:100%;height:100%;display:block}
+.mc .bd{padding:12px 14px 14px}.mc b{font-size:17px;display:block}.mc span.s{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.mc .go{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+/* machine */
+.lay{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+@media(max-width:820px){.lay{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(11,61,145,.06)}
+.intro{padding:12px 14px;margin-bottom:12px;font-size:15px;color:#2b3550}
+.stage{overflow:hidden;position:sticky;top:62px;z-index:2}
+@media(max-width:820px){.stage{top:56px}}
+.st{background:linear-gradient(180deg,#fbfcfe,#e5ebf4);display:block;width:100%;aspect-ratio:8/5;touch-action:manipulation}
+.st svg{width:100%;height:100%;display:block}
+.st [data-p]{cursor:pointer;transition:opacity .25s,filter .25s}
+.st.sel [data-p]{opacity:.22}
+.st.sel [data-p].on{opacity:1;filter:drop-shadow(0 0 3px #ffd400) drop-shadow(0 0 7px #ffb800)}
+.hs{cursor:pointer}.hs circle{fill:var(--red);stroke:#fff;stroke-width:3;transition:r .2s}
+.hs text{fill:#fff;font:800 16px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:var(--yel);stroke:var(--ink)}.hs.on text{fill:var(--ink)}
+.nonum .hs{display:none}
+.quiz-on .hs,.running .hs{display:none}
+.qz #chips{display:none}
+.tb{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tb button{border:1px solid var(--line);background:#f5f7fb;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.tb button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tb button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb .sp{flex:1}
+.info{padding:14px 16px;min-height:150px}
+.info .nm{display:flex;align-items:center;gap:10px}
+.info .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yel);color:var(--ink);font-weight:800;display:grid;place-items:center;border:2px solid var(--ink)}
+.info h2{margin:0;font-size:20px;line-height:1.2}.info h2 small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.info p{margin:10px 0 0}
+.info .tip{background:#fff8db;border:1px solid #f2dc87;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:14.5px}
+.info .nav{display:flex;gap:8px;margin-top:12px}
+.info .nav button{flex:1;border:1px solid var(--line);background:#f5f7fb;border-radius:12px;padding:9px;font-weight:700}
+.info .nav button.say{flex:none}
+.hint{color:var(--mut);font-size:15px;display:flex;gap:10px;align-items:center}
+.hint i{font-style:normal;font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.chips button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11.5px;margin-right:5px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{border:0;background:none;padding:9px 13px;border-radius:10px;font-weight:700;color:var(--mut);white-space:nowrap;font-size:14.5px}
+.tabs button[aria-selected=true]{background:#e8efff;color:var(--blue)}
+.pane{padding:14px 16px}
+.pane h3{margin:4px 0 8px;font-size:16.5px}
+.pane ul,.pane ol{margin:0;padding-left:20px}.pane li{margin:5px 0}
+.jobs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.jobs span{background:#eef3fb;border-radius:999px;padding:4px 10px;font-size:13.5px}
+.fact{background:linear-gradient(120deg,#0b3d91,#1d5fc4);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.fact b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.8;margin-bottom:3px}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.sf{grid-template-columns:1fr}}
+.sf div{border-radius:14px;padding:10px 12px}.sf .d{background:#e9f8ee;border:1px solid #bfe7cb}.sf .n{background:#fdecec;border:1px solid #f4c4c4}
+.sf h4{margin:0 0 4px}.sf ul{padding-left:18px}
+.q{font-size:17px;font-weight:700;margin:4px 0 6px}
+.qf{font-size:15px;color:var(--mut)}
+.qbar{height:8px;background:#e6ebf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}.qbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.res{border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
+.res.ok{background:#e9f8ee;color:var(--ok)}.res.no{background:#fdecec;color:#b3241c}
+.big{border:0;background:var(--red);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px}
+.score{font-size:40px;font-weight:800;color:var(--blue);line-height:1}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:14px 16px}
+.next a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#f9fbfe}
+.next a i{font-style:normal;font-size:22px}
+.sec{margin-top:14px}
+.sec>h3{margin:0;padding:12px 16px 0;font-size:16px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.foot a{color:var(--blue)}
+.flash{animation:fl .5s 2}@keyframes fl{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<header class="top"><a class="bk" id="bk" href="#">‹ <span id="bkT">All</span></a><h1 id="ttl">Know Your Machine<small>TLP Yantra Gurukul</small></h1>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="hi">हिंदी</button></div></header>
+<main id="main"></main>
+<script>
+"use strict";
+/* Know Your Machine: content. Every text is {en, hi}. Part "at" = hotspot position on the drawing (800 x 500). */
+const M = [
+{
+ id:'lathe', slug:'lathe-machine-parts-and-functions', icon:'lathe',
+ name:{en:'Lathe machine',hi:'लेथ मशीन'},
+ short:{en:'Centre lathe: the mother of all machine tools',hi:'सेंटर लेथ: सभी मशीन टूल्स की जननी'},
+ intro:{en:'A lathe spins the job and a still cutting tool shaves metal off it. It makes anything round: shafts, pins, bushes, pulleys and bolts. Because a lathe can also make the parts of other machines, it is called the mother of machine tools.',
+        hi:'लेथ जॉब को घुमाती है और एक स्थिर कटिंग टूल उससे धातु छीलता है। इससे हर गोल चीज़ बनती है: शाफ़्ट, पिन, बुश, पुली और बोल्ट। लेथ दूसरी मशीनों के पुर्ज़े भी बना सकती है, इसलिए इसे मशीन टूल्स की जननी कहते हैं।'},
+ parts:[
+  {k:'headstock',at:[200,226],n:{en:'Headstock',hi:'हेडस्टॉक'},f:{en:'The fixed box on the left. It holds the main spindle, its bearings and the speed gears, and it turns the job.',hi:'बाईं तरफ़ का स्थिर बॉक्स। इसमें मुख्य स्पिंडल, उसकी बेयरिंग और स्पीड गियर होते हैं, और यही जॉब को घुमाता है।'},tip:{en:'Change the speed levers only when the spindle has fully stopped.',hi:'स्पीड लीवर तभी बदलें जब स्पिंडल पूरी तरह रुक जाए।'}},
+  {k:'chuck',at:[266,150],n:{en:'Chuck',hi:'चक'},f:{en:'Clamps the job on the spindle. A 3-jaw chuck centres round bars by itself; a 4-jaw chuck holds square or odd-shaped jobs, with each jaw set separately.',hi:'जॉब को स्पिंडल पर कसकर पकड़ता है। 3-जॉ चक गोल रॉड को अपने-आप सेंटर करता है; 4-जॉ चक चौकोर या टेढ़े-मेढ़े जॉब पकड़ता है, जिसमें हर जॉ अलग से सेट होता है।'},tip:{en:'Never leave the chuck key in the chuck, not even for a second.',hi:'चक की चाबी कभी भी चक में लगी न छोड़ें, एक पल के लिए भी नहीं।'}},
+  {k:'job',at:[350,210],n:{en:'Job (workpiece)',hi:'जॉब (वर्कपीस)'},f:{en:'The metal bar being cut. The job turns; the tool stays still and cuts it.',hi:'धातु की रॉड जिसे काटा जा रहा है। जॉब घूमता है, टूल स्थिर रहकर उसे काटता है।'},tip:{en:'Without tailstock support, do not let the job stick out more than about 3 times its diameter.',hi:'टेलस्टॉक के सहारे के बिना जॉब को उसके व्यास के लगभग 3 गुना से ज़्यादा बाहर न निकालें।'}},
+  {k:'bed',at:[620,300],n:{en:'Bed',hi:'बेड'},f:{en:'The heavy cast-iron base. Its ground guideways (ways) keep the carriage and the tailstock moving in a perfectly straight line.',hi:'भारी कास्ट-आयरन का आधार। इसकी घिसी हुई गाइडवे (वेज़) कैरिज और टेलस्टॉक को एकदम सीधी लाइन में चलाती हैं।'},tip:{en:'Keep the ways clean and oiled. Never put tools or jobs on them.',hi:'वेज़ को साफ़ और ऑयल्ड रखें। उन पर कभी औज़ार या जॉब न रखें।'}},
+  {k:'saddle',at:[505,272],n:{en:'Carriage (saddle)',hi:'कैरिज (सैडल)'},f:{en:'Slides along the bed and carries the cutting tool along the length of the job. This is called turning.',hi:'बेड पर सरकता है और कटिंग टूल को जॉब की लंबाई में चलाता है। इसे टर्निंग कहते हैं।'},tip:{en:'Lock the carriage when facing, so it cannot creep.',hi:'फेसिंग करते समय कैरिज लॉक करें, ताकि वह खिसके नहीं।'}},
+  {k:'cross',at:[392,256],n:{en:'Cross slide',hi:'क्रॉस स्लाइड'},f:{en:'Moves the tool in and out, across the job. It is used for facing and for setting the depth of cut with its dial.',hi:'टूल को जॉब के आर-पार, अंदर-बाहर चलाती है। फेसिंग और डायल से कट की गहराई सेट करने के लिए।'},tip:{en:'Always give the depth of cut by reading the dial, not by guess.',hi:'कट की गहराई हमेशा डायल पढ़कर दें, अंदाज़े से नहीं।'}},
+  {k:'compound',at:[486,240],n:{en:'Compound rest (top slide)',hi:'कंपाउंड रेस्ट (टॉप स्लाइड)'},f:{en:'Sits on the cross slide and can be swivelled to any angle, to cut short tapers and chamfers.',hi:'क्रॉस स्लाइड के ऊपर लगी होती है और किसी भी कोण पर घुमाई जा सकती है, जिससे छोटे टेपर और चैम्फर कटते हैं।'},tip:{en:'Tighten its nuts again after setting the angle.',hi:'कोण सेट करने के बाद इसके नट दोबारा कसें।'}},
+  {k:'toolpost',at:[440,190],n:{en:'Tool post',hi:'टूल पोस्ट'},f:{en:'Clamps the cutting tool. The tool tip must be exactly at the centre height of the job.',hi:'कटिंग टूल को कसकर पकड़ता है। टूल की नोक जॉब के ठीक सेंटर की ऊँचाई पर होनी चाहिए।'},tip:{en:'Keep the tool overhang short, or it will vibrate (chatter).',hi:'टूल को कम से कम बाहर निकालें, वरना वह कंपन (चैटर) करेगा।'}},
+  {k:'apron',at:[470,345],n:{en:'Apron',hi:'एप्रन'},f:{en:'The front plate of the carriage, with the carriage handwheel, the auto-feed lever and the half-nut lever for threading.',hi:'कैरिज की सामने की प्लेट, जिसमें कैरिज हैंडव्हील, ऑटो-फ़ीड लीवर और थ्रेडिंग के लिए हाफ़-नट लीवर होते हैं।'},tip:{en:'Keep a hand near the feed lever and stop the feed before the carriage reaches the chuck.',hi:'फ़ीड लीवर के पास हाथ रखें और कैरिज के चक तक पहुँचने से पहले फ़ीड बंद करें।'}},
+  {k:'tailstock',at:[650,180],n:{en:'Tailstock',hi:'टेलस्टॉक'},f:{en:'Slides on the bed at the right. Its centre supports long jobs, and its quill can hold a drill chuck for drilling.',hi:'दाईं ओर बेड पर सरकता है। इसका सेंटर लंबे जॉब को सहारा देता है, और इसकी क्विल में ड्रिल चक लगाकर ड्रिलिंग की जाती है।'},tip:{en:'Lock both the tailstock and the quill before you start.',hi:'चलाने से पहले टेलस्टॉक और क्विल दोनों को लॉक करें।'}},
+  {k:'gearbox',at:[155,322],n:{en:'Gearbox (quick-change)',hi:'गियरबॉक्स (क्विक-चेंज)'},f:{en:'Sets the feed rate and the thread pitch by changing the gear ratio to the lead screw and feed rod.',hi:'लीड स्क्रू और फ़ीड रॉड का गियर अनुपात बदलकर फ़ीड और थ्रेड की पिच सेट करता है।'},tip:{en:'Change gearbox levers only when stopped or at very low speed.',hi:'गियरबॉक्स लीवर केवल मशीन रुकी होने पर या बहुत धीमी स्पीड पर बदलें।'}},
+  {k:'leadscrew',at:[640,366],n:{en:'Lead screw and feed rod',hi:'लीड स्क्रू और फ़ीड रॉड'},f:{en:'Long rods along the front of the bed. The lead screw moves the carriage exactly for threading; the feed rod gives smooth auto-feed for turning.',hi:'बेड के सामने की लंबी रॉड। लीड स्क्रू थ्रेडिंग के लिए कैरिज को सटीक चलाता है; फ़ीड रॉड टर्निंग के लिए स्मूद ऑटो-फ़ीड देती है।'},tip:{en:'Use the lead screw only for threading, so it stays accurate for years.',hi:'लीड स्क्रू केवल थ्रेडिंग के लिए इस्तेमाल करें, ताकि वह सालों तक सटीक रहे।'}}
+ ],
+ uses:{en:['Turning: making a bar smaller in diameter','Facing: making the end of a job flat','Taper turning and chamfering','Cutting threads (bolts, studs, pipes)','Drilling and boring holes on the centre','Knurling: the rough grip pattern on handles','Grooving and parting off (cutting to length)'],
+       hi:['टर्निंग: रॉड का व्यास कम करना','फेसिंग: जॉब का सिरा सपाट करना','टेपर टर्निंग और चैम्फर','थ्रेड काटना (बोल्ट, स्टड, पाइप)','सेंटर पर ड्रिलिंग और बोरिंग','नर्लिंग: हैंडल पर खुरदरी पकड़ वाला डिज़ाइन','ग्रूविंग और पार्टिंग (लंबाई में काटना)']},
+ jobs:{en:['Shafts','Pins','Bushes','Pulleys','Bolts and studs','Flanges','Rollers'],hi:['शाफ़्ट','पिन','बुश','पुली','बोल्ट और स्टड','फ़्लैंज','रोलर']},
+ how:{en:['The job is gripped in the chuck and the headstock spins it.','The cutting tool, held in the tool post, is brought to just touch the job.','The carriage moves the tool along the job (turning), or the cross slide moves it across (facing).','The tool shaves off a thin layer as chips. Each pass makes the job smaller and smoother.','For threads, the lead screw moves the carriage a fixed distance for every turn of the job.'],
+      hi:['जॉब को चक में पकड़ा जाता है और हेडस्टॉक उसे घुमाता है।','टूल पोस्ट में लगे कटिंग टूल को जॉब से हल्का सा छुआया जाता है।','कैरिज टूल को जॉब की लंबाई में (टर्निंग) या क्रॉस स्लाइड उसे आर-पार (फेसिंग) चलाती है।','टूल एक पतली परत को चिप्स के रूप में छीलता है। हर पास में जॉब छोटा और चिकना होता है।','थ्रेड के लिए लीड स्क्रू जॉब के हर चक्कर पर कैरिज को एक तय दूरी चलाता है।']},
+ fact:{en:'Spindle speed (RPM) = 1000 × cutting speed (m/min) ÷ (3.14 × diameter in mm). A 50 mm mild steel bar with an HSS tool at about 25 m/min: 1000 × 25 ÷ (3.14 × 50) ≈ 160 RPM.',
+       hi:'स्पिंडल स्पीड (RPM) = 1000 × कटिंग स्पीड (मी/मिनट) ÷ (3.14 × व्यास मिमी में)। 50 मिमी माइल्ड स्टील रॉड, HSS टूल, लगभग 25 मी/मिनट: 1000 × 25 ÷ (3.14 × 50) ≈ 160 RPM।'},
+ safe:{do:{en:['Wear safety goggles','Tie up loose sleeves and long hair','Take the chuck key out at once','Stop the machine before measuring','Clear chips with a brush or chip hook'],hi:['सेफ़्टी गॉगल्स पहनें','ढीली आस्तीन और लंबे बाल बाँधें','चक की चाबी तुरंत निकालें','नापने से पहले मशीन बंद करें','चिप्स ब्रश या चिप हुक से हटाएँ']},
+       dont:{en:['Wear gloves near a spinning chuck','Touch the job or the chips while it runs','Leave the machine running unattended','Lean on the machine or rest tools on the bed'],hi:['घूमते चक के पास दस्ताने पहनना','चलते समय जॉब या चिप्स को छूना','चलती मशीन को अकेला छोड़ना','मशीन पर झुकना या बेड पर औज़ार रखना']}},
+ faq:[
+  {q:{en:'What are the main parts of a lathe machine?',hi:'लेथ मशीन के मुख्य पार्ट्स कौन से हैं?'},a:{en:'Bed, headstock, chuck, tailstock, carriage (saddle, cross slide, compound rest, tool post and apron), quick-change gearbox, lead screw and feed rod.',hi:'बेड, हेडस्टॉक, चक, टेलस्टॉक, कैरिज (सैडल, क्रॉस स्लाइड, कंपाउंड रेस्ट, टूल पोस्ट और एप्रन), क्विक-चेंज गियरबॉक्स, लीड स्क्रू और फ़ीड रॉड।'}},
+  {q:{en:'What is the difference between a 3-jaw and a 4-jaw chuck?',hi:'3-जॉ और 4-जॉ चक में क्या अंतर है?'},a:{en:'In a 3-jaw chuck all jaws move together, so round bars centre themselves quickly. In a 4-jaw chuck each jaw moves on its own, so it can hold square or odd shapes and can be set very accurately with a dial indicator.',hi:'3-जॉ चक में सभी जॉ साथ चलते हैं, इसलिए गोल रॉड जल्दी अपने-आप सेंटर हो जाती है। 4-जॉ चक में हर जॉ अलग चलता है, इसलिए यह चौकोर या टेढ़े-मेढ़े जॉब पकड़ सकता है और डायल इंडिकेटर से बहुत सटीक सेट होता है।'}},
+  {q:{en:'What is the use of the tailstock?',hi:'टेलस्टॉक का क्या काम है?'},a:{en:'It supports the free end of long jobs with a centre, and holds drills, reamers and taps for making holes on the job centre.',hi:'यह सेंटर से लंबे जॉब के खुले सिरे को सहारा देता है, और जॉब के सेंटर में छेद बनाने के लिए ड्रिल, रीमर और टैप पकड़ता है।'}},
+  {q:{en:'Why is a lathe called the mother of machine tools?',hi:'लेथ को मशीन टूल्स की जननी क्यों कहते हैं?'},a:{en:'Because it was the first machine tool and it can make the round parts (shafts, screws, spindles) needed to build other machines, including another lathe.',hi:'क्योंकि यह पहला मशीन टूल था और यह दूसरी मशीनें बनाने के लिए ज़रूरी गोल पुर्ज़े (शाफ़्ट, स्क्रू, स्पिंडल) बना सकती है, यहाँ तक कि दूसरी लेथ भी।'}}
+ ],
+ next:[{app:'woodturning-lathe-sim',t:{en:'Try the wood lathe simulator',hi:'वुड लेथ सिम्युलेटर चलाकर देखें'}},{app:'lathe-rpm',t:{en:'Lathe RPM calculator',hi:'लेथ RPM कैलकुलेटर'}}],
+ seo:{t:{en:'Lathe Machine Parts and Functions – Interactive Diagram',hi:'लेथ मशीन के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Tap each part of a centre lathe to learn what it does: headstock, chuck, bed, carriage, cross slide, tool post, tailstock, lead screw. Uses, working, safety and a quiz. Free.',hi:'सेंटर लेथ के हर पार्ट पर टैप करके उसका काम जानें: हेडस्टॉक, चक, बेड, कैरिज, क्रॉस स्लाइड, टूल पोस्ट, टेलस्टॉक, लीड स्क्रू। उपयोग, कार्य-प्रणाली, सुरक्षा और क्विज़। मुफ़्त।'}}
+},
+{
+ id:'drill', slug:'pillar-drilling-machine-parts-and-functions', icon:'drill',
+ name:{en:'Pillar drilling machine',hi:'पिलर ड्रिलिंग मशीन'},
+ short:{en:'The everyday hole-making machine of every workshop',hi:'हर वर्कशॉप की रोज़ की छेद बनाने वाली मशीन'},
+ intro:{en:'A pillar drill (column drill) makes straight, accurate holes. A motor spins the drill bit through belts and pulleys, and you lower it into the job with the feed handle. The head and table are carried on a round pillar, so the table can be raised, lowered and swung aside.',
+        hi:'पिलर ड्रिल (कॉलम ड्रिल) सीधे और सटीक छेद बनाती है। मोटर बेल्ट और पुली से ड्रिल बिट को घुमाती है, और फ़ीड हैंडल से आप उसे जॉब में उतारते हैं। हेड और टेबल एक गोल पिलर पर लगे होते हैं, इसलिए टेबल ऊपर-नीचे और साइड में घुमाई जा सकती है।'},
+ parts:[
+  {k:'base',at:[300,462],n:{en:'Base',hi:'बेस'},f:{en:'The heavy cast-iron foot that carries the whole machine. Its T-slots can also hold big jobs directly.',hi:'भारी कास्ट-आयरन का पैर जिस पर पूरी मशीन टिकी होती है। इसके T-स्लॉट में बड़े जॉब सीधे भी बाँधे जा सकते हैं।'},tip:{en:'Bolt the base to the floor so the machine cannot tip.',hi:'बेस को फ़र्श से बोल्ट करें ताकि मशीन गिरे नहीं।'}},
+  {k:'column',at:[470,250],n:{en:'Pillar (column)',hi:'पिलर (कॉलम)'},f:{en:'The round steel post that holds the head at the top and the table on its side.',hi:'गोल स्टील का खंभा जो ऊपर हेड और साइड में टेबल को पकड़ता है।'},tip:{en:'Keep the pillar clean and lightly oiled so the table slides smoothly.',hi:'पिलर को साफ़ और हल्का ऑयल्ड रखें ताकि टेबल आसानी से सरके।'}},
+  {k:'table',at:[262,346],n:{en:'Table',hi:'टेबल'},f:{en:'Holds the vice and the job. It moves up and down the pillar with a crank and can swing or tilt.',hi:'वाइस और जॉब को पकड़ती है। क्रैंक से पिलर पर ऊपर-नीचे होती है और घूम या झुक सकती है।'},tip:{en:'Lock the table clamp before drilling.',hi:'ड्रिलिंग से पहले टेबल क्लैंप लॉक करें।'}},
+  {k:'vice',at:[296,318],n:{en:'Machine vice',hi:'मशीन वाइस'},f:{en:'Grips the job firmly so it cannot spin with the drill.',hi:'जॉब को मज़बूती से पकड़ती है ताकि वह ड्रिल के साथ न घूमे।'},tip:{en:'Never hold the job with your hand. A grabbing drill can spin it like a blade.',hi:'जॉब को कभी हाथ से न पकड़ें। फँसी हुई ड्रिल उसे ब्लेड की तरह घुमा सकती है।'}},
+  {k:'head',at:[440,128],n:{en:'Drill head',hi:'ड्रिल हेड'},f:{en:'The cast body at the top that carries the spindle, quill, feed mechanism and switches.',hi:'ऊपर की कास्ट बॉडी जिसमें स्पिंडल, क्विल, फ़ीड मैकेनिज़्म और स्विच होते हैं।'},tip:{en:'Check the head clamp is tight before every job.',hi:'हर काम से पहले हेड क्लैंप कसा है या नहीं, जाँच लें।'}},
+  {k:'belt',at:[380,72],n:{en:'Belt and pulleys (speed)',hi:'बेल्ट और पुली (स्पीड)'},f:{en:'Stepped pulleys under the top cover. Moving the belt to another step changes the spindle speed: big drills need slow speed, small drills need high speed.',hi:'ऊपर के कवर के नीचे सीढ़ीदार पुली। बेल्ट को दूसरी सीढ़ी पर डालने से स्पिंडल स्पीड बदलती है: बड़ी ड्रिल को कम स्पीड, छोटी ड्रिल को ज़्यादा स्पीड चाहिए।'},tip:{en:'Switch off and isolate power before opening the belt cover.',hi:'बेल्ट कवर खोलने से पहले बिजली बंद करके अलग करें।'}},
+  {k:'motor',at:[560,120],n:{en:'Motor',hi:'मोटर'},f:{en:'The electric motor at the back that drives the spindle through the belt.',hi:'पीछे लगी इलेक्ट्रिक मोटर जो बेल्ट के ज़रिए स्पिंडल को चलाती है।'},tip:{en:'Make sure the machine is earthed.',hi:'सुनिश्चित करें कि मशीन की अर्थिंग हो।'}},
+  {k:'quill',at:[318,222],n:{en:'Spindle and quill',hi:'स्पिंडल और क्विल'},f:{en:'The quill is the sleeve that slides down; the spindle turns inside it and carries the chuck.',hi:'क्विल वह स्लीव है जो नीचे सरकती है; स्पिंडल उसके अंदर घूमता है और चक को पकड़ता है।'},tip:{en:'Keep the quill out only as far as the job needs, for less wobble.',hi:'क्विल को उतना ही बाहर रखें जितना काम के लिए ज़रूरी हो, ताकि कंपन कम हो।'}},
+  {k:'chuck',at:[392,250],n:{en:'Drill chuck',hi:'ड्रिल चक'},f:{en:'Three small jaws that grip the straight shank of the drill bit. It is tightened with a chuck key.',hi:'तीन छोटे जॉ जो ड्रिल बिट की सीधी शैंक को पकड़ते हैं। इसे चक की (चाबी) से कसा जाता है।'},tip:{en:'Take the chuck key out before switching on.',hi:'मशीन चालू करने से पहले चक की चाबी निकालें।'}},
+  {k:'bit',at:[326,284],n:{en:'Drill bit',hi:'ड्रिल बिट'},f:{en:'The cutting tool. Its two lips cut the metal and the spiral flutes carry the chips out of the hole.',hi:'कटिंग टूल। इसके दो लिप धातु काटते हैं और घुमावदार फ़्लूट चिप्स को छेद से बाहर निकालते हैं।'},tip:{en:'Make a centre-punch mark first so the drill does not wander.',hi:'पहले सेंटर पंच का निशान लगाएँ ताकि ड्रिल इधर-उधर न भटके।'}},
+  {k:'feed',at:[244,146],n:{en:'Feed handle',hi:'फ़ीड हैंडल'},f:{en:'The three-arm handle that lowers the quill to push the drill into the job. A spring lifts it back.',hi:'तीन भुजाओं वाला हैंडल जो क्विल को नीचे लाकर ड्रिल को जॉब में धकेलता है। स्प्रिंग उसे वापस ऊपर ले जाती है।'},tip:{en:'Ease off the pressure as the drill breaks through the bottom.',hi:'ड्रिल के नीचे से निकलते समय दबाव कम कर दें।'}},
+  {k:'switch',at:[487,190],n:{en:'Switch and emergency stop',hi:'स्विच और इमरजेंसी स्टॉप'},f:{en:'Green to start, red mushroom button to stop at once.',hi:'हरा बटन चालू करने के लिए, लाल मशरूम बटन तुरंत रोकने के लिए।'},tip:{en:'Know where the emergency stop is before you start.',hi:'शुरू करने से पहले जान लें कि इमरजेंसी स्टॉप कहाँ है।'}},
+  {k:'depth',at:[420,186],n:{en:'Depth stop',hi:'डेप्थ स्टॉप'},f:{en:'A threaded rod with nuts that stops the quill at a set depth, for blind holes of equal depth.',hi:'नट वाली थ्रेडेड रॉड जो क्विल को तय गहराई पर रोक देती है, ताकि बंद छेद (ब्लाइंड होल) एक जैसी गहराई के बनें।'},tip:{en:'Set it with a scrap piece first.',hi:'पहले किसी बेकार टुकड़े पर सेट करके देखें।'}}
+ ],
+ uses:{en:['Drilling through holes and blind holes','Reaming: finishing a hole to exact size','Countersinking for flat-head screws','Counterboring for socket-head bolts','Spot facing a seat for a nut','Tapping threads with a tapping attachment'],
+       hi:['आर-पार और बंद (ब्लाइंड) छेद ड्रिल करना','रीमिंग: छेद को सटीक साइज़ में फ़िनिश करना','फ़्लैट-हेड स्क्रू के लिए काउंटरसिंकिंग','सॉकेट-हेड बोल्ट के लिए काउंटरबोरिंग','नट के लिए स्पॉट फेसिंग','टैपिंग अटैचमेंट से थ्रेड बनाना']},
+ jobs:{en:['Brackets','Flanges','Base plates','Hinges','Gate and grill parts','Machine covers'],hi:['ब्रैकेट','फ़्लैंज','बेस प्लेट','कब्ज़े','गेट और ग्रिल पार्ट्स','मशीन कवर']},
+ how:{en:['Mark the hole centre with a centre punch.','Clamp the job in the vice and lock the table.','Fit the drill in the chuck and set the speed with the belt.','Switch on and lower the drill with the feed handle, using cutting oil on steel.','Lift the drill often to clear the chips, and ease off as it breaks through.'],
+      hi:['छेद के सेंटर पर सेंटर पंच से निशान लगाएँ।','जॉब को वाइस में कसें और टेबल लॉक करें।','ड्रिल को चक में लगाएँ और बेल्ट से स्पीड सेट करें।','मशीन चालू करें और फ़ीड हैंडल से ड्रिल नीचे लाएँ; स्टील पर कटिंग ऑयल डालें।','चिप्स निकालने के लिए ड्रिल को बार-बार ऊपर उठाएँ, और आर-पार होते समय दबाव कम करें।']},
+ fact:{en:'Bigger drill, slower speed. For mild steel with an HSS drill, about 6000 ÷ drill size (mm) gives a safe RPM: a 10 mm drill runs at about 600 RPM, a 20 mm drill at about 300 RPM.',
+       hi:'ड्रिल जितनी बड़ी, स्पीड उतनी कम। माइल्ड स्टील पर HSS ड्रिल के लिए लगभग 6000 ÷ ड्रिल साइज़ (मिमी) एक सुरक्षित RPM देता है: 10 मिमी ड्रिल लगभग 600 RPM, 20 मिमी ड्रिल लगभग 300 RPM।'},
+ safe:{do:{en:['Clamp every job in a vice or with clamps','Wear safety goggles','Remove the chuck key before switching on','Use a brush to remove chips','Ease off as the drill breaks through'],hi:['हर जॉब को वाइस या क्लैंप में कसें','सेफ़्टी गॉगल्स पहनें','चालू करने से पहले चक की चाबी निकालें','चिप्स ब्रश से हटाएँ','ड्रिल आर-पार होते समय दबाव कम करें']},
+       dont:{en:['Hold the job by hand','Wear gloves or loose clothes near the spindle','Remove chips by hand while it runs','Change the belt with the power on'],hi:['जॉब को हाथ से पकड़ना','स्पिंडल के पास दस्ताने या ढीले कपड़े पहनना','चलते समय हाथ से चिप्स हटाना','बिजली चालू रहते बेल्ट बदलना']}},
+ faq:[
+  {q:{en:'What are the parts of a pillar drilling machine?',hi:'पिलर ड्रिलिंग मशीन के पार्ट्स कौन से हैं?'},a:{en:'Base, pillar (column), table, vice, drill head, belt and pulleys, motor, spindle and quill, drill chuck, drill bit, feed handle, depth stop and switches.',hi:'बेस, पिलर (कॉलम), टेबल, वाइस, ड्रिल हेड, बेल्ट और पुली, मोटर, स्पिंडल और क्विल, ड्रिल चक, ड्रिल बिट, फ़ीड हैंडल, डेप्थ स्टॉप और स्विच।'}},
+  {q:{en:'What is the difference between a pillar drill and a radial drill?',hi:'पिलर ड्रिल और रेडियल ड्रिल में क्या अंतर है?'},a:{en:'On a pillar drill the job is moved under a fixed spindle. On a radial drill the head moves along a long arm, so large, heavy jobs can stay still while holes are drilled all over them.',hi:'पिलर ड्रिल में जॉब को स्थिर स्पिंडल के नीचे खिसकाया जाता है। रेडियल ड्रिल में हेड एक लंबी आर्म पर चलता है, इसलिए बड़े और भारी जॉब स्थिर रहते हैं और उन पर कहीं भी छेद किए जा सकते हैं।'}},
+  {q:{en:'How is the speed changed on a pillar drill?',hi:'पिलर ड्रिल की स्पीड कैसे बदलते हैं?'},a:{en:'On most pillar drills, by switching off and moving the V-belt to a different step of the stepped pulleys under the top cover. Some models have a gearbox and levers instead.',hi:'ज़्यादातर पिलर ड्रिल में मशीन बंद करके ऊपर के कवर के नीचे सीढ़ीदार पुली पर V-बेल्ट को दूसरी सीढ़ी पर डालकर। कुछ मॉडल में इसकी जगह गियरबॉक्स और लीवर होते हैं।'}},
+  {q:{en:'Why does a drill bit break?',hi:'ड्रिल बिट क्यों टूटती है?'},a:{en:'Usually from too much feed, a loose job, chips packed in the flutes or a blunt drill. Clamp the job, lift the drill often and use cutting oil.',hi:'आमतौर पर ज़्यादा फ़ीड, ढीला जॉब, फ़्लूट में फँसे चिप्स या भोथरी ड्रिल से। जॉब कसें, ड्रिल को बार-बार उठाएँ और कटिंग ऑयल लगाएँ।'}}
+ ],
+ next:[{app:'pillar-drill-sim',t:{en:'Try the pillar drill simulator',hi:'पिलर ड्रिल सिम्युलेटर चलाकर देखें'}}],
+ seo:{t:{en:'Pillar Drilling Machine Parts and Functions – Interactive Diagram',hi:'पिलर ड्रिलिंग मशीन के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Learn the parts of a pillar (column) drilling machine: base, pillar, table, head, pulleys, quill, chuck, feed handle, depth stop. Uses, how it works, safety and a quiz. Free.',hi:'पिलर (कॉलम) ड्रिलिंग मशीन के पार्ट्स जानें: बेस, पिलर, टेबल, हेड, पुली, क्विल, चक, फ़ीड हैंडल, डेप्थ स्टॉप। उपयोग, कार्य-प्रणाली, सुरक्षा और क्विज़। मुफ़्त।'}}
+},
+{
+ id:'milling', slug:'milling-machine-parts-and-functions', icon:'mill',
+ name:{en:'Milling machine',hi:'मिलिंग मशीन'},
+ short:{en:'Vertical turret milling: flats, slots, pockets and keyways',hi:'वर्टिकल टरेट मिलिंग: फ़्लैट, स्लॉट, पॉकेट और की-वे'},
+ intro:{en:'A milling machine cuts with a spinning multi-tooth cutter while the job, clamped on the table, is fed past it. It makes flat faces, steps, slots, pockets and keyways. This is the common vertical turret (knee-type) milling machine found in tool rooms and ITIs.',
+        hi:'मिलिंग मशीन घूमते हुए कई दाँतों वाले कटर से काटती है, जबकि टेबल पर कसा जॉब उसके नीचे से आगे बढ़ाया जाता है। इससे सपाट सतह, स्टेप, स्लॉट, पॉकेट और की-वे बनते हैं। यह टूल रूम और ITI में मिलने वाली आम वर्टिकल टरेट (नी-टाइप) मिलिंग मशीन है।'},
+ parts:[
+  {k:'base',at:[260,466],n:{en:'Base',hi:'बेस'},f:{en:'The heavy foot of the machine. It often holds the coolant tank.',hi:'मशीन का भारी पैर। इसमें अक्सर कूलेंट टैंक होता है।'},tip:{en:'Level the machine on its base for accurate work.',hi:'सटीक काम के लिए मशीन को बेस पर लेवल करें।'}},
+  {k:'column',at:[336,236],n:{en:'Column',hi:'कॉलम'},f:{en:'The tall box-shaped body. Its front guideways carry the knee up and down.',hi:'ऊँची बॉक्स जैसी बॉडी। इसकी सामने की गाइडवे पर नी ऊपर-नीचे चलता है।'},tip:{en:'Oil the column ways daily.',hi:'कॉलम की गाइडवे में रोज़ तेल डालें।'}},
+  {k:'knee',at:[330,390],n:{en:'Knee',hi:'नी'},f:{en:'The heavy bracket that slides up and down the column and carries the saddle and table. Raising the knee sets the depth of cut.',hi:'भारी ब्रैकेट जो कॉलम पर ऊपर-नीचे सरकता है और सैडल व टेबल को उठाता है। नी उठाकर कट की गहराई सेट होती है।'},tip:{en:'Lock the knee after setting the height.',hi:'ऊँचाई सेट करने के बाद नी लॉक करें।'}},
+  {k:'saddle',at:[300,318],n:{en:'Saddle',hi:'सैडल'},f:{en:'Sits on the knee and moves the table towards and away from the column (the Y axis).',hi:'नी पर बैठता है और टेबल को कॉलम की तरफ़ आगे-पीछे चलाता है (Y एक्सिस)।'},tip:{en:'Lock the axes you are not moving for a better finish.',hi:'जो एक्सिस नहीं चला रहे, उन्हें लॉक करें, फ़िनिश बेहतर आएगी।'}},
+  {k:'table',at:[585,294],n:{en:'Table',hi:'टेबल'},f:{en:'The long ground table with T-slots that carries the vice or the job and moves left and right (the X axis).',hi:'T-स्लॉट वाली लंबी घिसी हुई टेबल जो वाइस या जॉब को पकड़ती है और बाएँ-दाएँ चलती है (X एक्सिस)।'},tip:{en:'Clean the T-slots before clamping anything.',hi:'कुछ भी कसने से पहले T-स्लॉट साफ़ करें।'}},
+  {k:'handwheel',at:[120,266],n:{en:'Table handwheel',hi:'टेबल हैंडव्हील'},f:{en:'Moves the table by hand. Its dial shows the movement, often in 0.02 mm steps.',hi:'टेबल को हाथ से चलाता है। इसका डायल चाल दिखाता है, अक्सर 0.02 मिमी के स्टेप में।'},tip:{en:'Always approach a size from the same direction to cancel backlash.',hi:'बैकलैश से बचने के लिए साइज़ तक हमेशा एक ही दिशा से पहुँचें।'}},
+  {k:'vice',at:[340,265],n:{en:'Machine vice',hi:'मशीन वाइस'},f:{en:'Bolted to the table to grip the job. It must be set square to the table travel.',hi:'जॉब पकड़ने के लिए टेबल पर बोल्ट की जाती है। इसे टेबल की चाल के बिल्कुल सीधा सेट करना ज़रूरी है।'},tip:{en:'Set the fixed jaw true with a dial indicator.',hi:'फ़िक्स्ड जॉ को डायल इंडिकेटर से सीधा सेट करें।'}},
+  {k:'ram',at:[455,92],n:{en:'Ram and turret',hi:'रैम और टरेट'},f:{en:'The ram slides in and out on the turret on top of the column, and the turret swivels, so the head can be placed over any part of the table.',hi:'रैम कॉलम के ऊपर लगे टरेट पर आगे-पीछे सरकता है और टरेट घूमता है, जिससे हेड को टेबल के किसी भी हिस्से के ऊपर लाया जा सकता है।'},tip:{en:'Clamp the ram firmly; a loose ram causes chatter.',hi:'रैम को मज़बूती से कसें; ढीला रैम कंपन (चैटर) करता है।'}},
+  {k:'head',at:[372,178],n:{en:'Milling head',hi:'मिलिंग हेड'},f:{en:'Carries the spindle, the speed change and the quill. It can be tilted for angled cuts.',hi:'इसमें स्पिंडल, स्पीड बदलने का सिस्टम और क्विल होती है। तिरछे कट के लिए इसे झुकाया जा सकता है।'},tip:{en:'After tilting, check that the head is back at exactly 90° (tramming).',hi:'झुकाने के बाद जाँचें कि हेड वापस ठीक 90° पर है (ट्रैमिंग)।'}},
+  {k:'motor',at:[400,52],n:{en:'Motor',hi:'मोटर'},f:{en:'Mounted on top of the head; it drives the spindle through belts or gears.',hi:'हेड के ऊपर लगी होती है; बेल्ट या गियर से स्पिंडल को चलाती है।'},tip:{en:'Use the right speed: too fast burns the cutter.',hi:'सही स्पीड रखें: ज़्यादा स्पीड से कटर जल जाता है।'}},
+  {k:'quillfeed',at:[468,178],n:{en:'Quill feed handle',hi:'क्विल फ़ीड हैंडल'},f:{en:'Lowers the spindle like a drill, for drilling and boring holes at exact positions.',hi:'ड्रिल की तरह स्पिंडल को नीचे लाता है, ताकि सटीक जगह पर छेद ड्रिल और बोर हो सकें।'},tip:{en:'Lock the quill when side milling.',hi:'साइड मिलिंग करते समय क्विल लॉक करें।'}},
+  {k:'cutter',at:[372,236],n:{en:'Milling cutter (end mill)',hi:'मिलिंग कटर (एंड मिल)'},f:{en:'The spinning cutter with several teeth. End mills cut with both the end and the sides.',hi:'कई दाँतों वाला घूमता कटर। एंड मिल अपने सिरे और साइड दोनों से काटती है।'},tip:{en:'Check the cutter turns the right way before it touches the job.',hi:'जॉब छूने से पहले जाँचें कि कटर सही दिशा में घूम रहा है।'}},
+  {k:'kneecrank',at:[552,392],n:{en:'Knee crank',hi:'नी क्रैंक'},f:{en:'The handle that raises and lowers the knee (the Z axis of the table).',hi:'वह हैंडल जो नी को ऊपर-नीचे करता है (टेबल का Z एक्सिस)।'},tip:{en:'Take the crank off after use so it cannot spin.',hi:'इस्तेमाल के बाद क्रैंक निकाल लें ताकि वह घूमे नहीं।'}}
+ ],
+ uses:{en:['Face milling: making large flat surfaces','Slot and keyway cutting','Step and shoulder milling','Pocket milling','Drilling and boring holes at exact positions','Angle and chamfer milling','Gear cutting (with a dividing head)'],
+       hi:['फ़ेस मिलिंग: बड़ी सपाट सतह बनाना','स्लॉट और की-वे काटना','स्टेप और शोल्डर मिलिंग','पॉकेट मिलिंग','सटीक जगह पर छेद ड्रिल और बोर करना','कोण और चैम्फर मिलिंग','गियर कटिंग (डिवाइडिंग हेड के साथ)']},
+ jobs:{en:['Die and mould plates','Jigs and fixtures','Keyways in shafts','Brackets and blocks','Gears','Machine slides'],hi:['डाई और मोल्ड प्लेट','जिग और फ़िक्सचर','शाफ़्ट में की-वे','ब्रैकेट और ब्लॉक','गियर','मशीन स्लाइड']},
+ how:{en:['Clamp the job in the vice or on the table.','Fit the cutter in the spindle and set the speed.','Raise the knee until the job just touches the turning cutter, and set the dial to zero.','Set the depth of cut, then feed the table slowly so the cutter teeth take small bites.','Take a light finishing pass and check the size.'],
+      hi:['जॉब को वाइस में या टेबल पर कसें।','कटर को स्पिंडल में लगाएँ और स्पीड सेट करें।','नी को तब तक उठाएँ जब तक जॉब घूमते कटर को हल्का सा न छू ले, और डायल ज़ीरो करें।','कट की गहराई सेट करें, फिर टेबल को धीरे-धीरे आगे बढ़ाएँ ताकि कटर के दाँत छोटे-छोटे बाइट लें।','एक हल्का फ़िनिशिंग पास लें और साइज़ जाँचें।']},
+ fact:{en:'Unlike a lathe, on a milling machine the cutter turns and the job is fed. Each tooth takes a small chip, called the feed per tooth, often around 0.05 mm for a small HSS end mill in steel.',
+       hi:'लेथ के उलट, मिलिंग मशीन में कटर घूमता है और जॉब आगे बढ़ाया जाता है। हर दाँत एक छोटा चिप लेता है, जिसे फ़ीड पर टूथ कहते हैं; स्टील में छोटी HSS एंड मिल के लिए यह अक्सर लगभग 0.05 मिमी होता है।'},
+ safe:{do:{en:['Wear safety goggles','Clamp the job and vice tight','Keep hands well away from the cutter','Stop the spindle before measuring or clearing chips','Use a brush, never your hand, for chips'],hi:['सेफ़्टी गॉगल्स पहनें','जॉब और वाइस को कसकर बाँधें','हाथ कटर से दूर रखें','नापने या चिप्स हटाने से पहले स्पिंडल रोकें','चिप्स के लिए ब्रश लें, हाथ कभी नहीं']},
+       dont:{en:['Wear gloves near the turning cutter','Leave handles or cranks loose on the screws','Take too deep a cut in one pass','Leave tools on the table while it moves'],hi:['घूमते कटर के पास दस्ताने पहनना','हैंडल या क्रैंक को स्क्रू पर ढीला छोड़ना','एक पास में बहुत गहरा कट लेना','चलती टेबल पर औज़ार छोड़ना']}},
+ faq:[
+  {q:{en:'What are the main parts of a milling machine?',hi:'मिलिंग मशीन के मुख्य पार्ट्स कौन से हैं?'},a:{en:'Base, column, knee, saddle, table, ram and turret, milling head, motor, spindle and quill, cutter, and the handwheels and crank for the three axes.',hi:'बेस, कॉलम, नी, सैडल, टेबल, रैम और टरेट, मिलिंग हेड, मोटर, स्पिंडल और क्विल, कटर, और तीनों एक्सिस के हैंडव्हील और क्रैंक।'}},
+  {q:{en:'What is the difference between a lathe and a milling machine?',hi:'लेथ और मिलिंग मशीन में क्या अंतर है?'},a:{en:'On a lathe the job turns and the tool is still, so it makes round parts. On a milling machine the cutter turns and the job moves, so it makes flat faces, slots and pockets.',hi:'लेथ में जॉब घूमता है और टूल स्थिर रहता है, इसलिए गोल पुर्ज़े बनते हैं। मिलिंग मशीन में कटर घूमता है और जॉब चलता है, इसलिए सपाट सतह, स्लॉट और पॉकेट बनते हैं।'}},
+  {q:{en:'What is the difference between vertical and horizontal milling?',hi:'वर्टिकल और हॉरिज़ॉन्टल मिलिंग में क्या अंतर है?'},a:{en:'In vertical milling the spindle points down at the table, good for pockets and end milling. In horizontal milling the cutter sits on a horizontal arbor, good for heavy slots, gang milling and gears.',hi:'वर्टिकल मिलिंग में स्पिंडल नीचे टेबल की ओर होता है, जो पॉकेट और एंड मिलिंग के लिए अच्छा है। हॉरिज़ॉन्टल मिलिंग में कटर एक आड़े आर्बर पर लगा होता है, जो भारी स्लॉट, गैंग मिलिंग और गियर के लिए अच्छा है।'}},
+  {q:{en:'What are up milling and down milling?',hi:'अप मिलिंग और डाउन मिलिंग क्या हैं?'},a:{en:'In up (conventional) milling the job is fed against the cutter direction; it is safer on manual machines with backlash. In down (climb) milling the job moves with the cutter; it gives a better finish but needs a backlash-free table.',hi:'अप (कन्वेंशनल) मिलिंग में जॉब कटर की दिशा के उलट आगे बढ़ता है; बैकलैश वाली मैनुअल मशीन पर यह सुरक्षित है। डाउन (क्लाइंब) मिलिंग में जॉब कटर की दिशा में चलता है; इससे फ़िनिश बेहतर आती है पर बैकलैश-फ़्री टेबल चाहिए।'}}
+ ],
+ next:[{app:'learn-vernier',t:{en:'Learn to read a vernier caliper',hi:'वर्नियर कैलिपर पढ़ना सीखें'}},{app:'learn-dial',t:{en:'Learn to read a dial indicator',hi:'डायल इंडिकेटर पढ़ना सीखें'}}],
+ seo:{t:{en:'Milling Machine Parts and Functions – Interactive Diagram',hi:'मिलिंग मशीन के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Tap each part of a vertical milling machine: column, knee, saddle, table, ram, head, quill and cutter. Uses, how milling works, safety and a quiz. Free.',hi:'वर्टिकल मिलिंग मशीन के हर पार्ट पर टैप करें: कॉलम, नी, सैडल, टेबल, रैम, हेड, क्विल और कटर। उपयोग, मिलिंग कैसे होती है, सुरक्षा और क्विज़। मुफ़्त।'}}
+},
+{
+ id:'hpress', slug:'hydraulic-press-parts-and-functions', icon:'press',
+ name:{en:'Hydraulic press',hi:'हाइड्रोलिक प्रेस'},
+ short:{en:'Four-pillar press: huge force from oil pressure',hi:'फ़ोर-पिलर प्रेस: तेल के दबाव से भारी ताक़त'},
+ intro:{en:'A hydraulic press uses oil pressure on a large piston to make a huge, steady force. A small pump pushes oil into the cylinder and the ram presses down with tonnes of force. It is used for forming, deep drawing, straightening and fitting bearings.',
+        hi:'हाइड्रोलिक प्रेस एक बड़े पिस्टन पर तेल के दबाव से भारी और स्थिर बल बनाती है। एक छोटा पंप सिलेंडर में तेल भेजता है और रैम कई टन के बल से नीचे दबाता है। इसका उपयोग फ़ॉर्मिंग, डीप ड्रॉइंग, सीधा करने और बेयरिंग फ़िट करने में होता है।'},
+ parts:[
+  {k:'crown',at:[300,98],n:{en:'Top crown',hi:'टॉप क्राउन'},f:{en:'The strong top beam that holds the cylinder and takes the full reaction of the pressing force.',hi:'मज़बूत ऊपरी बीम जो सिलेंडर को पकड़ता है और दबाने के पूरे बल का रिएक्शन झेलता है।'},tip:{en:'Check the pillar nuts on the crown are tight.',hi:'क्राउन पर पिलर के नट कसे हैं या नहीं, जाँचें।'}},
+  {k:'cylinder',at:[400,40],n:{en:'Hydraulic cylinder',hi:'हाइड्रोलिक सिलेंडर'},f:{en:'Oil pushed into this cylinder drives the piston and ram down. Force = oil pressure × piston area.',hi:'इस सिलेंडर में भेजा गया तेल पिस्टन और रैम को नीचे धकेलता है। बल = तेल का दबाव × पिस्टन का क्षेत्रफल।'},tip:{en:'A leaking seal reduces force; replace seals in time.',hi:'लीक होती सील से बल घटता है; सील समय पर बदलें।'}},
+  {k:'ram',at:[400,162],n:{en:'Ram (piston rod)',hi:'रैम (पिस्टन रॉड)'},f:{en:'The polished rod that carries the force from the piston down to the moving platen.',hi:'चमकदार रॉड जो पिस्टन का बल नीचे मूविंग प्लेटन तक पहुँचाती है।'},tip:{en:'Keep the ram clean; a scratch will cut the seal.',hi:'रैम को साफ़ रखें; खरोंच सील को काट देगी।'}},
+  {k:'platen',at:[300,218],n:{en:'Moving platen (slide)',hi:'मूविंग प्लेटन (स्लाइड)'},f:{en:'The plate that moves down guided on the four pillars, carrying the upper die.',hi:'वह प्लेट जो चारों पिलर पर गाइड होकर नीचे आती है और ऊपरी डाई को पकड़ती है।'},tip:{en:'Grease the guide bushes so the platen stays square.',hi:'गाइड बुश में ग्रीस लगाएँ ताकि प्लेटन सीधी रहे।'}},
+  {k:'pillars',at:[259,300],n:{en:'Pillars (columns)',hi:'पिलर (कॉलम)'},f:{en:'Four hard-chromed round columns that tie the crown to the bed and guide the platen.',hi:'चार हार्ड-क्रोम गोल कॉलम जो क्राउन को बेड से जोड़ते हैं और प्लेटन को गाइड करते हैं।'},tip:{en:'Never hang anything on the pillars.',hi:'पिलर पर कभी कुछ न लटकाएँ।'}},
+  {k:'dies',at:[452,245],n:{en:'Upper and lower dies',hi:'ऊपरी और निचली डाई'},f:{en:'The tools that shape the job. The upper die is bolted to the platen, the lower die to the bed.',hi:'वे टूल जो जॉब को आकार देते हैं। ऊपरी डाई प्लेटन पर और निचली डाई बेड पर बोल्ट होती है।'},tip:{en:'Centre the dies under the ram so the load is even.',hi:'डाई को रैम के ठीक नीचे सेंटर करें ताकि लोड बराबर रहे।'}},
+  {k:'bed',at:[300,414],n:{en:'Bed (bolster)',hi:'बेड (बोल्स्टर)'},f:{en:'The thick lower table with T-slots that carries the lower die and the job.',hi:'T-स्लॉट वाली मोटी निचली टेबल जो निचली डाई और जॉब को पकड़ती है।'},tip:{en:'Clean the bed before setting a die; one chip tilts the die.',hi:'डाई लगाने से पहले बेड साफ़ करें; एक चिप भी डाई को टेढ़ा कर देती है।'}},
+  {k:'pack',at:[680,430],n:{en:'Power pack (tank and pump)',hi:'पावर पैक (टैंक और पंप)'},f:{en:'The oil tank with the pump inside. The pump pushes oil to the cylinder through hoses.',hi:'तेल का टैंक जिसके अंदर पंप होता है। पंप होज़ से तेल सिलेंडर तक भेजता है।'},tip:{en:'Keep the oil level and the oil clean; dirty oil wears the pump.',hi:'तेल का लेवल सही और तेल साफ़ रखें; गंदा तेल पंप घिसता है।'}},
+  {k:'motor',at:[651,309],n:{en:'Motor',hi:'मोटर'},f:{en:'The electric motor that drives the pump.',hi:'इलेक्ट्रिक मोटर जो पंप को चलाती है।'},tip:{en:'Check the motor turns in the arrow direction, or the pump will not build pressure.',hi:'जाँचें कि मोटर तीर की दिशा में घूमे, वरना पंप दबाव नहीं बनाएगा।'}},
+  {k:'gauge',at:[686,404],n:{en:'Pressure gauge',hi:'प्रेशर गेज'},f:{en:'Shows the oil pressure, usually in bar or kg/cm². Higher pressure means more tonnes on the job.',hi:'तेल का दबाव दिखाता है, आमतौर पर बार या kg/cm² में। ज़्यादा दबाव का मतलब जॉब पर ज़्यादा टन।'},tip:{en:'Never run above the rated pressure written on the press.',hi:'प्रेस पर लिखे रेटेड दबाव से ऊपर कभी न चलाएँ।'}},
+  {k:'valve',at:[712,318],n:{en:'Valve block',hi:'वाल्व ब्लॉक'},f:{en:'Direction valves send oil to push the ram down or lift it up. The relief valve limits the maximum pressure for safety.',hi:'डायरेक्शन वाल्व तेल को रैम नीचे धकेलने या ऊपर उठाने के लिए भेजते हैं। रिलीफ़ वाल्व सुरक्षा के लिए अधिकतम दबाव सीमित करता है।'},tip:{en:'Only trained people should adjust the relief valve.',hi:'रिलीफ़ वाल्व केवल प्रशिक्षित व्यक्ति ही एडजस्ट करें।'}},
+  {k:'control',at:[133,284],n:{en:'Two-hand control',hi:'टू-हैंड कंट्रोल'},f:{en:'The press moves down only while both buttons are pressed together, so both hands are safely away from the dies. The red button is the emergency stop.',hi:'प्रेस तभी नीचे चलती है जब दोनों बटन एक साथ दबे हों, ताकि दोनों हाथ डाई से सुरक्षित दूर रहें। लाल बटन इमरजेंसी स्टॉप है।'},tip:{en:'Never tie down or bypass a button.',hi:'किसी बटन को कभी बाँधकर या बायपास करके न चलाएँ।'}}
+ ],
+ uses:{en:['Sheet forming and deep drawing (utensils, tanks)','Straightening bent shafts and rails','Pressing bearings, bushes and gears on and off','Blanking and punching thick sheets','Compacting powder and moulding rubber or composites','Baling scrap and cardboard'],
+       hi:['शीट फ़ॉर्मिंग और डीप ड्रॉइंग (बर्तन, टैंक)','मुड़ी शाफ़्ट और रेल सीधी करना','बेयरिंग, बुश और गियर दबाकर लगाना और निकालना','मोटी शीट की ब्लैंकिंग और पंचिंग','पाउडर कॉम्पैक्ट करना और रबर या कंपोज़िट मोल्ड करना','स्क्रैप और गत्ते की बेलिंग']},
+ jobs:{en:['Steel utensils','Auto body parts','Bearing fitting','Straightened shafts','Rubber parts','Scrap bales'],hi:['स्टील के बर्तन','ऑटो बॉडी पार्ट्स','बेयरिंग फ़िटिंग','सीधी की गई शाफ़्ट','रबर पार्ट्स','स्क्रैप बेल']},
+ how:{en:['The motor runs the pump, which draws oil from the tank.','When both buttons are pressed, the valve sends oil above the piston.','Oil pressure acts on the large piston area and pushes the ram and platen down with great force.','The upper die presses the job into the lower die and shapes it.','The valve then sends oil below the piston to lift the ram back up.'],
+      hi:['मोटर पंप चलाती है, जो टैंक से तेल खींचता है।','दोनों बटन दबाने पर वाल्व तेल को पिस्टन के ऊपर भेजता है।','तेल का दबाव पिस्टन के बड़े क्षेत्रफल पर लगकर रैम और प्लेटन को भारी बल से नीचे धकेलता है।','ऊपरी डाई जॉब को निचली डाई में दबाकर आकार देती है।','फिर वाल्व तेल को पिस्टन के नीचे भेजकर रैम को वापस ऊपर उठाता है।']},
+ fact:{en:'Pascal\'s law: force = pressure × area. A 100 mm piston has an area of about 78.5 cm². At 200 bar (about 204 kg/cm²) it pushes with about 16,000 kg, that is roughly 16 tonnes.',
+       hi:'पास्कल का नियम: बल = दबाव × क्षेत्रफल। 100 मिमी पिस्टन का क्षेत्रफल लगभग 78.5 सेमी² होता है। 200 बार (लगभग 204 kg/cm²) पर यह लगभग 16,000 किलो, यानी करीब 16 टन से धकेलता है।'},
+ safe:{do:{en:['Use the two-hand control or a light curtain','Keep both hands out of the die area','Check hoses and fittings for leaks or bulges','Lower the ram onto blocks before die work','Know where the emergency stop is'],hi:['टू-हैंड कंट्रोल या लाइट कर्टन का उपयोग करें','दोनों हाथ डाई के इलाके से बाहर रखें','होज़ और फ़िटिंग में लीक या फूलन जाँचें','डाई पर काम से पहले रैम को ब्लॉक पर टिकाएँ','जानें कि इमरजेंसी स्टॉप कहाँ है']},
+       dont:{en:['Put a hand under the ram for any reason','Feel for an oil leak with your hand: a pinhole jet can inject oil into skin','Run above the rated pressure','Bypass the guards or the two-hand buttons'],hi:['किसी भी कारण से रैम के नीचे हाथ डालना','तेल लीक को हाथ से टटोलना: बारीक धार त्वचा में तेल घुसा सकती है','रेटेड दबाव से ऊपर चलाना','गार्ड या टू-हैंड बटन को बायपास करना']}},
+ faq:[
+  {q:{en:'What are the parts of a hydraulic press?',hi:'हाइड्रोलिक प्रेस के पार्ट्स कौन से हैं?'},a:{en:'Top crown, hydraulic cylinder, ram, moving platen, four pillars, bed (bolster), dies, power pack with tank, pump and motor, pressure gauge, valve block and two-hand control.',hi:'टॉप क्राउन, हाइड्रोलिक सिलेंडर, रैम, मूविंग प्लेटन, चार पिलर, बेड (बोल्स्टर), डाई, टैंक-पंप-मोटर वाला पावर पैक, प्रेशर गेज, वाल्व ब्लॉक और टू-हैंड कंट्रोल।'}},
+  {q:{en:'On which principle does a hydraulic press work?',hi:'हाइड्रोलिक प्रेस किस सिद्धांत पर काम करती है?'},a:{en:'Pascal\'s law: pressure in a closed liquid acts equally everywhere, so a pressure on a large piston area gives a very large force.',hi:'पास्कल का नियम: बंद द्रव में दबाव हर जगह बराबर लगता है, इसलिए बड़े पिस्टन क्षेत्रफल पर दबाव से बहुत बड़ा बल मिलता है।'}},
+  {q:{en:'Hydraulic press or mechanical power press: which is better?',hi:'हाइड्रोलिक प्रेस या मैकेनिकल पावर प्रेस: कौन बेहतर है?'},a:{en:'A hydraulic press gives full force anywhere in the stroke and can hold pressure, so it suits deep drawing, forming and straightening. A mechanical power press is much faster, so it suits high-speed punching and blanking.',hi:'हाइड्रोलिक प्रेस स्ट्रोक में कहीं भी पूरा बल देती है और दबाव रोके रख सकती है, इसलिए डीप ड्रॉइंग, फ़ॉर्मिंग और सीधा करने के लिए ठीक है। मैकेनिकल पावर प्रेस बहुत तेज़ होती है, इसलिए तेज़ पंचिंग और ब्लैंकिंग के लिए ठीक है।'}},
+  {q:{en:'How do I calculate the tonnage of a hydraulic press?',hi:'हाइड्रोलिक प्रेस का टनेज कैसे निकालें?'},a:{en:'Tonnes ≈ pressure (kg/cm²) × piston area (cm²) ÷ 1000. Piston area = 0.785 × bore (cm)².',hi:'टन ≈ दबाव (kg/cm²) × पिस्टन क्षेत्रफल (सेमी²) ÷ 1000। पिस्टन क्षेत्रफल = 0.785 × बोर (सेमी)²।'}}
+ ],
+ next:[{app:'hydraulic-press-crusher',t:{en:'Play the hydraulic press crusher',hi:'हाइड्रोलिक प्रेस क्रशर खेलें'}},{app:'power-press-tonnage',t:{en:'Press tonnage calculator',hi:'प्रेस टनेज कैलकुलेटर'}}],
+ seo:{t:{en:'Hydraulic Press Parts and Functions – Interactive Diagram',hi:'हाइड्रोलिक प्रेस के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Learn the parts of a four-pillar hydraulic press: crown, cylinder, ram, platen, pillars, bed, power pack, gauge, valves and two-hand control. Pascal\'s law, uses, safety and a quiz.',hi:'फ़ोर-पिलर हाइड्रोलिक प्रेस के पार्ट्स जानें: क्राउन, सिलेंडर, रैम, प्लेटन, पिलर, बेड, पावर पैक, गेज, वाल्व और टू-हैंड कंट्रोल। पास्कल का नियम, उपयोग, सुरक्षा और क्विज़।'}}
+},
+{
+ id:'bandsaw', slug:'bandsaw-machine-parts-and-functions', icon:'saw',
+ name:{en:'Metal cutting bandsaw',hi:'मेटल कटिंग बैंडसॉ'},
+ short:{en:'Horizontal bandsaw: cuts bars, pipes and sections to length',hi:'हॉरिज़ॉन्टल बैंडसॉ: रॉड, पाइप और सेक्शन को लंबाई में काटती है'},
+ intro:{en:'A horizontal bandsaw cuts metal bars, pipes and sections to length with a continuous toothed steel band running over two wheels. The saw frame (bow) lowers slowly by itself while the blade cuts, so one person can cut many pieces quickly and squarely.',
+        hi:'हॉरिज़ॉन्टल बैंडसॉ दो पहियों पर चलती दाँतेदार स्टील की बंद पट्टी (ब्लेड) से धातु की रॉड, पाइप और सेक्शन को लंबाई में काटती है। ब्लेड काटते समय सॉ फ़्रेम (बो) अपने-आप धीरे-धीरे नीचे आता है, इसलिए एक व्यक्ति कई टुकड़े जल्दी और सीधे काट सकता है।'},
+ parts:[
+  {k:'base',at:[300,440],n:{en:'Base and coolant tank',hi:'बेस और कूलेंट टैंक'},f:{en:'The stand that carries the machine. The coolant tank and pump sit inside it.',hi:'वह स्टैंड जिस पर मशीन टिकी होती है। कूलेंट टैंक और पंप इसके अंदर होते हैं।'},tip:{en:'Top up the coolant and clean the tank of chips every week.',hi:'हर हफ़्ते कूलेंट भरें और टैंक से चिप्स साफ़ करें।'}},
+  {k:'bow',at:[400,170],n:{en:'Saw frame (bow)',hi:'सॉ फ़्रेम (बो)'},f:{en:'The swinging arm that carries both wheels, the blade and the guides. It pivots at the back and comes down into the cut.',hi:'झूलने वाली आर्म जिसमें दोनों पहिये, ब्लेड और गाइड लगे होते हैं। यह पीछे से पिवट होकर कट में नीचे आती है।'},tip:{en:'Lift the bow only by its handle.',hi:'बो को केवल उसके हैंडल से उठाएँ।'}},
+  {k:'blade',at:[260,270],n:{en:'Bandsaw blade',hi:'बैंडसॉ ब्लेड'},f:{en:'A long welded loop of thin steel with teeth. Choose the teeth per inch (TPI) to suit the job thickness: at least 3 teeth should touch the job.',hi:'पतले स्टील की लंबी वेल्ड की हुई बंद पट्टी जिस पर दाँत होते हैं। जॉब की मोटाई के हिसाब से TPI (दाँत प्रति इंच) चुनें: कम से कम 3 दाँत जॉब को छूने चाहिए।'},tip:{en:'Run a new blade in gently for the first few cuts.',hi:'नई ब्लेड से पहले कुछ कट हल्के दबाव से लें।'}},
+  {k:'drive',at:[205,214],n:{en:'Drive wheel',hi:'ड्राइव व्हील'},f:{en:'The wheel turned by the motor and gearbox. It pulls the blade round.',hi:'मोटर और गियरबॉक्स से घूमने वाला पहिया। यह ब्लेड को घुमाता है।'},tip:{en:'Keep wheel covers closed while running.',hi:'चलते समय पहियों के कवर बंद रखें।'}},
+  {k:'idler',at:[598,214],n:{en:'Idler wheel',hi:'आइडलर व्हील'},f:{en:'The free wheel at the other end. It is moved to tension the blade.',hi:'दूसरी तरफ़ का फ़्री पहिया। ब्लेड का टेंशन करने के लिए इसे खिसकाया जाता है।'},tip:{en:'Check the blade tracks in the centre of the wheels.',hi:'जाँचें कि ब्लेड पहियों के बीच में चल रही है।'}},
+  {k:'tension',at:[668,214],n:{en:'Blade tension handle',hi:'ब्लेड टेंशन हैंडल'},f:{en:'Turning it moves the idler wheel to tighten the blade. Correct tension gives straight cuts.',hi:'इसे घुमाने से आइडलर व्हील खिसकता है और ब्लेड कसती है। सही टेंशन से कट सीधा आता है।'},tip:{en:'Release the tension at the end of the day to rest the blade.',hi:'दिन के अंत में टेंशन ढीला करें ताकि ब्लेड को आराम मिले।'}},
+  {k:'guides',at:[342,248],n:{en:'Blade guides',hi:'ब्लेड गाइड'},f:{en:'Roller or carbide guides that twist the blade upright and hold it steady close to the cut.',hi:'रोलर या कार्बाइड गाइड जो ब्लेड को खड़ा मोड़ते हैं और कट के पास उसे स्थिर रखते हैं।'},tip:{en:'Move the guides as close to the job as possible.',hi:'गाइड को जॉब के जितना हो सके पास खिसकाएँ।'}},
+  {k:'vice',at:[430,300],n:{en:'Vice',hi:'वाइस'},f:{en:'Jaws that clamp the bar firmly so it cannot turn or move while cutting. Many vices swivel for angle cuts.',hi:'जॉ जो रॉड को कसकर पकड़ते हैं ताकि कटते समय वह घूमे या हिले नहीं। कई वाइस तिरछे कट के लिए घूम भी जाती हैं।'},tip:{en:'Support long bars at the far end on a stand.',hi:'लंबी रॉड के दूसरे सिरे को स्टैंड पर सहारा दें।'}},
+  {k:'cylinder',at:[553,284],n:{en:'Feed cylinder and valve',hi:'फ़ीड सिलेंडर और वाल्व'},f:{en:'An oil cylinder that lets the bow come down slowly. Its valve sets the feed speed: slower for hard or thick jobs.',hi:'एक तेल सिलेंडर जो बो को धीरे-धीरे नीचे आने देता है। इसका वाल्व फ़ीड स्पीड सेट करता है: सख़्त या मोटे जॉब के लिए धीमी।'},tip:{en:'Too fast a feed breaks teeth and makes crooked cuts.',hi:'बहुत तेज़ फ़ीड से दाँत टूटते हैं और कट टेढ़ा आता है।'}},
+  {k:'motor',at:[190,140],n:{en:'Motor and gearbox',hi:'मोटर और गियरबॉक्स'},f:{en:'Drives the drive wheel at a slow blade speed suited to metal (often 20–80 m/min).',hi:'ड्राइव व्हील को धातु के लायक धीमी ब्लेड स्पीड पर चलाते हैं (अक्सर 20–80 मी/मिनट)।'},tip:{en:'Use the lower speed for hard steel and stainless steel.',hi:'सख़्त स्टील और स्टेनलेस स्टील के लिए कम स्पीड रखें।'}},
+  {k:'coolant',at:[478,228],n:{en:'Coolant hose',hi:'कूलेंट होज़'},f:{en:'Sprays coolant on the blade at the cut to cool it and wash the chips out, so the blade lasts longer.',hi:'कट पर ब्लेड पर कूलेंट डालता है ताकि वह ठंडी रहे और चिप्स बह जाएँ, जिससे ब्लेड ज़्यादा चलती है।'},tip:{en:'Aim the coolant right at the teeth entering the cut.',hi:'कूलेंट ठीक कट में घुसते दाँतों पर डालें।'}},
+  {k:'switch',at:[220,385],n:{en:'Switch box',hi:'स्विच बॉक्स'},f:{en:'Start, stop and emergency stop. Most saws switch off by themselves at the end of the cut.',hi:'स्टार्ट, स्टॉप और इमरजेंसी स्टॉप। ज़्यादातर सॉ कट पूरा होने पर अपने-आप बंद हो जाती हैं।'},tip:{en:'Wait for the blade to stop before taking the piece out.',hi:'टुकड़ा निकालने से पहले ब्लेड रुकने का इंतज़ार करें।'}}
+ ],
+ uses:{en:['Cutting round and square bars to length','Cutting pipes and tubes','Cutting angles, channels and beams','Mitre (angle) cuts on swivel models','Cutting bundles of small bars together'],
+       hi:['गोल और चौकोर रॉड को लंबाई में काटना','पाइप और ट्यूब काटना','एंगल, चैनल और बीम काटना','घूमने वाले मॉडल पर मीटर (तिरछे) कट','छोटी रॉड के बंडल एक साथ काटना']},
+ jobs:{en:['Shaft blanks for lathes','Pipe pieces','Fabrication sections','Billets for forging','Tool steel blocks'],hi:['लेथ के लिए शाफ़्ट ब्लैंक','पाइप के टुकड़े','फ़ैब्रिकेशन सेक्शन','फ़ोर्जिंग के लिए बिलेट','टूल स्टील ब्लॉक']},
+ how:{en:['Clamp the bar in the vice and set the length.','Move the blade guides close to the job and switch on the coolant.','Start the blade and open the feed valve.','The bow lowers slowly while the moving teeth cut through the bar.','At the end of the cut the saw stops; lift the bow and take the piece out.'],
+      hi:['रॉड को वाइस में कसें और लंबाई सेट करें।','ब्लेड गाइड को जॉब के पास लाएँ और कूलेंट चालू करें।','ब्लेड चालू करें और फ़ीड वाल्व खोलें।','बो धीरे-धीरे नीचे आता है और चलते दाँत रॉड को काटते हैं।','कट पूरा होने पर सॉ रुक जाती है; बो उठाएँ और टुकड़ा निकालें।']},
+ fact:{en:'The 3-teeth rule: at least 3 teeth must be in the job at all times. Thin pipe needs fine teeth (10–14 TPI); thick solid bar needs coarse teeth (3–4 TPI or a variable pitch blade).',
+       hi:'3-दाँत नियम: हर समय कम से कम 3 दाँत जॉब में होने चाहिए। पतले पाइप के लिए बारीक दाँत (10–14 TPI); मोटी ठोस रॉड के लिए मोटे दाँत (3–4 TPI या वेरिएबल पिच ब्लेड)।'},
+ safe:{do:{en:['Clamp the job tight in the vice','Keep the blade guard and wheel covers closed','Support long bars on a stand','Wear goggles and keep hands away from the blade','Wait for the blade to stop before removing pieces'],hi:['जॉब को वाइस में कसकर पकड़ें','ब्लेड गार्ड और पहियों के कवर बंद रखें','लंबी रॉड को स्टैंड पर सहारा दें','गॉगल्स पहनें और हाथ ब्लेड से दूर रखें','टुकड़ा निकालने से पहले ब्लेड रुकने दें']},
+       dont:{en:['Hold the job by hand while cutting','Cut with a slack or wrongly-toothed blade','Clear chips from the blade while it runs','Change the blade without isolating power'],hi:['काटते समय जॉब को हाथ से पकड़ना','ढीली या ग़लत दाँतों वाली ब्लेड से काटना','चलती ब्लेड से चिप्स हटाना','बिजली अलग किए बिना ब्लेड बदलना']}},
+ faq:[
+  {q:{en:'What are the parts of a bandsaw machine?',hi:'बैंडसॉ मशीन के पार्ट्स कौन से हैं?'},a:{en:'Base with coolant tank, saw frame (bow), blade, drive and idler wheels, tension handle, blade guides, vice, feed cylinder and valve, motor and gearbox, coolant hose and switch box.',hi:'कूलेंट टैंक वाला बेस, सॉ फ़्रेम (बो), ब्लेड, ड्राइव और आइडलर व्हील, टेंशन हैंडल, ब्लेड गाइड, वाइस, फ़ीड सिलेंडर और वाल्व, मोटर और गियरबॉक्स, कूलेंट होज़ और स्विच बॉक्स।'}},
+  {q:{en:'How do I choose the right bandsaw blade TPI?',hi:'सही बैंडसॉ ब्लेड TPI कैसे चुनें?'},a:{en:'Keep at least 3 teeth in the job: fine teeth for thin walls, coarse teeth for thick solid bars. Use our free bandsaw TPI calculator.',hi:'जॉब में कम से कम 3 दाँत रखें: पतली दीवार के लिए बारीक दाँत, मोटी ठोस रॉड के लिए मोटे दाँत। हमारा मुफ़्त बैंडसॉ TPI कैलकुलेटर देखें।'}},
+  {q:{en:'Why does my bandsaw cut crooked?',hi:'मेरी बैंडसॉ टेढ़ा क्यों काटती है?'},a:{en:'Usual causes: low blade tension, worn teeth, guides too far from the job, too fast a feed or the wrong TPI.',hi:'आम कारण: कम ब्लेड टेंशन, घिसे दाँत, गाइड जॉब से बहुत दूर, बहुत तेज़ फ़ीड या ग़लत TPI।'}},
+  {q:{en:'Bandsaw or cold saw or abrasive cut-off: which is better?',hi:'बैंडसॉ, कोल्ड सॉ या एब्रेसिव कट-ऑफ़: कौन बेहतर है?'},a:{en:'A bandsaw wastes the least metal, cuts large sizes and runs by itself. A cold saw is faster and cleaner on smaller sections. An abrasive cut-off is cheap but hot, noisy and less accurate.',hi:'बैंडसॉ सबसे कम धातु बर्बाद करती है, बड़े साइज़ काटती है और अपने-आप चलती है। कोल्ड सॉ छोटे सेक्शन पर तेज़ और साफ़ काटती है। एब्रेसिव कट-ऑफ़ सस्ती है पर गर्म, शोर वाली और कम सटीक है।'}}
+ ],
+ next:[{app:'bandsaw-tpi',t:{en:'Bandsaw TPI calculator',hi:'बैंडसॉ TPI कैलकुलेटर'}}],
+ seo:{t:{en:'Bandsaw Machine Parts and Functions – Interactive Diagram',hi:'बैंडसॉ मशीन के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Tap each part of a horizontal metal cutting bandsaw: bow, blade, wheels, tension, guides, vice, feed cylinder and coolant. TPI rule, uses, safety and a quiz. Free.',hi:'हॉरिज़ॉन्टल मेटल कटिंग बैंडसॉ के हर पार्ट पर टैप करें: बो, ब्लेड, पहिये, टेंशन, गाइड, वाइस, फ़ीड सिलेंडर और कूलेंट। TPI नियम, उपयोग, सुरक्षा और क्विज़। मुफ़्त।'}}
+},
+{
+ id:'mixer', slug:'concrete-mixer-parts-and-functions', icon:'mixer',
+ name:{en:'Concrete mixer',hi:'कंक्रीट मिक्सर'},
+ short:{en:'One-bag mixer with hydraulic hopper',hi:'हाइड्रोलिक हॉपर वाला वन-बैग मिक्सर'},
+ intro:{en:'A concrete mixer turns cement, sand, aggregate (gitti) and water into an even concrete mix. The hopper is filled on the ground and lifted by hydraulics to tip the material into the turning drum. Blades inside the drum lift and fold the mix until it is ready to pour.',
+        hi:'कंक्रीट मिक्सर सीमेंट, रेत, गिट्टी और पानी को एक समान कंक्रीट में बदलता है। हॉपर ज़मीन पर भरा जाता है और हाइड्रोलिक से उठकर सामग्री को घूमते ड्रम में डालता है। ड्रम के अंदर लगे ब्लेड मिक्स को उठाते और पलटते हैं, जब तक वह डालने के लिए तैयार न हो जाए।'},
+ parts:[
+  {k:'drum',at:[548,206],n:{en:'Mixing drum',hi:'मिक्सिंग ड्रम'},f:{en:'The double-cone steel drum that turns slowly (about 15–20 RPM) to mix the concrete.',hi:'दोहरे कोन वाला स्टील ड्रम जो धीरे-धीरे (लगभग 15–20 RPM) घूमकर कंक्रीट मिलाता है।'},tip:{en:'Wash the drum with water and some aggregate right after work, before concrete sets.',hi:'काम के तुरंत बाद, कंक्रीट जमने से पहले, ड्रम को पानी और थोड़ी गिट्टी से धोएँ।'}},
+  {k:'blades',at:[420,248],n:{en:'Mixing blades',hi:'मिक्सिंग ब्लेड'},f:{en:'Steel blades welded inside the drum. They lift and fold the material so cement coats every stone.',hi:'ड्रम के अंदर वेल्ड किए स्टील ब्लेड। ये सामग्री को उठाते और पलटते हैं ताकि सीमेंट हर पत्थर पर चढ़ जाए।'},tip:{en:'Check the blades for wear; worn blades give a poor mix.',hi:'ब्लेड की घिसावट जाँचें; घिसे ब्लेड से मिक्स ख़राब बनता है।'}},
+  {k:'gear',at:[474,152],n:{en:'Girth gear (ring gear)',hi:'गर्थ गियर (रिंग गियर)'},f:{en:'The big toothed ring around the drum. A small pinion turns it to rotate the drum.',hi:'ड्रम के चारों ओर बड़ा दाँतेदार छल्ला। एक छोटा पिनियन इसे घुमाकर ड्रम चलाता है।'},tip:{en:'Grease the ring gear and keep its guard on.',hi:'रिंग गियर में ग्रीस लगाएँ और उसका गार्ड लगा रखें।'}},
+  {k:'hopper',at:[660,440],n:{en:'Loading hopper',hi:'लोडिंग हॉपर'},f:{en:'The steel bucket filled at ground level with cement, sand and aggregate. It runs up the guide rails and tips into the drum.',hi:'ज़मीन पर सीमेंट, रेत और गिट्टी से भरी जाने वाली स्टील बाल्टी। यह गाइड रेल पर ऊपर जाकर ड्रम में उलटती है।'},tip:{en:'Never stand under a raised hopper.',hi:'उठे हुए हॉपर के नीचे कभी खड़े न हों।'}},
+  {k:'lift',at:[632,360],n:{en:'Hydraulic hopper lift',hi:'हाइड्रोलिक हॉपर लिफ़्ट'},f:{en:'A hydraulic cylinder that lifts the loaded hopper smoothly and lowers it again.',hi:'हाइड्रोलिक सिलेंडर जो भरे हॉपर को आराम से उठाता और फिर नीचे लाता है।'},tip:{en:'Check for oil leaks and keep the hydraulic oil topped up.',hi:'तेल लीक जाँचें और हाइड्रोलिक तेल भरा रखें।'}},
+  {k:'engine',at:[340,370],n:{en:'Diesel engine',hi:'डीज़ल इंजन'},f:{en:'Powers the drum and the hydraulic pump. Some mixers use an electric motor instead.',hi:'ड्रम और हाइड्रोलिक पंप को पावर देता है। कुछ मिक्सर में इसकी जगह इलेक्ट्रिक मोटर होती है।'},tip:{en:'Check engine oil and air filter daily on dusty sites.',hi:'धूल वाली साइट पर रोज़ इंजन ऑयल और एयर फ़िल्टर जाँचें।'}},
+  {k:'gearbox',at:[490,352],n:{en:'Gearbox and pinion',hi:'गियरबॉक्स और पिनियन'},f:{en:'Reduces the engine speed and turns the pinion that drives the girth gear.',hi:'इंजन की स्पीड घटाता है और पिनियन घुमाता है जो गर्थ गियर चलाता है।'},tip:{en:'Check the gearbox oil level every week.',hi:'हर हफ़्ते गियरबॉक्स का तेल लेवल जाँचें।'}},
+  {k:'water',at:[470,110],n:{en:'Water tank',hi:'पानी की टंकी'},f:{en:'Holds the mixing water. A meter or marked valve lets you add the right amount for each batch.',hi:'मिलाने का पानी रखती है। मीटर या निशान वाले वाल्व से हर बैच में सही मात्रा में पानी डाला जाता है।'},tip:{en:'Measure water every batch; extra water makes weak concrete.',hi:'हर बैच में पानी नापें; ज़्यादा पानी से कंक्रीट कमज़ोर बनती है।'}},
+  {k:'chute',at:[318,286],n:{en:'Discharge chute',hi:'डिस्चार्ज च्यूट'},f:{en:'The trough that is swung into the drum mouth to catch the mix and pour it into a trolley or pan.',hi:'वह नाली जिसे ड्रम के मुँह में घुमाकर मिक्स पकड़ा जाता है और ट्रॉली या तसले में डाला जाता है।'},tip:{en:'Keep the drum turning while discharging.',hi:'मिक्स निकालते समय ड्रम घूमता रहने दें।'}},
+  {k:'levers',at:[568,372],n:{en:'Control levers',hi:'कंट्रोल लीवर'},f:{en:'Levers for the hopper up and down, the clutch and the discharge.',hi:'हॉपर ऊपर-नीचे, क्लच और डिस्चार्ज के लिए लीवर।'},tip:{en:'Only one trained operator should work the levers.',hi:'लीवर केवल एक प्रशिक्षित ऑपरेटर ही चलाए।'}},
+  {k:'chassis',at:[250,405],n:{en:'Chassis and wheels',hi:'चेसिस और पहिये'},f:{en:'The steel frame on road wheels that carries everything and lets the mixer be towed between sites.',hi:'पहियों वाला स्टील फ़्रेम जो सब कुछ उठाता है और मिक्सर को एक साइट से दूसरी साइट खींचकर ले जाने देता है।'},tip:{en:'Park on level ground and chock the wheels before work.',hi:'काम से पहले समतल ज़मीन पर खड़ा करें और पहियों के आगे गुटका लगाएँ।'}},
+  {k:'hitch',at:[70,382],n:{en:'Tow hitch',hi:'टो हिच'},f:{en:'The drawbar and ring used to tow the mixer behind a tractor or pickup.',hi:'ड्रॉबार और रिंग जिससे मिक्सर को ट्रैक्टर या पिकअप के पीछे खींचा जाता है।'},tip:{en:'Use a safety chain when towing.',hi:'खींचते समय सेफ़्टी चेन लगाएँ।'}}
+ ],
+ uses:{en:['Mixing M15, M20 and M25 concrete','Roof slabs, beams and columns','Foundations and footings','Roads, floors and pathways','Plaster and mortar for small works'],
+       hi:['M15, M20 और M25 कंक्रीट बनाना','छत की स्लैब, बीम और कॉलम','नींव और फ़ुटिंग','सड़क, फ़र्श और रास्ते','छोटे कामों के लिए प्लास्टर और मसाला']},
+ jobs:{en:['House slabs','Columns','Floors','Village roads','Drains','Boundary walls'],hi:['घर की स्लैब','कॉलम','फ़र्श','गाँव की सड़क','नाली','बाउंड्री दीवार']},
+ how:{en:['Start the engine; the drum begins to turn slowly.','Add part of the water to the drum.','Load cement, sand and aggregate into the hopper on the ground, then lift it to tip into the drum.','Add the rest of the water and mix for about 2 minutes after all material is in.','Swing the chute into the drum and pour the concrete into pans or a trolley.'],
+      hi:['इंजन चालू करें; ड्रम धीरे-धीरे घूमने लगता है।','पानी का कुछ हिस्सा ड्रम में डालें।','ज़मीन पर हॉपर में सीमेंट, रेत और गिट्टी भरें, फिर उसे उठाकर ड्रम में उलटें।','बाक़ी पानी डालें और सारी सामग्री डालने के बाद लगभग 2 मिनट मिलाएँ।','च्यूट को ड्रम में घुमाएँ और कंक्रीट तसलों या ट्रॉली में डालें।']},
+ fact:{en:'A common nominal mix for M20 is 1 : 1.5 : 3 (cement : sand : aggregate) by volume. One 50 kg bag of cement goes in each batch of a one-bag mixer. Keep the water–cement ratio low (about 0.5) for strong concrete.',
+       hi:'M20 का एक आम नॉमिनल मिक्स आयतन से 1 : 1.5 : 3 (सीमेंट : रेत : गिट्टी) है। वन-बैग मिक्सर के हर बैच में 50 किलो का एक सीमेंट बैग जाता है। मज़बूत कंक्रीट के लिए पानी-सीमेंट अनुपात कम (लगभग 0.5) रखें।'},
+ safe:{do:{en:['Park on level ground and chock the wheels','Keep the ring-gear guard in place','Wear a dust mask, gloves and safety shoes','Stop the engine before cleaning inside the drum','Keep people clear of the hopper path'],hi:['समतल ज़मीन पर खड़ा करें और पहियों पर गुटका लगाएँ','रिंग-गियर का गार्ड लगा रखें','डस्ट मास्क, दस्ताने और सेफ़्टी जूते पहनें','ड्रम के अंदर सफ़ाई से पहले इंजन बंद करें','हॉपर के रास्ते से लोगों को दूर रखें']},
+       dont:{en:['Put a hand, shovel or rod into the turning drum','Stand under the raised hopper','Overload the drum beyond its rated batch','Let children near the running mixer'],hi:['घूमते ड्रम में हाथ, फावड़ा या रॉड डालना','उठे हुए हॉपर के नीचे खड़े होना','ड्रम में रेटेड बैच से ज़्यादा भरना','चलते मिक्सर के पास बच्चों को आने देना']}},
+ faq:[
+  {q:{en:'What are the parts of a concrete mixer?',hi:'कंक्रीट मिक्सर के पार्ट्स कौन से हैं?'},a:{en:'Mixing drum, blades, girth (ring) gear, loading hopper, hydraulic hopper lift, diesel engine, gearbox and pinion, water tank, discharge chute, control levers, chassis with wheels and tow hitch.',hi:'मिक्सिंग ड्रम, ब्लेड, गर्थ (रिंग) गियर, लोडिंग हॉपर, हाइड्रोलिक हॉपर लिफ़्ट, डीज़ल इंजन, गियरबॉक्स और पिनियन, पानी की टंकी, डिस्चार्ज च्यूट, कंट्रोल लीवर, पहियों वाली चेसिस और टो हिच।'}},
+  {q:{en:'How long should concrete be mixed in a mixer?',hi:'मिक्सर में कंक्रीट कितनी देर मिलानी चाहिए?'},a:{en:'About 2 minutes after all the materials are in the drum, until the colour and wetness are even. Over-mixing for too long is not needed.',hi:'सारी सामग्री ड्रम में डालने के बाद लगभग 2 मिनट, जब तक रंग और गीलापन एक जैसा न हो जाए। बहुत देर तक मिलाने की ज़रूरत नहीं है।'}},
+  {q:{en:'What is a one-bag concrete mixer?',hi:'वन-बैग कंक्रीट मिक्सर क्या है?'},a:{en:'A mixer sized to take one 50 kg bag of cement with its sand, aggregate and water in each batch, often called a 10/7 mixer (10 cft loaded, 7 cft mixed output).',hi:'ऐसा मिक्सर जिसमें हर बैच में 50 किलो का एक सीमेंट बैग और उसके साथ रेत, गिट्टी और पानी जाता है; इसे अक्सर 10/7 मिक्सर कहते हैं (10 cft भराई, 7 cft मिला हुआ आउटपुट)।'}},
+  {q:{en:'Why is a hydraulic hopper better than a manual hopper?',hi:'हाइड्रोलिक हॉपर मैनुअल हॉपर से बेहतर क्यों है?'},a:{en:'It lifts smoothly with less effort and no winch rope to snap, so batches are faster and the operator is safer.',hi:'यह कम मेहनत में आराम से उठता है और इसमें टूटने वाली विंच रस्सी नहीं होती, इसलिए बैच तेज़ बनते हैं और ऑपरेटर ज़्यादा सुरक्षित रहता है।'}}
+ ],
+ next:[{app:'concrete-mixer-sim',t:{en:'Try the concrete mixer simulator',hi:'कंक्रीट मिक्सर सिम्युलेटर चलाकर देखें'}}],
+ seo:{t:{en:'Concrete Mixer Parts and Functions – Interactive Diagram',hi:'कंक्रीट मिक्सर के पार्ट्स और उनके काम – इंटरैक्टिव डायग्राम'},d:{en:'Learn the parts of a one-bag concrete mixer with hydraulic hopper: drum, blades, ring gear, hopper, engine, water tank, chute and chassis. M20 mix, uses, safety and a quiz.',hi:'हाइड्रोलिक हॉपर वाले वन-बैग कंक्रीट मिक्सर के पार्ट्स जानें: ड्रम, ब्लेड, रिंग गियर, हॉपर, इंजन, पानी की टंकी, च्यूट और चेसिस। M20 मिक्स, उपयोग, सुरक्षा और क्विज़।'}}
+}
+];
+
+/* Know Your Machine: drawings. Each returns SVG content for viewBox 0 0 800 500. Parts are <g data-p="key">. */
+const DEFS = `<defs>
+<linearGradient id="gMv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f7fa"/><stop offset=".45" stop-color="#c4cbd6"/><stop offset="1" stop-color="#78828f"/></linearGradient>
+<linearGradient id="gMh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c8693"/><stop offset=".35" stop-color="#eef1f5"/><stop offset=".7" stop-color="#b5bdc8"/><stop offset="1" stop-color="#6f7986"/></linearGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa58d"/><stop offset="1" stop-color="#3a6f5b"/></linearGradient>
+<linearGradient id="gNd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8a73"/><stop offset="1" stop-color="#2c5747"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a86d6"/><stop offset="1" stop-color="#1d4f95"/></linearGradient>
+<linearGradient id="gBd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e64b0"/><stop offset="1" stop-color="#173e78"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa4b2"/><stop offset="1" stop-color="#5e6877"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a525f"/><stop offset="1" stop-color="#1e232b"/></linearGradient>
+<linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#e39b00"/></linearGradient>
+<linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d3c"/><stop offset="1" stop-color="#c9620a"/></linearGradient>
+<linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef5a4f"/><stop offset="1" stop-color="#b3241c"/></linearGradient>
+<radialGradient id="gBall" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c8cfd9"/><stop offset="1" stop-color="#6c7684"/></radialGradient>
+<radialGradient id="gBallR" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff9a92"/><stop offset="1" stop-color="#b3241c"/></radialGradient>
+<radialGradient id="gBallG" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#8ef0a8"/><stop offset="1" stop-color="#14833a"/></radialGradient>
+<pattern id="pSpin" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0" stroke="#fff" stroke-width="2" opacity=".35"/></pattern>
+<pattern id="pThread" width="5" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L5 0" stroke="#5d6672" stroke-width="1.2"/></pattern>
+<pattern id="pTeeth" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 0L0 6z" fill="#2b3038"/></pattern>
+<pattern id="pGear" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="4" fill="#9aa4b2"/></pattern>
+<filter id="fSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".25"/></filter>
+</defs>`;
+const S = 'stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"';
+const P = (k, inner) => `<g data-p="${k}">${inner}</g>`;
+const ball = (x, y, r = 6, g = 'gBall') => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" ${S}/>`;
+const floor = (y, x1 = 60, x2 = 740) => `<ellipse cx="${(x1 + x2) / 2}" cy="${y + 4}" rx="${(x2 - x1) / 2}" ry="10" fill="#0b1a33" opacity=".12"/>`;
+const wheel = (x, y, r, spokes = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c4cbd6" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" ${S}/>` +
+  Array.from({length: spokes}, (_, i) => { const a = i * Math.PI * 2 / spokes; return `<line x1="${x}" y1="${y}" x2="${(x + Math.cos(a) * r).toFixed(1)}" y2="${(y + Math.sin(a) * r).toFixed(1)}" stroke="#9aa4b2" stroke-width="3"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="${r * .25}" fill="url(#gBall)" ${S}/>`;
+
+const DRAW = {
+/* ---------------- LATHE ---------------- */
+lathe: () => `${floor(470, 70, 730)}
+<rect x="92" y="330" width="138" height="140" rx="4" fill="url(#gNd)" ${S}/><rect x="560" y="330" width="138" height="140" rx="4" fill="url(#gNd)" ${S}/>
+<rect x="110" y="350" width="100" height="90" rx="3" fill="none" stroke="#1b2230" opacity=".35"/><rect x="578" y="350" width="100" height="90" rx="3" fill="none" stroke="#1b2230" opacity=".35"/>
+<rect x="80" y="318" width="630" height="14" rx="3" fill="#59616d" ${S}/>
+${P('bed', `<rect x="70" y="280" width="660" height="40" rx="3" fill="url(#gN)" ${S}/><rect x="70" y="280" width="660" height="9" fill="url(#gMv)" ${S}/><line x1="70" y1="300" x2="730" y2="300" stroke="#1b2230" opacity=".3"/>`)}
+${P('leadscrew', `<rect x="228" y="356" width="490" height="7" fill="url(#gMv)" ${S}/><rect x="228" y="356" width="490" height="7" fill="url(#pThread)"/><rect x="228" y="369" width="490" height="6" fill="url(#gMv)" ${S}/><rect x="710" y="348" width="16" height="34" rx="3" fill="url(#gNd)" ${S}/>`)}
+${P('gearbox', `<rect x="78" y="292" width="154" height="66" rx="5" fill="url(#gNd)" ${S}/><rect x="92" y="300" width="70" height="18" rx="2" fill="#e8edf3" ${S}/><path d="M98 309h58M98 304h40M98 314h50" stroke="#8a94a3" stroke-width="1.2"/>${ball(110, 338, 7)}${ball(150, 338, 7)}${ball(195, 330, 8)}<line x1="195" y1="330" x2="210" y2="312" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(210, 312, 5)}`)}
+${P('headstock', `<path d="M70 282V158q0-18 18-18h144q18 0 18 18v124z" fill="url(#gN)" ${S}/><rect x="90" y="160" width="90" height="26" rx="3" fill="#e8edf3" ${S}/><text x="135" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4f95">TL PATHAK</text>
+<line x1="110" y1="236" x2="96" y2="206" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>${ball(96, 206, 8, 'gBallR')}<line x1="160" y1="236" x2="178" y2="208" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>${ball(178, 208, 8, 'gBallR')}
+<circle cx="110" cy="240" r="9" fill="url(#gG)" ${S}/><circle cx="160" cy="240" r="9" fill="url(#gG)" ${S}/><rect x="200" y="250" width="34" height="18" rx="3" fill="#2b3038"/><circle cx="210" cy="259" r="5" fill="#2ecc71"/><circle cx="224" cy="259" r="5" fill="#e74c3c"/>
+<rect x="250" y="186" width="10" height="48" fill="url(#gMv)" ${S}/>`)}
+${P('chuck', `<rect x="258" y="158" width="34" height="104" rx="6" fill="url(#gMv)" ${S}/><rect x="292" y="182" width="12" height="12" fill="#2b3038" ${S}/><rect x="292" y="226" width="12" height="12" fill="#2b3038" ${S}/><line x1="262" y1="178" x2="288" y2="178" stroke="#6f7986"/><line x1="262" y1="242" x2="288" y2="242" stroke="#6f7986"/>`)}
+${P('job', `<rect x="292" y="193" width="254" height="34" fill="url(#gMv)" ${S}/><rect class="spin" x="292" y="193" width="254" height="34" fill="url(#pSpin)"/>`)}
+${P('tailstock', `<path d="M598 282l6-104q2-8 10-8h62q8 0 10 8l10 104z" fill="url(#gN)" ${S}/><rect x="552" y="200" width="52" height="20" fill="url(#gMv)" ${S}/><path d="M546 210l8-7v14z" fill="#9aa4b2" ${S}/><rect x="696" y="204" width="14" height="12" fill="url(#gMv)" ${S}/>
+<line x1="634" y1="186" x2="650" y2="160" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(650, 160, 6, 'gBallR')}${wheel(722, 210, 24, 3)}`)}
+<g class="mv" data-a="carr">
+${P('saddle', `<rect x="368" y="262" width="154" height="20" rx="2" fill="url(#gN)" ${S}/>`)}
+${P('cross', `<rect x="384" y="247" width="122" height="15" rx="2" fill="url(#gN)" ${S}/><circle cx="398" cy="254" r="4" fill="#e8edf3" ${S}/>`)}
+${P('compound', `<path d="M400 247h92l-8-12h-76z" fill="url(#gNd)" ${S}/>`)}
+${P('toolpost', `<rect x="420" y="199" width="40" height="36" rx="2" fill="url(#gK)" ${S}/><circle cx="430" cy="207" r="3.5" fill="#c4cbd6"/><circle cx="450" cy="207" r="3.5" fill="#c4cbd6"/><path d="M420 218h-18l-6 6h24z" fill="#8a94a3" ${S}/><line x1="452" y1="199" x2="470" y2="186" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(470, 186, 5)}`)}
+${P('apron', `<rect x="384" y="282" width="122" height="106" rx="3" fill="url(#gN)" ${S}/>${wheel(420, 334, 24, 3)}<line x1="420" y1="334" x2="444" y2="334" stroke="#2b3038" stroke-width="3"/><line x1="480" y1="310" x2="494" y2="296" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(494, 296, 5)}<line x1="480" y1="360" x2="496" y2="372" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(496, 372, 5)}`)}
+<g class="chips" opacity="0"><path d="M398 214q-10-8-4-16t12-2" fill="none" stroke="#b78a3a" stroke-width="2.5"/><path d="M392 222q-14 0-12-10" fill="none" stroke="#c99a46" stroke-width="2"/></g>
+</g>`,
+
+/* ---------------- PILLAR DRILL ---------------- */
+drill: () => `${floor(480, 230, 600)}
+${P('motor', `<rect x="515" y="86" width="86" height="78" rx="10" fill="url(#gK)" ${S}/><path d="M528 96v58M542 96v58M556 96v58M570 96v58M584 96v58" stroke="#5e6877" stroke-width="2"/>`)}
+${P('column', `<rect x="455" y="92" width="32" height="352" fill="url(#gMh)" ${S}/>`)}
+${P('base', `<path d="M242 446h330l10 34H232z" fill="url(#gB)" ${S}/><rect x="250" y="440" width="316" height="8" fill="url(#gMv)" ${S}/><path d="M300 444v-4M360 444v-4M420 444v-4" stroke="#1b2230" stroke-width="3"/>`)}
+${P('table', `<rect x="430" y="330" width="74" height="52" rx="6" fill="url(#gBd)" ${S}/><rect x="238" y="346" width="214" height="20" rx="3" fill="url(#gB)" ${S}/><rect x="238" y="346" width="214" height="6" fill="url(#gMv)" ${S}/><line x1="504" y1="364" x2="522" y2="364" stroke="#2b3038" stroke-width="4"/><line x1="522" y1="364" x2="522" y2="382" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>${ball(522, 384, 5)}`)}
+${P('vice', `<rect x="282" y="328" width="148" height="18" rx="2" fill="url(#gK)" ${S}/><rect x="300" y="300" width="13" height="30" fill="url(#gG)" ${S}/><rect x="397" y="300" width="13" height="30" fill="url(#gG)" ${S}/><line x1="410" y1="318" x2="444" y2="318" stroke="#9aa4b2" stroke-width="4"/><line x1="444" y1="304" x2="444" y2="332" stroke="#2b3038" stroke-width="4" stroke-linecap="round"/>`)}
+<rect x="313" y="306" width="84" height="22" fill="url(#gMv)" ${S}/>
+${P('belt', `<path d="M288 96V74q0-20 22-20h200q22 0 22 20v22z" fill="url(#gB)" ${S}/><path d="M300 64h220" stroke="#fff" opacity=".25" stroke-width="3"/>`)}
+${P('head', `<path d="M300 96h220v84q0 26-26 26H326q-26 0-26-26z" fill="url(#gB)" ${S}/><rect x="335" y="196" width="34" height="14" rx="3" fill="url(#gBd)" ${S}/>`)}
+${P('switch', `<rect x="470" y="122" width="34" height="56" rx="4" fill="url(#gK)" ${S}/>${ball(487, 138, 6, 'gBallG')}${ball(487, 162, 8, 'gBallR')}`)}
+${P('feed', `<circle cx="296" cy="150" r="10" fill="url(#gG)" ${S}/><line x1="296" y1="150" x2="262" y2="122" stroke="#9aa4b2" stroke-width="4"/><line x1="296" y1="150" x2="258" y2="168" stroke="#9aa4b2" stroke-width="4"/><line x1="296" y1="150" x2="290" y2="192" stroke="#9aa4b2" stroke-width="4"/>${ball(262, 122, 7, 'gBallR')}${ball(258, 168, 7, 'gBallR')}${ball(290, 192, 7, 'gBallR')}`)}
+<g class="mv" data-a="quill">
+${P('depth', `<rect x="400" y="140" width="5" height="96" fill="url(#gMh)" ${S}/><rect x="395" y="198" width="15" height="8" fill="#5e6877" ${S}/><rect x="395" y="208" width="15" height="8" fill="#5e6877" ${S}/><rect x="362" y="230" width="48" height="7" fill="url(#gG)" ${S}/>`)}
+${P('quill', `<rect x="341" y="204" width="22" height="34" fill="url(#gMh)" ${S}/>`)}
+${P('chuck', `<path d="M335 238h34l-5 26h-24z" fill="url(#gMh)" ${S}/><line x1="338" y1="250" x2="366" y2="250" stroke="#5e6877"/>`)}
+${P('bit', `<rect x="347" y="264" width="10" height="32" fill="url(#gMh)" ${S}/><rect class="spin" x="347" y="264" width="10" height="32" fill="url(#pSpin)"/><path d="M347 296h10l-5 7z" fill="#9aa4b2" ${S}/>`)}
+<g class="chips" opacity="0"><path d="M340 306q-10-4-6-12" fill="none" stroke="#b78a3a" stroke-width="2.5"/><path d="M366 306q12-2 8-12" fill="none" stroke="#c99a46" stroke-width="2.5"/></g>
+</g>`,
+
+/* ---------------- MILLING ---------------- */
+milling: () => `${floor(485, 200, 600)}
+${P('base', `<path d="M226 446h348l8 38H218z" fill="url(#gG)" ${S}/>`)}
+${P('column', `<rect x="318" y="112" width="164" height="336" rx="4" fill="url(#gB)" ${S}/><path d="M330 120v320M470 120v320" stroke="#fff" opacity=".18" stroke-width="3"/>`)}
+${P('knee', `<path d="M290 332h220v114H290z" fill="url(#gB)" ${S}/><path d="M300 344h200M300 434h200" stroke="#1b2230" opacity=".25"/><rect x="368" y="372" width="64" height="40" rx="4" fill="url(#gBd)" ${S}/>`)}
+${P('kneecrank', `<line x1="510" y1="374" x2="532" y2="374" stroke="#9aa4b2" stroke-width="5"/><line x1="532" y1="374" x2="532" y2="398" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>${ball(532, 400, 6, 'gBallR')}`)}
+${P('saddle', `<rect x="280" y="305" width="240" height="27" rx="2" fill="url(#gBd)" ${S}/>`)}
+<g class="mv" data-a="table">
+${P('table', `<rect x="146" y="283" width="508" height="22" rx="2" fill="url(#gG)" ${S}/><rect x="146" y="283" width="508" height="6" fill="url(#gMv)" ${S}/><path d="M190 295h420" stroke="#1b2230" stroke-width="2" stroke-dasharray="30 10" opacity=".5"/><rect x="654" y="289" width="14" height="10" fill="url(#gMv)" ${S}/>${wheel(680, 294, 15, 3)}`)}
+${P('handwheel', `<rect x="132" y="289" width="14" height="10" fill="url(#gMv)" ${S}/>${wheel(120, 294, 15, 3)}<line x1="120" y1="294" x2="108" y2="282" stroke="#2b3038" stroke-width="3"/>${ball(108, 282, 4)}`)}
+${P('vice', `<rect x="338" y="268" width="124" height="15" rx="2" fill="url(#gK)" ${S}/><rect x="346" y="250" width="12" height="20" fill="url(#gG)" ${S}/><rect x="442" y="250" width="12" height="20" fill="url(#gG)" ${S}/>`)}
+<rect x="358" y="252" width="84" height="16" fill="url(#gMv)" ${S}/>
+</g>
+${P('ram', `<rect x="345" y="104" width="110" height="12" rx="2" fill="url(#gG)" ${S}/><rect x="326" y="78" width="148" height="30" rx="4" fill="url(#gB)" ${S}/>`)}
+${P('head', `<path d="M356 96h88v96q0 22-22 22h-44q-22 0-22-22z" fill="url(#gB)" ${S}/><rect x="372" y="120" width="56" height="22" rx="3" fill="#e8edf3" ${S}/><path d="M380 131h40" stroke="#8a94a3" stroke-width="2"/>`)}
+${P('motor', `<rect x="372" y="34" width="56" height="64" rx="8" fill="url(#gK)" ${S}/><path d="M382 42v48M392 42v48M402 42v48M412 42v48M422 42v48" stroke="#5e6877" stroke-width="2"/>`)}
+${P('quillfeed', `<circle cx="456" cy="176" r="8" fill="url(#gG)" ${S}/><line x1="456" y1="176" x2="486" y2="160" stroke="#9aa4b2" stroke-width="4"/><line x1="456" y1="176" x2="484" y2="196" stroke="#9aa4b2" stroke-width="4"/><line x1="456" y1="176" x2="452" y2="206" stroke="#9aa4b2" stroke-width="4"/>${ball(486, 160, 6, 'gBallR')}${ball(484, 196, 6, 'gBallR')}${ball(452, 206, 6, 'gBallR')}`)}
+${P('cutter', `<rect x="392" y="214" width="16" height="16" fill="url(#gMh)" ${S}/><rect x="390" y="230" width="20" height="21" fill="url(#gMh)" ${S}/><rect class="spin" x="390" y="230" width="20" height="21" fill="url(#pSpin)"/>`)}
+<g class="chips" opacity="0"><path d="M386 248q-12-2-10-12" fill="none" stroke="#b78a3a" stroke-width="2.5"/><path d="M414 246q12 2 12-10" fill="none" stroke="#c99a46" stroke-width="2.5"/></g>`,
+
+/* ---------------- HYDRAULIC PRESS ---------------- */
+hpress: () => `${floor(485, 60, 740)}
+${P('control', `<rect x="127" y="338" width="12" height="146" fill="url(#gMh)" ${S}/><rect x="110" y="478" width="46" height="8" fill="url(#gK)" ${S}/><rect x="70" y="300" width="126" height="40" rx="6" fill="url(#gY)" ${S}/>${ball(94, 320, 9, 'gBallG')}${ball(172, 320, 9, 'gBallG')}${ball(133, 316, 11, 'gBallR')}`)}
+<g class="mv" data-a="ram">
+${P('ram', `<rect x="385" y="56" width="30" height="148" fill="url(#gMh)" ${S}/>`)}
+</g>
+${P('cylinder', `<rect x="360" y="10" width="80" height="62" rx="6" fill="url(#gK)" ${S}/><rect x="352" y="60" width="96" height="12" rx="2" fill="url(#gG)" ${S}/><circle cx="440" cy="26" r="5" fill="#c4cbd6" ${S}/><circle cx="440" cy="52" r="5" fill="#c4cbd6" ${S}/>`)}
+${P('pillars', `<rect x="248" y="118" width="20" height="274" fill="url(#gMh)" ${S}/><rect x="532" y="118" width="20" height="274" fill="url(#gMh)" ${S}/>`)}
+${P('crown', `<rect x="214" y="68" width="372" height="58" rx="5" fill="url(#gB)" ${S}/><circle cx="258" cy="97" r="11" fill="url(#gG)" ${S}/><circle cx="542" cy="97" r="11" fill="url(#gG)" ${S}/><text x="400" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" opacity=".9">TL PATHAK</text>`)}
+${P('bed', `<rect x="214" y="388" width="372" height="52" rx="3" fill="url(#gB)" ${S}/><rect x="214" y="388" width="372" height="8" fill="url(#gMv)" ${S}/><rect x="232" y="440" width="336" height="44" fill="url(#gBd)" ${S}/>`)}
+<g class="mv" data-a="slide">
+${P('platen', `<rect x="236" y="200" width="328" height="36" rx="3" fill="url(#gB)" ${S}/><rect x="238" y="196" width="40" height="44" rx="4" fill="url(#gBd)" ${S}/><rect x="522" y="196" width="40" height="44" rx="4" fill="url(#gBd)" ${S}/>`)}
+${P('dies', `<path d="M364 236h72v14l-14 8h-44l-14-8z" fill="url(#gK)" ${S}/>`)}
+</g>
+<g data-p="dies"><path d="M350 388v-18h22l6 6h44l6-6h22v18z" fill="url(#gK)" ${S}/></g>
+<rect x="374" y="360" width="52" height="10" rx="2" fill="url(#gMv)" ${S}/>
+<path d="M718 300C718 120 620 26 444 30" fill="none" stroke="#1b2230" stroke-width="7"/><path d="M706 300C706 140 620 52 444 50" fill="none" stroke="#2c3440" stroke-width="7"/>
+${P('pack', `<rect x="606" y="350" width="128" height="134" rx="5" fill="url(#gB)" ${S}/><rect x="620" y="440" width="100" height="10" rx="3" fill="#fff" opacity=".25"/><rect x="606" y="340" width="128" height="12" rx="3" fill="url(#gBd)" ${S}/>`)}
+${P('motor', `<rect x="612" y="282" width="78" height="54" rx="8" fill="url(#gK)" ${S}/><path d="M624 290v38M636 290v38M648 290v38M660 290v38M672 290v38" stroke="#5e6877" stroke-width="2"/>`)}
+${P('valve', `<rect x="696" y="300" width="36" height="40" rx="3" fill="url(#gG)" ${S}/><line x1="704" y1="300" x2="704" y2="286" stroke="#2b3038" stroke-width="4"/>${ball(704, 284, 5, 'gBallR')}<rect x="716" y="292" width="10" height="8" fill="#5e6877" ${S}/>`)}
+${P('gauge', `<circle cx="650" cy="398" r="20" fill="#fff" ${S} stroke-width="3"/><path d="M637 405a14 14 0 1 1 26 0" fill="none" stroke="#9aa4b2" stroke-width="2"/><line class="needle" x1="650" y1="398" x2="640" y2="406" stroke="#d92f35" stroke-width="2.5"/>`)}`,
+
+/* ---------------- BANDSAW ---------------- */
+bandsaw: () => `${floor(485, 120, 760)}
+${P('base', `<rect x="150" y="330" width="500" height="154" rx="4" fill="url(#gO)" ${S}/><rect x="290" y="352" width="300" height="110" rx="4" fill="none" stroke="#1b2230" opacity=".3"/><rect x="420" y="446" width="60" height="10" rx="2" fill="#1b2230" opacity=".3"/>`)}
+<rect x="138" y="316" width="526" height="16" rx="2" fill="url(#gG)" ${S}/><rect x="664" y="320" width="96" height="6" fill="url(#gMv)" ${S}/><rect x="744" y="300" width="8" height="22" fill="url(#gK)" ${S}/>
+${P('switch', `<rect x="188" y="356" width="64" height="56" rx="5" fill="url(#gK)" ${S}/>${ball(206, 384, 7, 'gBallG')}${ball(232, 384, 9, 'gBallR')}`)}
+${P('cylinder', `<rect x="545" y="258" width="16" height="60" rx="3" fill="url(#gMh)" ${S}/><rect x="540" y="332" width="28" height="12" rx="3" fill="url(#gK)" ${S}/>${ball(554, 352, 6, 'gBallR')}`)}
+${P('vice', `<rect x="366" y="270" width="13" height="48" fill="url(#gK)" ${S}/><rect x="423" y="270" width="13" height="48" fill="url(#gK)" ${S}/><rect x="436" y="291" width="70" height="7" fill="url(#gMv)" ${S}/>${wheel(514, 294, 13, 3)}`)}
+<circle cx="401" cy="298" r="20" fill="url(#gBall)" ${S}/><circle cx="401" cy="298" r="12" fill="none" stroke="#8a94a3" opacity=".6"/>
+<g class="mv" data-a="bow">
+<rect x="551" y="226" width="4" height="40" fill="url(#gMh)"/>
+${P('motor', `<rect x="148" y="116" width="92" height="46" rx="8" fill="url(#gK)" ${S}/><path d="M160 122v34M172 122v34M184 122v34M196 122v34M208 122v34" stroke="#5e6877" stroke-width="2"/><rect x="240" y="122" width="40" height="52" rx="4" fill="url(#gG)" ${S}/>`)}
+${P('bow', `<path d="M205 150h393v40H205z" fill="url(#gO)" ${S}/><rect x="250" y="190" width="300" height="20" rx="3" fill="url(#gO)" ${S}/><rect x="380" y="132" width="44" height="18" rx="6" fill="url(#gK)" ${S}/>`)}
+${P('drive', `<circle cx="205" cy="210" r="62" fill="url(#gO)" ${S}/><circle cx="205" cy="210" r="44" fill="none" stroke="#1b2230" opacity=".3"/><circle cx="205" cy="210" r="11" fill="url(#gBall)" ${S}/>`)}
+${P('idler', `<circle cx="598" cy="210" r="62" fill="url(#gO)" ${S}/><circle cx="598" cy="210" r="44" fill="none" stroke="#1b2230" opacity=".3"/><circle cx="598" cy="210" r="11" fill="url(#gBall)" ${S}/>`)}
+${P('tension', `<rect x="660" y="205" width="16" height="10" fill="url(#gMv)" ${S}/><rect x="676" y="190" width="8" height="40" rx="3" fill="url(#gK)" ${S}/>${ball(680, 186, 6, 'gBallR')}`)}
+${P('blade', `<rect x="205" y="267" width="393" height="6" fill="#d7dce3" ${S}/><rect class="teeth" x="205" y="272" width="393" height="6" fill="url(#pTeeth)"/>`)}
+${P('guides', `<rect x="330" y="218" width="24" height="64" rx="3" fill="url(#gK)" ${S}/><rect x="448" y="218" width="24" height="64" rx="3" fill="url(#gK)" ${S}/><circle cx="342" cy="270" r="5" fill="#c4cbd6"/><circle cx="460" cy="270" r="5" fill="#c4cbd6"/>`)}
+${P('coolant', `<path d="M490 206q22 10 4 34l-10 22" fill="none" stroke="#1e7bd6" stroke-width="5" stroke-linecap="round"/><circle cx="484" cy="264" r="3.5" fill="#1e7bd6"/>`)}
+</g>`,
+
+/* ---------------- CONCRETE MIXER ---------------- */
+mixer: () => `${floor(485, 40, 760)}
+<rect x="396" y="132" width="10" height="266" fill="url(#gK)"/><rect x="546" y="132" width="10" height="266" fill="url(#gK)"/>
+${P('water', `<rect x="380" y="90" width="190" height="50" rx="20" fill="url(#gB)" ${S}/><rect x="460" y="80" width="30" height="12" rx="3" fill="url(#gBd)" ${S}/><path d="M392 140q0 40-34 70" fill="none" stroke="#1d4f95" stroke-width="5"/><circle cx="430" cy="115" r="9" fill="#fff" ${S}/>`)}
+${P('chute', `<path d="M372 230l12 16-70 76-20-10z" fill="url(#gG)" ${S}/><path d="M376 238l-70 72" stroke="#1b2230" opacity=".35"/>`)}
+${P('drum', `<path d="M430 160v170l-66-36v-98z" fill="url(#gY)" ${S}/><path d="M514 160v170l66-36v-98z" fill="url(#gY)" ${S}/><rect x="430" y="160" width="84" height="170" fill="url(#gY)" ${S}/><ellipse cx="364" cy="245" rx="10" ry="49" fill="#3b4250" ${S}/><ellipse cx="580" cy="245" rx="10" ry="49" fill="#3b4250" ${S}/><path d="M440 176v138M504 176v138" stroke="#fff" opacity=".25" stroke-width="3"/>`)}
+${P('blades', `<clipPath id="cw"><ellipse cx="420" cy="248" rx="28" ry="54"/></clipPath><ellipse cx="420" cy="248" rx="28" ry="54" fill="#2b2f36" ${S}/><g clip-path="url(#cw)"><g class="rot" data-c="420,248"><rect x="414" y="190" width="12" height="116" fill="#8a94a3"/><rect x="364" y="242" width="112" height="12" fill="#a8b0bc"/></g></g><ellipse cx="420" cy="248" rx="28" ry="54" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`)}
+${P('gear', `<rect x="463" y="150" width="18" height="190" rx="3" fill="url(#gK)" ${S}/><rect class="teeth" x="465" y="150" width="14" height="190" fill="url(#pGear)" opacity=".7"/>`)}
+${P('chassis', `<rect x="150" y="396" width="490" height="16" rx="3" fill="url(#gK)" ${S}/><rect x="174" y="412" width="12" height="66" fill="url(#gMh)" ${S}/><rect x="164" y="476" width="32" height="8" rx="2" fill="url(#gK)" ${S}/><circle cx="500" cy="440" r="40" fill="#1e232b" ${S}/><circle cx="500" cy="440" r="22" fill="url(#gBall)" ${S}/><circle cx="500" cy="440" r="6" fill="#4a525f"/><path d="M450 412h100" stroke="#1b2230" stroke-width="2"/>`)}
+${P('hitch', `<path d="M152 398L70 380l2-8 82 16z" fill="url(#gK)" ${S}/><circle cx="62" cy="377" r="10" fill="none" stroke="#2b3038" stroke-width="5"/>`)}
+${P('engine', `<rect x="286" y="334" width="128" height="62" rx="6" fill="url(#gR)" ${S}/><path d="M300 344v40M312 344v40M324 344v40" stroke="#7a130e" stroke-width="2.5"/><rect x="340" y="346" width="60" height="24" rx="3" fill="#e8edf3" ${S}/><text x="370" y="362" text-anchor="middle" font-size="10" font-weight="800" fill="#b3241c">DIESEL</text><rect x="300" y="296" width="9" height="40" fill="url(#gK)" ${S}/><rect x="294" y="292" width="21" height="8" rx="2" fill="url(#gK)" ${S}/>`)}
+${P('gearbox', `<rect x="466" y="336" width="56" height="60" rx="5" fill="url(#gG)" ${S}/><circle cx="494" cy="352" r="10" fill="url(#gBall)" ${S}/>`)}
+${P('levers', `<line x1="536" y1="396" x2="528" y2="352" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>${ball(528, 350, 6, 'gBallR')}<line x1="552" y1="396" x2="558" y2="356" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>${ball(558, 354, 6, 'gBallR')}`)}
+<path d="M612 478L588 232M664 478L640 232" stroke="#5e6877" stroke-width="7" stroke-linecap="round"/>
+${P('lift', `<path d="M628 412L604 300" stroke="#8a94a3" stroke-width="12" stroke-linecap="round"/><path class="rod" d="M604 300L596 262" stroke="#e8edf3" stroke-width="6" stroke-linecap="round"/>`)}
+<g class="mv" data-a="hopper">
+${P('hopper', `<path d="M606 420h112l-14 58h-84z" fill="url(#gG)" ${S}/><path d="M612 428h100" stroke="#1b2230" opacity=".35"/><path d="M620 434l10 6 14-4 12 6 14-5 12 5 14-6" fill="none" stroke="#7d6a4f" stroke-width="3"/>`)}
+</g>`
+};
+
+/* animation: t = seconds since run start, returns nothing; el = svg root */
+const ANIM = {
+ lathe: (sv, t) => { const x = -((t * 22) % 130); mv(sv, 'carr', `translate(${x} 0)`); spin(sv, t * 60); chips(sv, 1); },
+ drill: (sv, t) => { const c = (t % 4) / 4, y = c < .6 ? c / .6 * 16 : (1 - c) / .4 * 16; mv(sv, 'quill', `translate(0 ${y.toFixed(1)})`); spin(sv, t * 80); chips(sv, c > .25 && c < .6 ? 1 : 0); },
+ milling: (sv, t) => { mv(sv, 'table', `translate(${(Math.sin(t * .8) * 70).toFixed(1)} 0)`); spin(sv, t * 90); chips(sv, 1); },
+ hpress: (sv, t) => { const c = (t % 5) / 5, y = c < .45 ? c / .45 * 104 : c < .6 ? 104 : (1 - c) / .4 * 104; mv(sv, 'ram', `translate(0 ${y.toFixed(1)})`); mv(sv, 'slide', `translate(0 ${y.toFixed(1)})`); const n = sv.querySelector('.needle'); if (n) { const a = c > .38 && c < .62 ? 150 : 20; n.setAttribute('transform', `rotate(${a} 650 398)`); } },
+ bandsaw: (sv, t) => { const c = (t % 6) / 6, y = c < .8 ? c / .8 * 40 : (1 - c) / .2 * 40; mv(sv, 'bow', `translate(0 ${y.toFixed(1)})`); pat('pTeeth', `translate(${(-t * 40) % 8} 0)`); },
+ mixer: (sv, t) => { const r = sv.querySelector('.rot'); if (r) r.setAttribute('transform', `rotate(${(t * 90) % 360} 420 248)`); pat('pGear', `translate(0 ${(t * 18) % 9})`);
+   const c = (t % 8) / 8, u = c < .3 ? c / .3 : c < .55 ? 1 : c < .8 ? 1 - (c - .55) / .25 : 0, e = u * u * (3 - 2 * u);
+   mv(sv, 'hopper', `translate(${(-52 * e).toFixed(1)} ${(-210 * e).toFixed(1)}) rotate(${(-62 * e).toFixed(1)} 662 449)`); }
+};
+function mv(sv, a, tr) { const g = sv.querySelector(`[data-a="${a}"]`); if (g) g.setAttribute('transform', tr); }
+function pat(id, tr) { const p = document.getElementById(id); if (p) p.setAttribute('patternTransform', tr); }
+function spin(sv, d) { pat('pSpin', `translate(0 ${(d % 14).toFixed(1)})`); }
+function chips(sv, o) { sv.querySelectorAll('.chips').forEach(c => c.setAttribute('opacity', o)); }
+
+/* =================== UI =================== */
+const Q = new URLSearchParams(location.search);
+const EMBED = Q.get('embed') === '1';
+if (EMBED) document.body.classList.add('embed');
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }};
+let L = Q.get('lang') || store.get('kymLang', 'en'); if (!['en', 'hi'].includes(L)) L = 'en';
+const T = {
+ en:{all:'All',title:'Know Your Machine',sub:'TLP Yantra Gurukul',heroH:'Know Your Machine',heroP:'Tap every part of real workshop machines to learn its name and job. Run the machine, then test yourself.',open:'Explore parts',parts:'parts',
+  run:'Run machine',stop:'Stop',guide:'Guide me',nums:'Numbers',tapHint:'Tap any part of the machine, or a red number, to learn what it does.',prev:'‹ Previous',next:'Next ›',listen:'Listen',
+  tUses:'Uses',tHow:'How it works',tSafe:'Safety',tQuiz:'Quiz',usedFor:'What is it used for?',makes:'Jobs it makes',howH:'How it works, step by step',fact:'Good to know',do:'Do',dont:'Don\'t',
+  qStart:'Test yourself: 6 questions. Tap the right part on the machine.',start:'Start quiz',tapThe:'Tap the',which:'Which part does this?',right:'Right!',wrong:'Not quite. This is the',again:'Try again',scoreOf:'out of',
+  great:'Excellent! You know this machine.',good:'Good! Tap the parts once more and try again.',low:'Keep learning: use "Guide me", then try again.',tryNext:'Try next',other:'Other machines',q:'Question',
+  foot:'Free learning by <a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL Pathak Group</a>, Howrah · 60+ years in machines'},
+ hi:{all:'सभी',title:'अपनी मशीन जानें',sub:'TLP यंत्र गुरुकुल',heroH:'अपनी मशीन जानें',heroP:'असली वर्कशॉप मशीनों के हर पार्ट पर टैप करें और उसका नाम और काम सीखें। मशीन चलाकर देखें, फिर ख़ुद को परखें।',open:'पार्ट्स देखें',parts:'पार्ट्स',
+  run:'मशीन चलाएँ',stop:'रोकें',guide:'मुझे सिखाएँ',nums:'नंबर',tapHint:'मशीन के किसी भी पार्ट या लाल नंबर पर टैप करें और जानें कि वह क्या करता है।',prev:'‹ पिछला',next:'अगला ›',listen:'सुनें',
+  tUses:'उपयोग',tHow:'कैसे काम करती है',tSafe:'सुरक्षा',tQuiz:'क्विज़',usedFor:'इसका उपयोग किसलिए होता है?',makes:'इससे बनने वाले जॉब',howH:'कैसे काम करती है, क़दम दर क़दम',fact:'काम की बात',do:'करें',dont:'न करें',
+  qStart:'ख़ुद को परखें: 6 सवाल। मशीन पर सही पार्ट पर टैप करें।',start:'क्विज़ शुरू करें',tapThe:'इस पर टैप करें:',which:'कौन सा पार्ट यह काम करता है?',right:'सही!',wrong:'नहीं। यह है',again:'फिर से करें',scoreOf:'में से',
+  great:'बहुत बढ़िया! आप यह मशीन जानते हैं।',good:'अच्छा! पार्ट्स एक बार और देखें और फिर कोशिश करें।',low:'सीखते रहें: "मुझे सिखाएँ" दबाएँ, फिर कोशिश करें।',tryNext:'आगे यह करें',other:'दूसरी मशीनें',q:'सवाल',
+  foot:'<a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL पाठक ग्रुप</a>, हावड़ा की ओर से मुफ़्त शिक्षा · मशीनों में 60+ साल'}
+};
+const t = k => T[L][k];
+const x = o => (o && typeof o === 'object' && 'en' in o) ? (o[L] || o.en) : o;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const APPN = {'woodturning-lathe-sim': '🪵', 'lathe-rpm': '🧮', 'pillar-drill-sim': '🛠️', 'learn-vernier': '📏', 'learn-dial': '⏱️', 'hydraulic-press-crusher': '🎮', 'power-press-tonnage': '🧮', 'bandsaw-tpi': '🧮', 'concrete-mixer-sim': '🏗️'};
+$('defs').innerHTML = DEFS;
+const svgOf = (m, hs) => `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(x(m.name))}">${DRAW[m.id]()}${hs ? `<g class="hsl">${m.parts.map((p, i) => `<g class="hs" data-h="${p.k}" transform="translate(${p.at[0]} ${p.at[1]})"><circle r="15"/><text>${i + 1}</text></g>`).join('')}</g>` : ''}</svg>`;
+
+let cur = null, sel = -1, running = false, raf = 0, t0 = 0, tour = 0, quiz = null, tab = 'uses';
+function setLang(l) { L = l; store.set('kymLang', l); document.documentElement.lang = l; document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); render(); }
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+function speak(txt) { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/<[^>]+>/g, '')); u.lang = L === 'hi' ? 'hi-IN' : 'en-IN'; const v = s.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(L === 'hi' ? 'hi' : 'en-in')); if (v) u.voice = v; u.rate = .95; s.speak(u); } catch (e) {} }
+function hush() { try { window.speechSynthesis && speechSynthesis.cancel() } catch (e) {} }
+
+function render() {
+ stopRun(); stopTour(); hush();
+ const id = location.hash.slice(1); cur = M.find(m => m.id === id) || null;
+ $('bkT').textContent = t('all');
+ if (!cur) { renderList(); return; }
+ renderMachine();
+}
+function renderList() {
+ document.title = `${t('title')} · TLP Yantra Gurukul`;
+ $('ttl').innerHTML = `${esc(t('title'))}<small>${esc(t('sub'))}</small>`; $('bk').style.visibility = 'hidden';
+ $('main').innerHTML = `<div class="hero"><h2>${esc(t('heroH'))}</h2><p>${esc(t('heroP'))}</p></div><div class="grid">${M.map(m => `<a class="mc" href="#${m.id}"><span class="th">${svgOf(m, false)}</span><span class="bd"><b>${esc(x(m.name))}</b><span class="s">${esc(x(m.short))}</span><span class="go">${m.parts.length} ${esc(t('parts'))} · ${esc(t('open'))} ›</span></span></a>`).join('')}</div><p class="foot">${t('foot')}</p>`;
+ scrollTo(0, 0);
+}
+function renderMachine() {
+ const m = cur; sel = -1; quiz = null;
+ document.title = `${x(m.name)} · ${t('title')}`;
+ $('ttl').innerHTML = `${esc(x(m.name))}<small>${esc(t('title'))}</small>`; $('bk').style.visibility = '';
+ $('main').innerHTML = `<div class="card intro">${esc(x(m.intro))}</div>
+<div class="lay"><div class="card stage"><div class="st" id="st">${svgOf(m, true)}</div>
+<div class="tb"><button class="pri" id="bRun" type="button">▶ ${esc(t('run'))}</button><button id="bTour" type="button" aria-pressed="false">🎓 ${esc(t('guide'))}</button><span class="sp"></span><button id="bNum" type="button" aria-pressed="true">① ${esc(t('nums'))}</button></div></div>
+<div><div class="card info" id="info"></div><div class="card sec"><div class="chips" id="chips">${m.parts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${i + 1}</b>${esc(x(p.n))}</button>`).join('')}</div></div></div></div>
+<div class="card sec"><div class="tabs" role="tablist">${[['uses', 'tUses'], ['how', 'tHow'], ['safe', 'tSafe'], ['quiz', 'tQuiz']].map(([k, l]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${esc(t(l))}</button>`).join('')}</div><div class="pane" id="pane"></div></div>
+<div class="card sec nxc"><h3>${esc(t('tryNext'))}</h3><div class="next">${m.next.map(n => `<a href="../index.html#app-${n.app}" target="_top"><i>${APPN[n.app] || '▶️'}</i>${esc(x(n.t))}</a>`).join('')}${EMBED ? '' : M.filter(o => o !== m).map(o => `<a href="#${o.id}"><i>⚙️</i>${esc(x(o.name))}</a>`).join('')}</div></div>
+<p class="foot">${t('foot')}</p>`;
+ const st = $('st');
+ st.addEventListener('click', e => {
+  const h = e.target.closest('.hs'), p = e.target.closest('[data-p]');
+  let k = h ? h.dataset.h : p ? p.dataset.p : null;
+  if (!k) { const sv = st.querySelector('svg'), r = sv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 800, py = (e.clientY - r.top) / r.height * 500; let best = null, bd = 60; cur.parts.forEach(q => { const d = Math.hypot(q.at[0] - px, q.at[1] - py); if (d < bd) { bd = d; best = q.k } }); k = best; }
+  if (!k) return; stopTour();
+  const i = cur.parts.findIndex(q => q.k === k); if (quiz) answer(i); else pick(i, true);
+ });
+ $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; stopTour(); if (quiz) { answer(+b.dataset.i); return; } pick(+b.dataset.i, true); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
+ $('bRun').onclick = () => running ? stopRun() : startRun();
+ $('bTour').onclick = () => tour ? stopTour() : startTour();
+ $('bNum').onclick = () => { const on = !st.classList.toggle('nonum'); $('bNum').setAttribute('aria-pressed', on); };
+ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(c => c.setAttribute('aria-selected', c === b)); if (tab !== 'quiz') endQuiz(); pane(); });
+ showInfo(); pane(); scrollTo(0, 0);
+}
+function pick(i, say) {
+ sel = i; const p = cur.parts[i], st = $('st');
+ st.classList.toggle('sel', i >= 0);
+ st.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.p === p.k));
+ st.querySelectorAll('.hs').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.h === p.k));
+ document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+ showInfo(); if (say && tour) speak(`${x(p.n)}. ${x(p.f)}`);
+}
+function showInfo() {
+ const box = $('info'); if (!box) return;
+ if (quiz) { box.innerHTML = quizHtml(); return; }
+ if (sel < 0) { box.innerHTML = `<p class="hint"><i>👆</i>${esc(t('tapHint'))}</p>`; return; }
+ const p = cur.parts[sel], other = L === 'hi' ? p.n.en : p.n.hi;
+ box.innerHTML = `<div class="nm"><span class="no">${sel + 1}</span><h2>${esc(x(p.n))}<small>${esc(other)}</small></h2></div><p>${esc(x(p.f))}</p><div class="tip">💡 ${esc(x(p.tip))}</div>
+<div class="nav"><button type="button" id="pv">${esc(t('prev'))}</button><button type="button" class="say" id="sy" aria-label="${esc(t('listen'))}">🔊</button><button type="button" id="nx">${esc(t('next'))}</button></div>`;
+ $('pv').onclick = () => { stopTour(); pick((sel - 1 + cur.parts.length) % cur.parts.length) };
+ $('nx').onclick = () => { stopTour(); pick((sel + 1) % cur.parts.length) };
+ $('sy').onclick = () => speak(`${x(p.n)}. ${x(p.f)} ${x(p.tip)}`);
+}
+function pane() {
+ const m = cur, el = $('pane'); if (!el) return;
+ if (tab === 'uses') el.innerHTML = `<h3>${esc(t('usedFor'))}</h3><ul>${x(m.uses).map(u => `<li>${esc(u)}</li>`).join('')}</ul><h3 style="margin-top:14px">${esc(t('makes'))}</h3><div class="jobs">${x(m.jobs).map(j => `<span>${esc(j)}</span>`).join('')}</div>`;
+ else if (tab === 'how') el.innerHTML = `<h3>${esc(t('howH'))}</h3><ol>${x(m.how).map(u => `<li>${esc(u)}</li>`).join('')}</ol><div class="fact"><b>${esc(t('fact'))}</b>${esc(x(m.fact))}</div><p style="margin-top:12px"><button class="big" type="button" id="hRun">▶ ${esc(t('run'))}</button></p>`;
+ else if (tab === 'safe') el.innerHTML = `<div class="sf"><div class="d"><h4>✅ ${esc(t('do'))}</h4><ul>${x(m.safe.do).map(u => `<li>${esc(u)}</li>`).join('')}</ul></div><div class="n"><h4>⛔ ${esc(t('dont'))}</h4><ul>${x(m.safe.dont).map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div>`;
+ else el.innerHTML = `<p>${esc(t('qStart'))}</p><button class="big" type="button" id="qGo">${esc(t('start'))}</button>`;
+ const hr = $('hRun'); if (hr) hr.onclick = () => { startRun(); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
+ const qg = $('qGo'); if (qg) qg.onclick = startQuiz;
+}
+/* run animation */
+function startRun() { if (running) return; running = true; $('st').classList.add('running'); t0 = performance.now(); const b = $('bRun'); if (b) b.textContent = '⏸ ' + t('stop'); const sv = $('st').querySelector('svg');
+ const step = n => { if (!running) return; ANIM[cur.id](sv, (n - t0) / 1000); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+function stopRun() { running = false; cancelAnimationFrame(raf); const s0 = $('st'); if (s0) s0.classList.remove('running'); const b = $('bRun'); if (b) b.textContent = '▶ ' + t('run'); }
+/* guided tour */
+function startTour() { endQuiz(); const b = $('bTour'); b.setAttribute('aria-pressed', 'true'); let i = sel < 0 ? 0 : sel; pick(i, false); tour = 1; speak(`${x(cur.parts[i].n)}. ${x(cur.parts[i].f)}`);
+ const go = () => { if (!tour) return; i++; if (i >= cur.parts.length) { stopTour(); return; } pick(i, true); tour = setTimeout(go, 6500); }; tour = setTimeout(go, 6500); }
+function stopTour() { if (tour) clearTimeout(tour); tour = 0; const b = $('bTour'); if (b) b.setAttribute('aria-pressed', 'false'); }
+/* quiz */
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a; }
+function startQuiz() { stopTour(); pick(-1); const idx = shuffle(cur.parts.map((_, i) => i)).slice(0, 6); quiz = {qs: idx.map((i, n) => ({i, type: n % 2 ? 'f' : 'n'})), n: 0, score: 0, done: false, ans: null}; $('st').classList.add('quiz-on'); document.body.classList.add('qz'); $('st').classList.remove('sel'); showInfo(); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); $('pane').innerHTML = `<p>${esc(t('qStart'))}</p>`; }
+function endQuiz() { document.body.classList.remove('qz'); if (!quiz) return; quiz = null; const st = $('st'); if (st) { st.classList.remove('quiz-on'); } pick(-1); }
+function quizHtml() {
+ const z = quiz;
+ if (z.done) { const s = z.score, msg = s >= 5 ? t('great') : s >= 3 ? t('good') : t('low'); return `<div style="text-align:center"><div class="score">${s}/${z.qs.length}</div><p>${esc(msg)}</p><button class="big" type="button" onclick="startQuiz()">${esc(t('again'))}</button></div>`; }
+ const q = z.qs[z.n], p = cur.parts[q.i];
+ let h = `<div class="qf">${esc(t('q'))} ${z.n + 1}/${z.qs.length}</div><div class="qbar"><i style="width:${z.n / z.qs.length * 100}%"></i></div>`;
+ h += q.type === 'n' ? `<div class="q">👆 ${esc(t('tapThe'))} <span style="color:var(--red)">${esc(x(p.n))}</span></div>` : `<div class="q">👆 ${esc(t('which'))}</div><div class="qf">“${esc(x(p.f))}”</div>`;
+ if (z.ans != null) { const ok = z.ans === q.i; h += `<div class="res ${ok ? 'ok' : 'no'}">${ok ? '✅ ' + esc(t('right')) + ' ' + esc(x(p.n)) : '❌ ' + esc(t('wrong')) + ' ' + esc(x(p.n))}</div><p style="margin-top:10px"><button class="big" type="button" onclick="nextQ()">${esc(t('next'))}</button></p>`; }
+ return h;
+}
+function answer(i) { const z = quiz; if (!z || z.done || z.ans != null || i < 0) return; z.ans = i; const q = z.qs[z.n]; if (i === q.i) z.score++; pick(q.i); try { navigator.vibrate && navigator.vibrate(i === q.i ? 30 : [40, 40, 40]) } catch (e) {} }
+function nextQ() { const z = quiz; z.ans = null; z.n++; if (z.n >= z.qs.length) z.done = true; pick(-1); $('st').classList.remove('sel'); }
+window.startQuiz = startQuiz; window.nextQ = nextQ;
+addEventListener('hashchange', render);
+setLang(L);
+</script>
+</body>
+</html>

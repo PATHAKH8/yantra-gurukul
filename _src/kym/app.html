@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Know Your Machine · TLP Yantra Gurukul</title>
+<meta name="description" content="Tap each part of a lathe, drill, milling machine, hydraulic press, bandsaw and concrete mixer to learn what it does. English and Hindi. Free, by TL Pathak Group.">
+<style>
+:root{--blue:#0b3d91;--blue2:#062a66;--red:#d92f35;--ink:#14213d;--mut:#5a6680;--line:#dfe4ee;--bg:#eef2f8;--yel:#ffcc00;--ok:#14833a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .bk{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{font-size:17px;margin:0;flex:1;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+main{max-width:1060px;margin:0 auto;padding:14px 12px 40px}
+.embed .top .bk,.embed .intro,.embed .foot,.embed .nxc{display:none}
+/* list */
+.hero{background:linear-gradient(120deg,#0b3d91,#5b21b6);color:#fff;border-radius:18px;padding:18px 18px;margin-bottom:14px}
+.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,61,145,.06);transition:transform .15s}
+.mc:active{transform:scale(.98)}
+.mc .th{background:linear-gradient(180deg,#f7f9fc,#e6ecf5);aspect-ratio:16/10;display:block}
+.mc .th svg{width:100%;height:100%;display:block}
+.mc .bd{padding:12px 14px 14px}.mc b{font-size:17px;display:block}.mc span.s{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.mc .go{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+/* machine */
+.lay{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+@media(max-width:820px){.lay{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(11,61,145,.06)}
+.intro{padding:12px 14px;margin-bottom:12px;font-size:15px;color:#2b3550}
+.stage{overflow:hidden;position:sticky;top:62px;z-index:2}
+@media(max-width:820px){.stage{top:56px}}
+.st{background:linear-gradient(180deg,#fbfcfe,#e5ebf4);display:block;width:100%;aspect-ratio:8/5;touch-action:manipulation}
+.st svg{width:100%;height:100%;display:block}
+.st [data-p]{cursor:pointer;transition:opacity .25s,filter .25s}
+.st.sel [data-p]{opacity:.22}
+.st.sel [data-p].on{opacity:1;filter:drop-shadow(0 0 3px #ffd400) drop-shadow(0 0 7px #ffb800)}
+.hs{cursor:pointer}.hs circle{fill:var(--red);stroke:#fff;stroke-width:3;transition:r .2s}
+.hs text{fill:#fff;font:800 16px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:var(--yel);stroke:var(--ink)}.hs.on text{fill:var(--ink)}
+.nonum .hs{display:none}
+.quiz-on .hs,.running .hs{display:none}
+.qz #chips{display:none}
+.tb{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tb button{border:1px solid var(--line);background:#f5f7fb;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.tb button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tb button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb .sp{flex:1}
+.info{padding:14px 16px;min-height:150px}
+.info .nm{display:flex;align-items:center;gap:10px}
+.info .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yel);color:var(--ink);font-weight:800;display:grid;place-items:center;border:2px solid var(--ink)}
+.info h2{margin:0;font-size:20px;line-height:1.2}.info h2 small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.info p{margin:10px 0 0}
+.info .tip{background:#fff8db;border:1px solid #f2dc87;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:14.5px}
+.info .nav{display:flex;gap:8px;margin-top:12px}
+.info .nav button{flex:1;border:1px solid var(--line);background:#f5f7fb;border-radius:12px;padding:9px;font-weight:700}
+.info .nav button.say{flex:none}
+.hint{color:var(--mut);font-size:15px;display:flex;gap:10px;align-items:center}
+.hint i{font-style:normal;font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.chips button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11.5px;margin-right:5px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{border:0;background:none;padding:9px 13px;border-radius:10px;font-weight:700;color:var(--mut);white-space:nowrap;font-size:14.5px}
+.tabs button[aria-selected=true]{background:#e8efff;color:var(--blue)}
+.pane{padding:14px 16px}
+.pane h3{margin:4px 0 8px;font-size:16.5px}
+.pane ul,.pane ol{margin:0;padding-left:20px}.pane li{margin:5px 0}
+.jobs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.jobs span{background:#eef3fb;border-radius:999px;padding:4px 10px;font-size:13.5px}
+.fact{background:linear-gradient(120deg,#0b3d91,#1d5fc4);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.fact b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.8;margin-bottom:3px}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.sf{grid-template-columns:1fr}}
+.sf div{border-radius:14px;padding:10px 12px}.sf .d{background:#e9f8ee;border:1px solid #bfe7cb}.sf .n{background:#fdecec;border:1px solid #f4c4c4}
+.sf h4{margin:0 0 4px}.sf ul{padding-left:18px}
+.q{font-size:17px;font-weight:700;margin:4px 0 6px}
+.qf{font-size:15px;color:var(--mut)}
+.qbar{height:8px;background:#e6ebf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}.qbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.res{border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
+.res.ok{background:#e9f8ee;color:var(--ok)}.res.no{background:#fdecec;color:#b3241c}
+.big{border:0;background:var(--red);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px}
+.score{font-size:40px;font-weight:800;color:var(--blue);line-height:1}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:14px 16px}
+.next a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#f9fbfe}
+.next a i{font-style:normal;font-size:22px}
+.sec{margin-top:14px}
+.sec>h3{margin:0;padding:12px 16px 0;font-size:16px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.foot a{color:var(--blue)}
+.flash{animation:fl .5s 2}@keyframes fl{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<header class="top"><a class="bk" id="bk" href="#">‹ <span id="bkT">All</span></a><h1 id="ttl">Know Your Machine<small>TLP Yantra Gurukul</small></h1>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="hi">हिंदी</button></div></header>
+<main id="main"></main>
+<script>
+"use strict";
+/*DATA*/
+/*DRAW*/
+/* =================== UI =================== */
+const Q = new URLSearchParams(location.search);
+const EMBED = Q.get('embed') === '1';
+if (EMBED) document.body.classList.add('embed');
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }};
+let L = Q.get('lang') || store.get('kymLang', 'en'); if (!['en', 'hi'].includes(L)) L = 'en';
+const T = {
+ en:{all:'All',title:'Know Your Machine',sub:'TLP Yantra Gurukul',heroH:'Know Your Machine',heroP:'Tap every part of real workshop machines to learn its name and job. Run the machine, then test yourself.',open:'Explore parts',parts:'parts',
+  run:'Run machine',stop:'Stop',guide:'Guide me',nums:'Numbers',tapHint:'Tap any part of the machine, or a red number, to learn what it does.',prev:'‹ Previous',next:'Next ›',listen:'Listen',
+  tUses:'Uses',tHow:'How it works',tSafe:'Safety',tQuiz:'Quiz',usedFor:'What is it used for?',makes:'Jobs it makes',howH:'How it works, step by step',fact:'Good to know',do:'Do',dont:'Don\'t',
+  qStart:'Test yourself: 6 questions. Tap the right part on the machine.',start:'Start quiz',tapThe:'Tap the',which:'Which part does this?',right:'Right!',wrong:'Not quite. This is the',again:'Try again',scoreOf:'out of',
+  great:'Excellent! You know this machine.',good:'Good! Tap the parts once more and try again.',low:'Keep learning: use "Guide me", then try again.',tryNext:'Try next',other:'Other machines',q:'Question',
+  foot:'Free learning by <a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL Pathak Group</a>, Howrah · 60+ years in machines'},
+ hi:{all:'सभी',title:'अपनी मशीन जानें',sub:'TLP यंत्र गुरुकुल',heroH:'अपनी मशीन जानें',heroP:'असली वर्कशॉप मशीनों के हर पार्ट पर टैप करें और उसका नाम और काम सीखें। मशीन चलाकर देखें, फिर ख़ुद को परखें।',open:'पार्ट्स देखें',parts:'पार्ट्स',
+  run:'मशीन चलाएँ',stop:'रोकें',guide:'मुझे सिखाएँ',nums:'नंबर',tapHint:'मशीन के किसी भी पार्ट या लाल नंबर पर टैप करें और जानें कि वह क्या करता है।',prev:'‹ पिछला',next:'अगला ›',listen:'सुनें',
+  tUses:'उपयोग',tHow:'कैसे काम करती है',tSafe:'सुरक्षा',tQuiz:'क्विज़',usedFor:'इसका उपयोग किसलिए होता है?',makes:'इससे बनने वाले जॉब',howH:'कैसे काम करती है, क़दम दर क़दम',fact:'काम की बात',do:'करें',dont:'न करें',
+  qStart:'ख़ुद को परखें: 6 सवाल। मशीन पर सही पार्ट पर टैप करें।',start:'क्विज़ शुरू करें',tapThe:'इस पर टैप करें:',which:'कौन सा पार्ट यह काम करता है?',right:'सही!',wrong:'नहीं। यह है',again:'फिर से करें',scoreOf:'में से',
+  great:'बहुत बढ़िया! आप यह मशीन जानते हैं।',good:'अच्छा! पार्ट्स एक बार और देखें और फिर कोशिश करें।',low:'सीखते रहें: "मुझे सिखाएँ" दबाएँ, फिर कोशिश करें।',tryNext:'आगे यह करें',other:'दूसरी मशीनें',q:'सवाल',
+  foot:'<a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL पाठक ग्रुप</a>, हावड़ा की ओर से मुफ़्त शिक्षा · मशीनों में 60+ साल'}
+};
+const t = k => T[L][k];
+const x = o => (o && typeof o === 'object' && 'en' in o) ? (o[L] || o.en) : o;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const APPN = {'woodturning-lathe-sim': '🪵', 'lathe-rpm': '🧮', 'pillar-drill-sim': '🛠️', 'learn-vernier': '📏', 'learn-dial': '⏱️', 'hydraulic-press-crusher': '🎮', 'power-press-tonnage': '🧮', 'bandsaw-tpi': '🧮', 'concrete-mixer-sim': '🏗️'};
+$('defs').innerHTML = DEFS;
+const svgOf = (m, hs) => `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(x(m.name))}">${DRAW[m.id]()}${hs ? `<g class="hsl">${m.parts.map((p, i) => `<g class="hs" data-h="${p.k}" transform="translate(${p.at[0]} ${p.at[1]})"><circle r="15"/><text>${i + 1}</text></g>`).join('')}</g>` : ''}</svg>`;
+
+let cur = null, sel = -1, running = false, raf = 0, t0 = 0, tour = 0, quiz = null, tab = 'uses';
+function setLang(l) { L = l; store.set('kymLang', l); document.documentElement.lang = l; document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); render(); }
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+function speak(txt) { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/<[^>]+>/g, '')); u.lang = L === 'hi' ? 'hi-IN' : 'en-IN'; const v = s.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(L === 'hi' ? 'hi' : 'en-in')); if (v) u.voice = v; u.rate = .95; s.speak(u); } catch (e) {} }
+function hush() { try { window.speechSynthesis && speechSynthesis.cancel() } catch (e) {} }
+
+function render() {
+ stopRun(); stopTour(); hush();
+ const id = location.hash.slice(1); cur = M.find(m => m.id === id) || null;
+ $('bkT').textContent = t('all');
+ if (!cur) { renderList(); return; }
+ renderMachine();
+}
+function renderList() {
+ document.title = `${t('title')} · TLP Yantra Gurukul`;
+ $('ttl').innerHTML = `${esc(t('title'))}<small>${esc(t('sub'))}</small>`; $('bk').style.visibility = 'hidden';
+ $('main').innerHTML = `<div class="hero"><h2>${esc(t('heroH'))}</h2><p>${esc(t('heroP'))}</p></div><div class="grid">${M.map(m => `<a class="mc" href="#${m.id}"><span class="th">${svgOf(m, false)}</span><span class="bd"><b>${esc(x(m.name))}</b><span class="s">${esc(x(m.short))}</span><span class="go">${m.parts.length} ${esc(t('parts'))} · ${esc(t('open'))} ›</span></span></a>`).join('')}</div><p class="foot">${t('foot')}</p>`;
+ scrollTo(0, 0);
+}
+function renderMachine() {
+ const m = cur; sel = -1; quiz = null;
+ document.title = `${x(m.name)} · ${t('title')}`;
+ $('ttl').innerHTML = `${esc(x(m.name))}<small>${esc(t('title'))}</small>`; $('bk').style.visibility = '';
+ $('main').innerHTML = `<div class="card intro">${esc(x(m.intro))}</div>
+<div class="lay"><div class="card stage"><div class="st" id="st">${svgOf(m, true)}</div>
+<div class="tb"><button class="pri" id="bRun" type="button">▶ ${esc(t('run'))}</button><button id="bTour" type="button" aria-pressed="false">🎓 ${esc(t('guide'))}</button><span class="sp"></span><button id="bNum" type="button" aria-pressed="true">① ${esc(t('nums'))}</button></div></div>
+<div><div class="card info" id="info"></div><div class="card sec"><div class="chips" id="chips">${m.parts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${i + 1}</b>${esc(x(p.n))}</button>`).join('')}</div></div></div></div>
+<div class="card sec"><div class="tabs" role="tablist">${[['uses', 'tUses'], ['how', 'tHow'], ['safe', 'tSafe'], ['quiz', 'tQuiz']].map(([k, l]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${esc(t(l))}</button>`).join('')}</div><div class="pane" id="pane"></div></div>
+<div class="card sec nxc"><h3>${esc(t('tryNext'))}</h3><div class="next">${m.next.map(n => `<a href="../index.html#app-${n.app}" target="_top"><i>${APPN[n.app] || '▶️'}</i>${esc(x(n.t))}</a>`).join('')}${EMBED ? '' : M.filter(o => o !== m).map(o => `<a href="#${o.id}"><i>⚙️</i>${esc(x(o.name))}</a>`).join('')}</div></div>
+<p class="foot">${t('foot')}</p>`;
+ const st = $('st');
+ st.addEventListener('click', e => {
+  const h = e.target.closest('.hs'), p = e.target.closest('[data-p]');
+  let k = h ? h.dataset.h : p ? p.dataset.p : null;
+  if (!k) { const sv = st.querySelector('svg'), r = sv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 800, py = (e.clientY - r.top) / r.height * 500; let best = null, bd = 60; cur.parts.forEach(q => { const d = Math.hypot(q.at[0] - px, q.at[1] - py); if (d < bd) { bd = d; best = q.k } }); k = best; }
+  if (!k) return; stopTour();
+  const i = cur.parts.findIndex(q => q.k === k); if (quiz) answer(i); else pick(i, true);
+ });
+ $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; stopTour(); if (quiz) { answer(+b.dataset.i); return; } pick(+b.dataset.i, true); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
+ $('bRun').onclick = () => running ? stopRun() : startRun();
+ $('bTour').onclick = () => tour ? stopTour() : startTour();
+ $('bNum').onclick = () => { const on = !st.classList.toggle('nonum'); $('bNum').setAttribute('aria-pressed', on); };
+ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(c => c.setAttribute('aria-selected', c === b)); if (tab !== 'quiz') endQuiz(); pane(); });
+ showInfo(); pane(); scrollTo(0, 0);
+}
+function pick(i, say) {
+ sel = i; const p = cur.parts[i], st = $('st');
+ st.classList.toggle('sel', i >= 0);
+ st.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.p === p.k));
+ st.querySelectorAll('.hs').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.h === p.k));
+ document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+ showInfo(); if (say && tour) speak(`${x(p.n)}. ${x(p.f)}`);
+}
+function showInfo() {
+ const box = $('info'); if (!box) return;
+ if (quiz) { box.innerHTML = quizHtml(); return; }
+ if (sel < 0) { box.innerHTML = `<p class="hint"><i>👆</i>${esc(t('tapHint'))}</p>`; return; }
+ const p = cur.parts[sel], other = L === 'hi' ? p.n.en : p.n.hi;
+ box.innerHTML = `<div class="nm"><span class="no">${sel + 1}</span><h2>${esc(x(p.n))}<small>${esc(other)}</small></h2></div><p>${esc(x(p.f))}</p><div class="tip">💡 ${esc(x(p.tip))}</div>
+<div class="nav"><button type="button" id="pv">${esc(t('prev'))}</button><button type="button" class="say" id="sy" aria-label="${esc(t('listen'))}">🔊</button><button type="button" id="nx">${esc(t('next'))}</button></div>`;
+ $('pv').onclick = () => { stopTour(); pick((sel - 1 + cur.parts.length) % cur.parts.length) };
+ $('nx').onclick = () => { stopTour(); pick((sel + 1) % cur.parts.length) };
+ $('sy').onclick = () => speak(`${x(p.n)}. ${x(p.f)} ${x(p.tip)}`);
+}
+function pane() {
+ const m = cur, el = $('pane'); if (!el) return;
+ if (tab === 'uses') el.innerHTML = `<h3>${esc(t('usedFor'))}</h3><ul>${x(m.uses).map(u => `<li>${esc(u)}</li>`).join('')}</ul><h3 style="margin-top:14px">${esc(t('makes'))}</h3><div class="jobs">${x(m.jobs).map(j => `<span>${esc(j)}</span>`).join('')}</div>`;
+ else if (tab === 'how') el.innerHTML = `<h3>${esc(t('howH'))}</h3><ol>${x(m.how).map(u => `<li>${esc(u)}</li>`).join('')}</ol><div class="fact"><b>${esc(t('fact'))}</b>${esc(x(m.fact))}</div><p style="margin-top:12px"><button class="big" type="button" id="hRun">▶ ${esc(t('run'))}</button></p>`;
+ else if (tab === 'safe') el.innerHTML = `<div class="sf"><div class="d"><h4>✅ ${esc(t('do'))}</h4><ul>${x(m.safe.do).map(u => `<li>${esc(u)}</li>`).join('')}</ul></div><div class="n"><h4>⛔ ${esc(t('dont'))}</h4><ul>${x(m.safe.dont).map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div>`;
+ else el.innerHTML = `<p>${esc(t('qStart'))}</p><button class="big" type="button" id="qGo">${esc(t('start'))}</button>`;
+ const hr = $('hRun'); if (hr) hr.onclick = () => { startRun(); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
+ const qg = $('qGo'); if (qg) qg.onclick = startQuiz;
+}
+/* run animation */
+function startRun() { if (running) return; running = true; $('st').classList.add('running'); t0 = performance.now(); const b = $('bRun'); if (b) b.textContent = '⏸ ' + t('stop'); const sv = $('st').querySelector('svg');
+ const step = n => { if (!running) return; ANIM[cur.id](sv, (n - t0) / 1000); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+function stopRun() { running = false; cancelAnimationFrame(raf); const s0 = $('st'); if (s0) s0.classList.remove('running'); const b = $('bRun'); if (b) b.textContent = '▶ ' + t('run'); }
+/* guided tour */
+function startTour() { endQuiz(); const b = $('bTour'); b.setAttribute('aria-pressed', 'true'); let i = sel < 0 ? 0 : sel; pick(i, false); tour = 1; speak(`${x(cur.parts[i].n)}. ${x(cur.parts[i].f)}`);
+ const go = () => { if (!tour) return; i++; if (i >= cur.parts.length) { stopTour(); return; } pick(i, true); tour = setTimeout(go, 6500); }; tour = setTimeout(go, 6500); }
+function stopTour() { if (tour) clearTimeout(tour); tour = 0; const b = $('bTour'); if (b) b.setAttribute('aria-pressed', 'false'); }
+/* quiz */
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a; }
+function startQuiz() { stopTour(); pick(-1); const idx = shuffle(cur.parts.map((_, i) => i)).slice(0, 6); quiz = {qs: idx.map((i, n) => ({i, type: n % 2 ? 'f' : 'n'})), n: 0, score: 0, done: false, ans: null}; $('st').classList.add('quiz-on'); document.body.classList.add('qz'); $('st').classList.remove('sel'); showInfo(); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); $('pane').innerHTML = `<p>${esc(t('qStart'))}</p>`; }
+function endQuiz() { document.body.classList.remove('qz'); if (!quiz) return; quiz = null; const st = $('st'); if (st) { st.classList.remove('quiz-on'); } pick(-1); }
+function quizHtml() {
+ const z = quiz;
+ if (z.done) { const s = z.score, msg = s >= 5 ? t('great') : s >= 3 ? t('good') : t('low'); return `<div style="text-align:center"><div class="score">${s}/${z.qs.length}</div><p>${esc(msg)}</p><button class="big" type="button" onclick="startQuiz()">${esc(t('again'))}</button></div>`; }
+ const q = z.qs[z.n], p = cur.parts[q.i];
+ let h = `<div class="qf">${esc(t('q'))} ${z.n + 1}/${z.qs.length}</div><div class="qbar"><i style="width:${z.n / z.qs.length * 100}%"></i></div>`;
+ h += q.type === 'n' ? `<div class="q">👆 ${esc(t('tapThe'))} <span style="color:var(--red)">${esc(x(p.n))}</span></div>` : `<div class="q">👆 ${esc(t('which'))}</div><div class="qf">“${esc(x(p.f))}”</div>`;
+ if (z.ans != null) { const ok = z.ans === q.i; h += `<div class="res ${ok ? 'ok' : 'no'}">${ok ? '✅ ' + esc(t('right')) + ' ' + esc(x(p.n)) : '❌ ' + esc(t('wrong')) + ' ' + esc(x(p.n))}</div><p style="margin-top:10px"><button class="big" type="button" onclick="nextQ()">${esc(t('next'))}</button></p>`; }
+ return h;
+}
+function answer(i) { const z = quiz; if (!z || z.done || z.ans != null || i < 0) return; z.ans = i; const q = z.qs[z.n]; if (i === q.i) z.score++; pick(q.i); try { navigator.vibrate && navigator.vibrate(i === q.i ? 30 : [40, 40, 40]) } catch (e) {} }
+function nextQ() { const z = quiz; z.ans = null; z.n++; if (z.n >= z.qs.length) z.done = true; pick(-1); $('st').classList.remove('sel'); }
+window.startQuiz = startQuiz; window.nextQ = nextQ;
+addEventListener('hashchange', render);
+setLang(L);
+</script>
+</body>
+</html>

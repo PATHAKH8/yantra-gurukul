@@ -12,11 +12,14 @@ WA = '919681929247'
 TODAY = datetime.date.today().isoformat()
 _js = (ROOT/'apps'/'tool-school.html').read_text(encoding='utf-8').split('<script>\n"use strict";')[1].split('/* =================== UI')[0]
 _js = 'const document={getElementById(){return null}};const localStorage={getItem(){return null},setItem(){}};' + _js + ';process.stdout.write(JSON.stringify(LESSONS.map(l=>({id:l.id,how:l.how,tips:l.tips,use:l.use}))))'
+_kj = (ROOT/'apps'/'know-your-machine.html').read_text(encoding='utf-8').split('<script>\n"use strict";')[1].split('/* =================== UI')[0]
+MACH = json.loads(subprocess.run(['node','-e','const document={getElementById(){return null}};'+_kj+';process.stdout.write(JSON.stringify(M))'],capture_output=True,text=True,check=True).stdout)
 META = {m['id']: m for m in json.loads(subprocess.run(['node','-e',_js],capture_output=True,text=True,check=True).stdout)}
 IMG = {'press-brake':'img/i3d-brake.webp','lathe-rpm':'img/i3d-lathe.webp','bandsaw':'img/m-saw.webp','power-press':'img/i3d-press.webp',
        'concrete-mixer-sim':'img/i3d-mixer.webp','pillar-drill-sim':'img/i3d-drill.webp','woodturning-lathe-sim':'img/i3d-lathe.webp','tmt-stirrup-maker':'img/i3d-weld.webp',
        'yantra-tycoon':'img/yantra-shot.webp','hydraulic-press-crusher':'img/i3d-press.webp','machine-wisdom-forge':'img/i3d-find.webp'}
 SECTIONS = [('learn','Learn','Tool School lessons','Free interactive lessons on reading measuring tools: steel ruler, vernier caliper, micrometer, dial indicator, gauges and more.'),
+            ('machines','Machines','Know your machine: parts and functions','Tap every part of a lathe, pillar drill, milling machine, hydraulic press, bandsaw and concrete mixer to learn what it does. In English and Hindi.'),
             ('tools','Tools','Engineering calculators','Free engineering calculators for press brakes, lathes, bandsaws and power presses.'),
             ('simulators','Simulators','Machine simulators','Run real machines on your phone: concrete mixer, pillar drill, wood lathe and CNC stirrup bender.'),
             ('games','Games','Engineering games','Free machine games from TL Pathak Group, including Yantra Tycoon with a ₹1,000 prize.')]
@@ -49,6 +52,7 @@ h2{font-size:21px;margin:26px 0 8px}
 .big{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 16px}
 .big img{width:160px;height:120px;object-fit:contain}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.pt li{margin:8px 0}.pt i{display:block;color:var(--mut);font-size:14.5px}
 .card ol,.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
 .ex{background:#0f1d3a;color:#e8eefc;border-radius:14px;padding:16px 18px}.ex b{color:#fbbf24}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
@@ -68,15 +72,15 @@ footer a{color:#fff;display:block;text-decoration:none;margin:3px 0}footer h4{ma
 footer .cp{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;font-size:12.5px}
 """
 
-def page(path, title, desc, canonical, body, ld, img='img/learn-vernier.webp', active=''):
+def page(path, title, desc, canonical, body, ld, img='img/learn-vernier.webp', active='', lang='en', alt=None):
     depth = path.count('/')
     up = '../' * depth
     nav = ''.join(f'<a href="{up}{s}.html"{" aria-current=page" if active==s else ""}>{n}</a>' for s, n, _, _ in SECTIONS)
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(title)}</title>
+<title>{esc(title)}</title>{''.join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h,u in (alt or []))}{f'<link rel="alternate" hreflang="x-default" href="{alt[0][1]}">' if alt else ''}
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TLP Yantra Gurukul">
@@ -93,6 +97,7 @@ def page(path, title, desc, canonical, body, ld, img='img/learn-vernier.webp', a
 <footer><div class="w">
 <div><h4>Learn</h4>{''.join(f'<a href="{up}learn/{l["slug"]}.html">{esc(l["name"])}</a>' for l in LESSONS[:8])}</div>
 <div><h4>More lessons</h4>{''.join(f'<a href="{up}learn/{l["slug"]}.html">{esc(l["name"])}</a>' for l in LESSONS[8:])}</div>
+<div><h4>Know your machine</h4>{''.join(f'<a href="{up}machines/{m["slug"]}.html">{esc(m["name"]["en"])} parts</a>' for m in MACH)}<a href="{up}hi/machines.html" lang="hi">हिंदी में मशीनें</a></div>
 <div><h4>Tools and simulators</h4>{''.join(f'<a href="{up}tools/{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOOLS)}{''.join(f'<a href="{up}simulators/{t["slug"]}.html">{esc(t["name"])}</a>' for t in SIMS)}</div>
 <div><h4>TL Pathak Group</h4><a href="https://www.tlpathakgroup.com" rel="noopener">tlpathakgroup.com</a><a href="https://wa.me/{WA}">WhatsApp +91 96819 29247</a><a href="mailto:info@pathak.in">info@pathak.in</a><span>116, 117 G.T. Road, Salkia, Howrah 711106</span></div>
 <div class="cp">TLP Yantra Gurukul · Free engineering lessons, calculators and machine simulators · © {datetime.date.today().year} TL Pathak Group, Pathak Industries Kol.</div>
@@ -116,7 +121,7 @@ def rel_html(up, items):
 
 urls = []
 os.makedirs(f'{OUT}/css', exist_ok=True); open(f'{OUT}/css/site.css','w').write(CSS)
-for d in ('learn','tools','simulators','games'): os.makedirs(f'{OUT}/{d}', exist_ok=True)
+for d in ('learn','tools','simulators','games','machines','hi/machines'): os.makedirs(f'{OUT}/{d}', exist_ok=True)
 
 # ---- lessons
 for i, l in enumerate(LESSONS):
@@ -142,6 +147,44 @@ for i, l in enumerate(LESSONS):
         faq_ld(l["faq"]),
         {"@type":"LearningResource","name":l["title"],"description":l["desc"],"url":url,"isAccessibleForFree":True,"inLanguage":["en","hi"],"learningResourceType":"Interactive lesson","educationalLevel":"Beginner","provider":{"@type":"Organization","name":"TL Pathak Group","url":"https://www.tlpathakgroup.com"}}]}
     open(f'{OUT}/{path}','w').write(page(path, l["title"], l["desc"], url, body, ld, f'img/learn-{l["id"]}.webp', 'learn')); urls.append(url)
+
+# ---- know your machine (English + Hindi)
+KL = {'en':{'home':'Home','sec':'Machines','parts':'Parts and what they do','no':'No.','part':'Part','job':'What it does','uses':'What is it used for?','jobs':'Jobs it makes','how':'How it works','fact':'Good to know','safe':'Safety','do':'Do','dont':"Don't",'faq':'Questions people ask','other':'Other machines','open':'Open full screen','bar':'Tap any part, press Run machine, then take the quiz.','swap':'हिंदी में पढ़ें','swapu':'hi','by':'Free lessons by','tip':'Tip'},
+      'hi':{'home':'होम','sec':'मशीनें','parts':'पार्ट्स और उनके काम','no':'क्र.','part':'पार्ट','job':'काम','uses':'इसका उपयोग किसलिए होता है?','jobs':'इससे बनने वाले जॉब','how':'कैसे काम करती है','fact':'काम की बात','safe':'सुरक्षा','do':'करें','dont':'न करें','faq':'लोग पूछते हैं','other':'दूसरी मशीनें','open':'फ़ुल स्क्रीन खोलें','bar':'किसी भी पार्ट पर टैप करें, मशीन चलाएँ, फिर क्विज़ दें।','swap':'Read in English','swapu':'en','by':'मुफ़्त शिक्षा:','tip':'टिप'}}
+def mach_url(m, l): return f'{BASE}/{"hi/" if l=="hi" else ""}machines/{m["slug"]}.html'
+for i, m in enumerate(MACH):
+    for l in ('en','hi'):
+        k = KL[l]; path = f'{"hi/" if l=="hi" else ""}machines/{m["slug"]}.html'; url = mach_url(m, l); up = '../' * path.count('/')
+        X = lambda o: o[l]
+        hub = f'{up}{"hi/" if l=="hi" else ""}machines.html'
+        h1 = X(m['seo']['t']).split(' – ')[0]
+        others = [MACH[(i+j) % len(MACH)] for j in (1,2,3)]
+        swap = f'{up}{"" if l=="hi" else "hi/"}machines/{m["slug"]}.html'
+        body = f"""<div class="crumb"><a href="{up}index.html">{k['home']}</a> › <a href="{hub}">{k['sec']}</a> › {esc(X(m['name']))} · <a href="{swap}" lang="{k['swapu']}">{k['swap']}</a></div>
+<h1>{esc(h1)}</h1>
+<div class="lead"><p>{esc(X(m['intro']))}</p></div>
+<div class="play"><iframe src="{up}apps/know-your-machine.html?embed=1&amp;lang={l}#{m['id']}" title="{esc(h1)}" height="1180" loading="lazy"></iframe>
+<div class="bar"><span>{k['bar']}</span><a class="btn y" href="{up}index.html#app-kym-{m['id']}">{k['open']}</a></div></div>
+<h2>{k['parts']}</h2>
+<div class="card"><ol class="pt">{''.join(f'<li><b>{esc(X(p["n"]))}</b>{" ("+esc(p["n"]["en"])+")" if l=="hi" else ""}: {esc(X(p["f"]))} <i>{k["tip"]}: {esc(X(p["tip"]))}</i></li>' for p in m['parts'])}</ol></div>
+<h2>{k['uses']}</h2><div class="card"><ul>{''.join(f'<li>{esc(u)}</li>' for u in X(m['uses']))}</ul><p><b>{k['jobs']}:</b> {esc(', '.join(X(m['jobs'])))}</p></div>
+<h2>{k['how']}</h2><div class="card"><ol>{''.join(f'<li>{esc(u)}</li>' for u in X(m['how']))}</ol></div>
+<div class="ex"><b>{k['fact']}:</b> {esc(X(m['fact']))}</div>
+<h2>{k['safe']}</h2><div class="card"><p><b>✅ {k['do']}</b></p><ul>{''.join(f'<li>{esc(u)}</li>' for u in X(m['safe']['do']))}</ul><p><b>⛔ {k['dont']}</b></p><ul>{''.join(f'<li>{esc(u)}</li>' for u in X(m['safe']['dont']))}</ul></div>
+<h2>{k['faq']}</h2>{''.join(f'<details><summary>{esc(X(f["q"]))}</summary><p>{esc(X(f["a"]))}</p></details>' for f in m['faq'])}
+<h2>{k['other']}</h2><div class="rel">{''.join(f'<a href="{up}{"hi/" if l=="hi" else ""}machines/{o["slug"]}.html"><img src="{up}img/machine-{o["id"]}.webp" alt="" loading="lazy">{esc(X(o["name"]))}</a>' for o in others)}</div>
+{tlp_box(up, k['by'])}"""
+        ld = {"@context":"https://schema.org","@graph":[
+            crumbs([(k['home'],BASE+"/"),(k['sec'],f'{BASE}/{"hi/" if l=="hi" else ""}machines.html'),(X(m['name']),url)]),
+            {"@type":"LearningResource","name":X(m['seo']['t']),"description":X(m['seo']['d']),"url":url,"image":f'{BASE}/img/machine-{m["id"]}.webp',"inLanguage":l,"isAccessibleForFree":True,"learningResourceType":"Interactive diagram","educationalLevel":"Beginner","teaches":f'{m["name"]["en"]} parts and functions',"provider":{"@type":"Organization","name":"TL Pathak Group","url":"https://www.tlpathakgroup.com"}},
+            faq_ld([(X(f['q']),X(f['a'])) for f in m['faq']])]}
+        open(f'{OUT}/{path}','w').write(page(path, X(m['seo']['t']), X(m['seo']['d']), url, body, ld, f'img/machine-{m["id"]}.webp', 'machines', l, [('en',mach_url(m,'en')),('hi',mach_url(m,'hi'))])); urls.append(url)
+# Hindi hub
+_hp = 'hi/machines.html'; _hu = f'{BASE}/{_hp}'
+_hb = f"""<div class="crumb"><a href="../index.html">होम</a> › मशीनें · <a href="../machines.html" lang="en">Read in English</a></div><h1>अपनी मशीन जानें: पार्ट्स और उनके काम</h1><div class="lead"><p>लेथ, पिलर ड्रिल, मिलिंग मशीन, हाइड्रोलिक प्रेस, बैंडसॉ और कंक्रीट मिक्सर के हर पार्ट पर टैप करें और जानें कि वह क्या करता है। सब मुफ़्त, बिना साइन-अप, किसी भी फ़ोन पर।</p></div>
+<div class="hub">{''.join(f'<a href="machines/{m["slug"]}.html"><img src="../img/machine-{m["id"]}.webp" alt="" loading="lazy"><span><b>{esc(m["seo"]["t"]["hi"].split(" – ")[0])}</b><small>{esc(m["short"]["hi"])}</small></span></a>' for m in MACH)}</div>{tlp_box('../', 'मुफ़्त शिक्षा:')}"""
+open(f'{OUT}/{_hp}','w').write(page(_hp, 'मशीन के पार्ट्स और उनके काम · TLP यंत्र गुरुकुल', 'लेथ, ड्रिल, मिलिंग मशीन, हाइड्रोलिक प्रेस, बैंडसॉ और कंक्रीट मिक्सर के पार्ट्स हिंदी में, इंटरैक्टिव डायग्राम के साथ। मुफ़्त।', _hu, _hb,
+     {"@context":"https://schema.org","@graph":[crumbs([("होम",BASE+"/"),("मशीनें",_hu)]),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":j+1,"url":mach_url(m,'hi'),"name":m['name']['hi']} for j,m in enumerate(MACH)]}]}, 'img/machine-lathe.webp', 'machines', 'hi', [('en',f'{BASE}/machines.html'),('hi',_hu)])); urls.append(_hu)
 
 # ---- tools / simulators / games
 def app_pages(items, section, label, appcat):
@@ -173,7 +216,8 @@ app_pages(SIMS, 'simulators', 'Simulators', 'EducationalApplication')
 app_pages(GAMES, 'games', 'Games', 'GameApplication')
 
 # ---- hub pages
-HUB = {'learn':[(f'learn/{l["slug"]}.html', f'img/learn-{l["id"]}.webp', 'How to read a '+l["name"].lower(), l["desc"]) for l in LESSONS],
+HUB = {'machines':[(f'machines/{m["slug"]}.html', f'img/machine-{m["id"]}.webp', m["seo"]["t"]["en"].split(' – ')[0], m["seo"]["d"]["en"]) for m in MACH],
+       'learn':[(f'learn/{l["slug"]}.html', f'img/learn-{l["id"]}.webp', 'How to read a '+l["name"].lower(), l["desc"]) for l in LESSONS],
        'tools':[(f'tools/{t["slug"]}.html', IMG[t["id"]], t["name"], t["desc"]) for t in TOOLS],
        'simulators':[(f'simulators/{t["slug"]}.html', IMG[t["id"]], t["name"], t["desc"]) for t in SIMS],
        'games':[(f'games/{t["slug"]}.html', IMG[t["id"]], t["name"], t["desc"]) for t in GAMES]}
@@ -183,7 +227,7 @@ for s, n, h1, d in SECTIONS:
 <div class="hub">{''.join(f'<a href="{href}"><img src="{img}" alt="" loading="lazy"><span><b>{esc(t)}</b><small>{esc(dd)}</small></span></a>' for href,img,t,dd in HUB[s])}</div>
 {tlp_box('', 'Presented by')}'''
     ld = {"@context":"https://schema.org","@graph":[crumbs([("Home",BASE+"/"),(n,url)]),{"@type":"ItemList","name":h1,"itemListElement":[{"@type":"ListItem","position":k+1,"url":f'{BASE}/{href}',"name":t} for k,(href,_,t,_) in enumerate(HUB[s])]}]}
-    open(f'{OUT}/{path}','w').write(page(path, f'{h1} · TLP Yantra Gurukul', d, url, body, ld, HUB[s][0][1], s)); urls.append(url)
+    open(f'{OUT}/{path}','w').write(page(path, f'{h1} · TLP Yantra Gurukul', d, url, body, ld, HUB[s][0][1], s, 'en', [('en',url),('hi',f'{BASE}/hi/machines.html')] if s=='machines' else None)); urls.append(url)
 
 # ---- sitemap with real "last changed" dates + list of changed pages
 import hashlib, re as _re
