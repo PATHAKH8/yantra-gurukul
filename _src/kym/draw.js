@@ -18,6 +18,7 @@ const DEFS = `<defs>
 <pattern id="pThread" width="5" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L5 0" stroke="#5d6672" stroke-width="1.2"/></pattern>
 <pattern id="pTeeth" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 0L0 6z" fill="#2b3038"/></pattern>
 <pattern id="pGear" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="4" fill="#9aa4b2"/></pattern>
+<pattern id="pGrit" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8d8474" opacity=".6"/><circle cx="4" cy="4" r=".8" fill="#fff" opacity=".6"/></pattern>
 <filter id="fSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".25"/></filter>
 </defs>`;
 const S = 'stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"';
@@ -155,16 +156,25 @@ ${P('hopper', `<path d="M606 420h112l-14 58h-84z" fill="url(#gG)" ${S}/><path d=
 </g>`
 };
 
+/* running sound: hum = motor (Hz), cut = cutting/noise band (Hz), thump = engine beat per second */
+const SPROF = {
+ lathe:{wave:'sawtooth',hum:50,humVol:.22,cut:2600,q:3,cutVol:.35},
+ drill:{wave:'sawtooth',hum:60,humVol:.2,cut:3200,q:4,cutVol:.4},
+ milling:{wave:'sawtooth',hum:55,humVol:.22,cut:1800,q:2,cutVol:.4},
+ hpress:{wave:'triangle',hum:110,humVol:.28,cut:700,q:1,cutVol:.25},
+ bandsaw:{wave:'sawtooth',hum:48,humVol:.18,cut:4200,q:5,cutVol:.35},
+ mixer:{wave:'square',hum:32,humVol:.18,cut:350,q:.8,cutVol:.45,thump:9}
+};
 /* animation: t = seconds since run start, returns nothing; el = svg root */
 const ANIM = {
- lathe: (sv, t) => { const x = -((t * 22) % 130); mv(sv, 'carr', `translate(${x} 0)`); spin(sv, t * 60); chips(sv, 1); },
- drill: (sv, t) => { const c = (t % 4) / 4, y = c < .6 ? c / .6 * 16 : (1 - c) / .4 * 16; mv(sv, 'quill', `translate(0 ${y.toFixed(1)})`); spin(sv, t * 80); chips(sv, c > .25 && c < .6 ? 1 : 0); },
- milling: (sv, t) => { mv(sv, 'table', `translate(${(Math.sin(t * .8) * 70).toFixed(1)} 0)`); spin(sv, t * 90); chips(sv, 1); },
- hpress: (sv, t) => { const c = (t % 5) / 5, y = c < .45 ? c / .45 * 104 : c < .6 ? 104 : (1 - c) / .4 * 104; mv(sv, 'ram', `translate(0 ${y.toFixed(1)})`); mv(sv, 'slide', `translate(0 ${y.toFixed(1)})`); const n = sv.querySelector('.needle'); if (n) { const a = c > .38 && c < .62 ? 150 : 20; n.setAttribute('transform', `rotate(${a} 650 398)`); } },
- bandsaw: (sv, t) => { const c = (t % 6) / 6, y = c < .8 ? c / .8 * 40 : (1 - c) / .2 * 40; mv(sv, 'bow', `translate(0 ${y.toFixed(1)})`); pat('pTeeth', `translate(${(-t * 40) % 8} 0)`); },
+ lathe: (sv, t) => { const x = -((t * 22) % 130); mv(sv, 'carr', `translate(${x} 0)`); spin(sv, t * 60); chips(sv, 1); return [1, 1]; },
+ drill: (sv, t) => { const c = (t % 4) / 4, y = c < .6 ? c / .6 * 16 : (1 - c) / .4 * 16; mv(sv, 'quill', `translate(0 ${y.toFixed(1)})`); spin(sv, t * 80); chips(sv, c > .25 && c < .6 ? 1 : 0); return [c > .25 && c < .6 ? 1 : .05, c > .25 && c < .6 ? .93 : 1]; },
+ milling: (sv, t) => { mv(sv, 'table', `translate(${(Math.sin(t * .8) * 70).toFixed(1)} 0)`); spin(sv, t * 90); chips(sv, 1); return [.75 + .25 * Math.sin(t * 9), 1]; },
+ hpress: (sv, t) => { const c = (t % 5) / 5, y = c < .45 ? c / .45 * 104 : c < .6 ? 104 : (1 - c) / .4 * 104; mv(sv, 'ram', `translate(0 ${y.toFixed(1)})`); mv(sv, 'slide', `translate(0 ${y.toFixed(1)})`); const n = sv.querySelector('.needle'); if (n) { const a = c > .38 && c < .62 ? 150 : 20; n.setAttribute('transform', `rotate(${a} 650 398)`); } return [c < .45 || c > .6 ? .5 : 1, c > .38 && c < .62 ? 1.35 : 1]; },
+ bandsaw: (sv, t) => { const c = (t % 6) / 6, y = c < .8 ? c / .8 * 40 : (1 - c) / .2 * 40; mv(sv, 'bow', `translate(0 ${y.toFixed(1)})`); pat('pTeeth', `translate(${(-t * 40) % 8} 0)`); return [c < .8 && c > .08 ? 1 : .1, 1]; },
  mixer: (sv, t) => { const r = sv.querySelector('.rot'); if (r) r.setAttribute('transform', `rotate(${(t * 90) % 360} 420 248)`); pat('pGear', `translate(0 ${(t * 18) % 9})`);
    const c = (t % 8) / 8, u = c < .3 ? c / .3 : c < .55 ? 1 : c < .8 ? 1 - (c - .55) / .25 : 0, e = u * u * (3 - 2 * u);
-   mv(sv, 'hopper', `translate(${(-52 * e).toFixed(1)} ${(-210 * e).toFixed(1)}) rotate(${(-62 * e).toFixed(1)} 662 449)`); }
+   mv(sv, 'hopper', `translate(${(-52 * e).toFixed(1)} ${(-210 * e).toFixed(1)}) rotate(${(-62 * e).toFixed(1)} 662 449)`); return [.7 + .3 * Math.abs(Math.sin(t * 3)), u > 0 && u < 1 ? 1.15 : 1]; }
 };
 function mv(sv, a, tr) { const g = sv.querySelector(`[data-a="${a}"]`); if (g) g.setAttribute('transform', tr); }
 function pat(id, tr) { const p = document.getElementById(id); if (p) p.setAttribute('patternTransform', tr); }

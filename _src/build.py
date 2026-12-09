@@ -13,13 +13,13 @@ TODAY = datetime.date.today().isoformat()
 _js = (ROOT/'apps'/'tool-school.html').read_text(encoding='utf-8').split('<script>\n"use strict";')[1].split('/* =================== UI')[0]
 _js = 'const document={getElementById(){return null}};const localStorage={getItem(){return null},setItem(){}};' + _js + ';process.stdout.write(JSON.stringify(LESSONS.map(l=>({id:l.id,how:l.how,tips:l.tips,use:l.use}))))'
 _kj = (ROOT/'apps'/'know-your-machine.html').read_text(encoding='utf-8').split('<script>\n"use strict";')[1].split('/* =================== UI')[0]
-MACH = json.loads(subprocess.run(['node','-e','const document={getElementById(){return null}};'+_kj+';process.stdout.write(JSON.stringify(M))'],capture_output=True,text=True,check=True).stdout)
+MACH = json.loads(subprocess.run(['node','-'],input='const document={getElementById(){return null}};'+_kj+';process.stdout.write(JSON.stringify(M))',capture_output=True,text=True,check=True).stdout)
 META = {m['id']: m for m in json.loads(subprocess.run(['node','-e',_js],capture_output=True,text=True,check=True).stdout)}
 IMG = {'press-brake':'img/i3d-brake.webp','lathe-rpm':'img/i3d-lathe.webp','bandsaw':'img/m-saw.webp','power-press':'img/i3d-press.webp',
        'concrete-mixer-sim':'img/i3d-mixer.webp','pillar-drill-sim':'img/i3d-drill.webp','woodturning-lathe-sim':'img/i3d-lathe.webp','tmt-stirrup-maker':'img/i3d-weld.webp',
        'yantra-tycoon':'img/yantra-shot.webp','hydraulic-press-crusher':'img/i3d-press.webp','machine-wisdom-forge':'img/i3d-find.webp'}
 SECTIONS = [('learn','Learn','Tool School lessons','Free interactive lessons on reading measuring tools: steel ruler, vernier caliper, micrometer, dial indicator, gauges and more.'),
-            ('machines','Machines','Know your machine: parts and functions','Tap every part of a lathe, pillar drill, milling machine, hydraulic press, bandsaw and concrete mixer to learn what it does. In English and Hindi.'),
+            ('machines','Machines','Know your machine: parts and functions','Tap every part of 12 workshop machines (lathe, drill, milling machine, surface grinder, hydraulic and power press, shearing machine, bandsaw, compressor, welding machine, concrete mixer and forklift) to learn what it does. In English and Hindi.'),
             ('tools','Tools','Engineering calculators','Free engineering calculators for press brakes, lathes, bandsaws and power presses.'),
             ('simulators','Simulators','Machine simulators','Run real machines on your phone: concrete mixer, pillar drill, wood lathe and CNC stirrup bender.'),
             ('games','Games','Engineering games','Free machine games from TL Pathak Group, including Yantra Tycoon with a ₹1,000 prize.')]
@@ -181,7 +181,7 @@ for i, m in enumerate(MACH):
         open(f'{OUT}/{path}','w').write(page(path, X(m['seo']['t']), X(m['seo']['d']), url, body, ld, f'img/machine-{m["id"]}.webp', 'machines', l, [('en',mach_url(m,'en')),('hi',mach_url(m,'hi'))])); urls.append(url)
 # Hindi hub
 _hp = 'hi/machines.html'; _hu = f'{BASE}/{_hp}'
-_hb = f"""<div class="crumb"><a href="../index.html">होम</a> › मशीनें · <a href="../machines.html" lang="en">Read in English</a></div><h1>अपनी मशीन जानें: पार्ट्स और उनके काम</h1><div class="lead"><p>लेथ, पिलर ड्रिल, मिलिंग मशीन, हाइड्रोलिक प्रेस, बैंडसॉ और कंक्रीट मिक्सर के हर पार्ट पर टैप करें और जानें कि वह क्या करता है। सब मुफ़्त, बिना साइन-अप, किसी भी फ़ोन पर।</p></div>
+_hb = f"""<div class="crumb"><a href="../index.html">होम</a> › मशीनें · <a href="../machines.html" lang="en">Read in English</a></div><h1>अपनी मशीन जानें: पार्ट्स और उनके काम</h1><div class="lead"><p>लेथ, ड्रिल, मिलिंग, सरफ़ेस ग्राइंडर, हाइड्रोलिक और पावर प्रेस, शियरिंग मशीन, बैंडसॉ, कंप्रेसर, वेल्डिंग मशीन, कंक्रीट मिक्सर और फ़ोर्कलिफ़्ट के हर पार्ट पर टैप करें और जानें कि वह क्या करता है। सब मुफ़्त, बिना साइन-अप, किसी भी फ़ोन पर।</p></div>
 <div class="hub">{''.join(f'<a href="machines/{m["slug"]}.html"><img src="../img/machine-{m["id"]}.webp" alt="" loading="lazy"><span><b>{esc(m["seo"]["t"]["hi"].split(" – ")[0])}</b><small>{esc(m["short"]["hi"])}</small></span></a>' for m in MACH)}</div>{tlp_box('../', 'मुफ़्त शिक्षा:')}"""
 open(f'{OUT}/{_hp}','w').write(page(_hp, 'मशीन के पार्ट्स और उनके काम · TLP यंत्र गुरुकुल', 'लेथ, ड्रिल, मिलिंग मशीन, हाइड्रोलिक प्रेस, बैंडसॉ और कंक्रीट मिक्सर के पार्ट्स हिंदी में, इंटरैक्टिव डायग्राम के साथ। मुफ़्त।', _hu, _hb,
      {"@context":"https://schema.org","@graph":[crumbs([("होम",BASE+"/"),("मशीनें",_hu)]),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":j+1,"url":mach_url(m,'hi'),"name":m['name']['hi']} for j,m in enumerate(MACH)]}]}, 'img/machine-lathe.webp', 'machines', 'hi', [('en',f'{BASE}/machines.html'),('hi',_hu)])); urls.append(_hu)

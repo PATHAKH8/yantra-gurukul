@@ -93,6 +93,7 @@ main{max-width:1060px;margin:0 auto;padding:14px 12px 40px}
 .sec>h3{margin:0;padding:12px 16px 0;font-size:16px}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
 .foot a{color:var(--blue)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;transition:.3s;z-index:20;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 .flash{animation:fl .5s 2}@keyframes fl{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -113,24 +114,26 @@ if (EMBED) document.body.classList.add('embed');
 const store = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }};
 let L = Q.get('lang') || store.get('kymLang', 'en'); if (!['en', 'hi'].includes(L)) L = 'en';
 const T = {
- en:{all:'All',title:'Know Your Machine',sub:'TLP Yantra Gurukul',heroH:'Know Your Machine',heroP:'Tap every part of real workshop machines to learn its name and job. Run the machine, then test yourself.',open:'Explore parts',parts:'parts',
+ en:{all:'All',title:'Know Your Machine',sub:'TLP Yantra Gurukul',heroH:'Know Your Machine',heroP:'Tap every part of 12 real workshop machines to learn its name and job. Run the machine, then test yourself.',open:'Explore parts',parts:'parts',
   run:'Run machine',stop:'Stop',guide:'Guide me',nums:'Numbers',tapHint:'Tap any part of the machine, or a red number, to learn what it does.',prev:'‹ Previous',next:'Next ›',listen:'Listen',
   tUses:'Uses',tHow:'How it works',tSafe:'Safety',tQuiz:'Quiz',usedFor:'What is it used for?',makes:'Jobs it makes',howH:'How it works, step by step',fact:'Good to know',do:'Do',dont:'Don\'t',
   qStart:'Test yourself: 6 questions. Tap the right part on the machine.',start:'Start quiz',tapThe:'Tap the',which:'Which part does this?',right:'Right!',wrong:'Not quite. This is the',again:'Try again',scoreOf:'out of',
   great:'Excellent! You know this machine.',good:'Good! Tap the parts once more and try again.',low:'Keep learning: use "Guide me", then try again.',tryNext:'Try next',other:'Other machines',q:'Question',
+  noVoice:'This browser cannot read aloud.',noHindi:'No Hindi voice on this phone, so reading in English. Add Hindi in phone Settings › Text-to-speech.',
   foot:'Free learning by <a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL Pathak Group</a>, Howrah · 60+ years in machines'},
- hi:{all:'सभी',title:'अपनी मशीन जानें',sub:'TLP यंत्र गुरुकुल',heroH:'अपनी मशीन जानें',heroP:'असली वर्कशॉप मशीनों के हर पार्ट पर टैप करें और उसका नाम और काम सीखें। मशीन चलाकर देखें, फिर ख़ुद को परखें।',open:'पार्ट्स देखें',parts:'पार्ट्स',
+ hi:{all:'सभी',title:'अपनी मशीन जानें',sub:'TLP यंत्र गुरुकुल',heroH:'अपनी मशीन जानें',heroP:'12 असली वर्कशॉप मशीनों के हर पार्ट पर टैप करें और उसका नाम और काम सीखें। मशीन चलाकर देखें, फिर ख़ुद को परखें।',open:'पार्ट्स देखें',parts:'पार्ट्स',
   run:'मशीन चलाएँ',stop:'रोकें',guide:'मुझे सिखाएँ',nums:'नंबर',tapHint:'मशीन के किसी भी पार्ट या लाल नंबर पर टैप करें और जानें कि वह क्या करता है।',prev:'‹ पिछला',next:'अगला ›',listen:'सुनें',
   tUses:'उपयोग',tHow:'कैसे काम करती है',tSafe:'सुरक्षा',tQuiz:'क्विज़',usedFor:'इसका उपयोग किसलिए होता है?',makes:'इससे बनने वाले जॉब',howH:'कैसे काम करती है, क़दम दर क़दम',fact:'काम की बात',do:'करें',dont:'न करें',
   qStart:'ख़ुद को परखें: 6 सवाल। मशीन पर सही पार्ट पर टैप करें।',start:'क्विज़ शुरू करें',tapThe:'इस पर टैप करें:',which:'कौन सा पार्ट यह काम करता है?',right:'सही!',wrong:'नहीं। यह है',again:'फिर से करें',scoreOf:'में से',
   great:'बहुत बढ़िया! आप यह मशीन जानते हैं।',good:'अच्छा! पार्ट्स एक बार और देखें और फिर कोशिश करें।',low:'सीखते रहें: "मुझे सिखाएँ" दबाएँ, फिर कोशिश करें।',tryNext:'आगे यह करें',other:'दूसरी मशीनें',q:'सवाल',
+  noVoice:'यह ब्राउज़र पढ़कर नहीं सुना सकता।',noHindi:'इस फ़ोन में हिंदी आवाज़ नहीं है, इसलिए अंग्रेज़ी में पढ़ रहे हैं। फ़ोन की सेटिंग › टेक्स्ट-टू-स्पीच में हिंदी जोड़ें।',
   foot:'<a href="https://www.tlpathakgroup.com" target="_top" rel="noopener">TL पाठक ग्रुप</a>, हावड़ा की ओर से मुफ़्त शिक्षा · मशीनों में 60+ साल'}
 };
 const t = k => T[L][k];
 const x = o => (o && typeof o === 'object' && 'en' in o) ? (o[L] || o.en) : o;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const $ = id => document.getElementById(id);
-const APPN = {'woodturning-lathe-sim': '🪵', 'lathe-rpm': '🧮', 'pillar-drill-sim': '🛠️', 'learn-vernier': '📏', 'learn-dial': '⏱️', 'hydraulic-press-crusher': '🎮', 'power-press-tonnage': '🧮', 'bandsaw-tpi': '🧮', 'concrete-mixer-sim': '🏗️'};
+const APPN = {'woodturning-lathe-sim': '🪵', 'lathe-rpm': '🧮', 'pillar-drill-sim': '🛠️', 'learn-vernier': '📏', 'learn-dial': '⏱️', 'hydraulic-press-crusher': '🎮', 'power-press-tonnage': '🧮', 'bandsaw-tpi': '🧮', 'concrete-mixer-sim': '🏗️', 'learn-micrometer': '📏', 'power-press-tonnage': '🧮', 'press-brake': '🧮', 'learn-tape': '📏', 'learn-pressure': '⏲️', 'tmt-stirrup-maker': '🔩', 'learn-weigh': '⚖️', 'yantra-tycoon': '🎮'};
 $('defs').innerHTML = DEFS;
 const svgOf = (m, hs) => `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(x(m.name))}">${DRAW[m.id]()}${hs ? `<g class="hsl">${m.parts.map((p, i) => `<g class="hs" data-h="${p.k}" transform="translate(${p.at[0]} ${p.at[1]})"><circle r="15"/><text>${i + 1}</text></g>`).join('')}</g>` : ''}</svg>`;
 
@@ -138,8 +141,44 @@ let cur = null, sel = -1, running = false, raf = 0, t0 = 0, tour = 0, quiz = nul
 function setLang(l) { L = l; store.set('kymLang', l); document.documentElement.lang = l; document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); render(); }
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
-function speak(txt) { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/<[^>]+>/g, '')); u.lang = L === 'hi' ? 'hi-IN' : 'en-IN'; const v = s.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(L === 'hi' ? 'hi' : 'en-in')); if (v) u.voice = v; u.rate = .95; s.speak(u); } catch (e) {} }
+/* ---------- voice ---------- */
+let VO = [];
+function loadVoices() { try { VO = speechSynthesis.getVoices() || [] } catch (e) { VO = [] } }
+try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+function voiceFor(l) { const want = l === 'hi' ? ['hi-in', 'hi'] : ['en-in', 'en-gb', 'en-us', 'en']; for (const w of want) { const v = VO.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(w)); if (v) return v; } return null; }
+function speak(txt, en) {
+ if (!SOUND) return;
+ try { const s = window.speechSynthesis; if (!s) { toast(t('noVoice')); return; } loadVoices();
+  let l = L, say = txt; let v = voiceFor(l);
+  if (l === 'hi' && !v && VO.length) { v = voiceFor('en'); l = 'en'; if (en) say = en; toast(t('noHindi')); }
+  s.cancel(); s.resume();
+  setTimeout(() => { const u = new SpeechSynthesisUtterance(say.replace(/<[^>]+>/g, '')); u.lang = l === 'hi' ? 'hi-IN' : 'en-IN'; if (v) u.voice = v; u.rate = .95; u.volume = 1; s.speak(u); s.resume(); }, 80);
+ } catch (e) {}
+}
 function hush() { try { window.speechSynthesis && speechSynthesis.cancel() } catch (e) {} }
+function toast(m) { let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); } el.textContent = m; el.className = 'on'; clearTimeout(el._t); el._t = setTimeout(() => el.className = '', 3200); }
+/* ---------- machine sounds (made live with Web Audio, no files) ---------- */
+let SOUND = store.get('kymSound', '1') === '1', AC = null, SN = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function noiseBuf(c) { const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+function soundStart(id) {
+ const c = ac(); if (!c || !SOUND) return; soundStop();
+ const pr = SPROF[id], out = c.createGain(); out.gain.value = 0; out.connect(c.destination); out.gain.linearRampToValueAtTime(.55, c.currentTime + .4);
+ const o = c.createOscillator(); o.type = pr.wave; o.frequency.value = pr.hum; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = pr.hum * 6; const hg = c.createGain(); hg.gain.value = pr.humVol;
+ o.connect(lp); lp.connect(hg); hg.connect(out);
+ const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = pr.hum * 2.01; const g2 = c.createGain(); g2.gain.value = pr.humVol * .4; o2.connect(g2); g2.connect(out);
+ const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = pr.thump || .01; lg.gain.value = pr.thump ? pr.humVol * .8 : 0; lfo.connect(lg); lg.connect(hg.gain);
+ const n = c.createBufferSource(); n.buffer = noiseBuf(c); n.loop = true; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = pr.cut; bp.Q.value = pr.q || 1.2; const ng = c.createGain(); ng.gain.value = 0;
+ n.connect(bp); bp.connect(ng); ng.connect(out);
+ [o, o2, lfo, n].forEach(x => x.start());
+ SN = {c, out, ng, o, hg, pr, srcs: [o, o2, lfo, n]};
+}
+function soundLoad(load, pitch, hum) { if (!SN) return; const t0 = SN.c.currentTime; SN.ng.gain.setTargetAtTime(load * SN.pr.cutVol, t0, .05); if (pitch) SN.o.frequency.setTargetAtTime(SN.pr.hum * pitch, t0, .1); SN.out.gain.setTargetAtTime(hum === 0 ? 0 : .55, t0, .15); }
+function soundStop() { if (!SN) return; const s0 = SN; SN = null; try { s0.out.gain.setTargetAtTime(0, s0.c.currentTime, .08); setTimeout(() => s0.srcs.forEach(x => { try { x.stop() } catch (e) {} }), 400); } catch (e) {} }
+function blip(f, d = .08, type = 'sine', v = .25) { const c = ac(); if (!c || !SOUND) return; const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d + .02); }
+const ding = () => { blip(880, .12); setTimeout(() => blip(1320, .18), 110); };
+const buzz = () => blip(150, .3, 'square', .15);
+function setSound(on) { SOUND = on; store.set('kymSound', on ? '1' : '0'); const b = $('bSnd'); if (b) { b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', on); } if (!on) { soundStop(); hush(); } else if (running) soundStart(cur.id); }
 
 function render() {
  stopRun(); stopTour(); hush();
@@ -160,7 +199,7 @@ function renderMachine() {
  $('ttl').innerHTML = `${esc(x(m.name))}<small>${esc(t('title'))}</small>`; $('bk').style.visibility = '';
  $('main').innerHTML = `<div class="card intro">${esc(x(m.intro))}</div>
 <div class="lay"><div class="card stage"><div class="st" id="st">${svgOf(m, true)}</div>
-<div class="tb"><button class="pri" id="bRun" type="button">▶ ${esc(t('run'))}</button><button id="bTour" type="button" aria-pressed="false">🎓 ${esc(t('guide'))}</button><span class="sp"></span><button id="bNum" type="button" aria-pressed="true">① ${esc(t('nums'))}</button></div></div>
+<div class="tb"><button class="pri" id="bRun" type="button">▶ ${esc(t('run'))}</button><button id="bTour" type="button" aria-pressed="false">🎓 ${esc(t('guide'))}</button><span class="sp"></span><button id="bSnd" type="button" aria-pressed="${SOUND}" aria-label="Sound">${SOUND ? '🔊' : '🔇'}</button><button id="bNum" type="button" aria-pressed="true">① ${esc(t('nums'))}</button></div></div>
 <div><div class="card info" id="info"></div><div class="card sec"><div class="chips" id="chips">${m.parts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${i + 1}</b>${esc(x(p.n))}</button>`).join('')}</div></div></div></div>
 <div class="card sec"><div class="tabs" role="tablist">${[['uses', 'tUses'], ['how', 'tHow'], ['safe', 'tSafe'], ['quiz', 'tQuiz']].map(([k, l]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${esc(t(l))}</button>`).join('')}</div><div class="pane" id="pane"></div></div>
 <div class="card sec nxc"><h3>${esc(t('tryNext'))}</h3><div class="next">${m.next.map(n => `<a href="../index.html#app-${n.app}" target="_top"><i>${APPN[n.app] || '▶️'}</i>${esc(x(n.t))}</a>`).join('')}${EMBED ? '' : M.filter(o => o !== m).map(o => `<a href="#${o.id}"><i>⚙️</i>${esc(x(o.name))}</a>`).join('')}</div></div>
@@ -176,6 +215,7 @@ function renderMachine() {
  $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; stopTour(); if (quiz) { answer(+b.dataset.i); return; } pick(+b.dataset.i, true); $('st').scrollIntoView({behavior: 'smooth', block: 'nearest'}); };
  $('bRun').onclick = () => running ? stopRun() : startRun();
  $('bTour').onclick = () => tour ? stopTour() : startTour();
+ $('bSnd').onclick = () => { ac(); setSound(!SOUND); };
  $('bNum').onclick = () => { const on = !st.classList.toggle('nonum'); $('bNum').setAttribute('aria-pressed', on); };
  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(c => c.setAttribute('aria-selected', c === b)); if (tab !== 'quiz') endQuiz(); pane(); });
  showInfo(); pane(); scrollTo(0, 0);
@@ -186,7 +226,7 @@ function pick(i, say) {
  st.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.p === p.k));
  st.querySelectorAll('.hs').forEach(g => g.classList.toggle('on', i >= 0 && g.dataset.h === p.k));
  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
- showInfo(); if (say && tour) speak(`${x(p.n)}. ${x(p.f)}`);
+ showInfo(); if (i >= 0) blip(660, .05, 'triangle', .12); if (say && tour) speak(`${x(p.n)}. ${x(p.f)}`, `${p.n.en}. ${p.f.en}`);
 }
 function showInfo() {
  const box = $('info'); if (!box) return;
@@ -197,7 +237,7 @@ function showInfo() {
 <div class="nav"><button type="button" id="pv">${esc(t('prev'))}</button><button type="button" class="say" id="sy" aria-label="${esc(t('listen'))}">🔊</button><button type="button" id="nx">${esc(t('next'))}</button></div>`;
  $('pv').onclick = () => { stopTour(); pick((sel - 1 + cur.parts.length) % cur.parts.length) };
  $('nx').onclick = () => { stopTour(); pick((sel + 1) % cur.parts.length) };
- $('sy').onclick = () => speak(`${x(p.n)}. ${x(p.f)} ${x(p.tip)}`);
+ $('sy').onclick = () => { ac(); speak(`${x(p.n)}. ${x(p.f)} ${x(p.tip)}`, `${p.n.en}. ${p.f.en} ${p.tip.en}`); };
 }
 function pane() {
  const m = cur, el = $('pane'); if (!el) return;
@@ -210,10 +250,10 @@ function pane() {
 }
 /* run animation */
 function startRun() { if (running) return; running = true; $('st').classList.add('running'); t0 = performance.now(); const b = $('bRun'); if (b) b.textContent = '⏸ ' + t('stop'); const sv = $('st').querySelector('svg');
- const step = n => { if (!running) return; ANIM[cur.id](sv, (n - t0) / 1000); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
-function stopRun() { running = false; cancelAnimationFrame(raf); const s0 = $('st'); if (s0) s0.classList.remove('running'); const b = $('bRun'); if (b) b.textContent = '▶ ' + t('run'); }
+ soundStart(cur.id); const step = n => { if (!running) return; const r = ANIM[cur.id](sv, (n - t0) / 1000) || [1, 1]; soundLoad(r[0], r[1], r[2]); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+function stopRun() { running = false; cancelAnimationFrame(raf); soundStop(); const s0 = $('st'); if (s0) s0.classList.remove('running'); const b = $('bRun'); if (b) b.textContent = '▶ ' + t('run'); }
 /* guided tour */
-function startTour() { endQuiz(); const b = $('bTour'); b.setAttribute('aria-pressed', 'true'); let i = sel < 0 ? 0 : sel; pick(i, false); tour = 1; speak(`${x(cur.parts[i].n)}. ${x(cur.parts[i].f)}`);
+function startTour() { endQuiz(); const b = $('bTour'); b.setAttribute('aria-pressed', 'true'); let i = sel < 0 ? 0 : sel; pick(i, false); tour = 1; ac(); speak(`${x(cur.parts[i].n)}. ${x(cur.parts[i].f)}`, `${cur.parts[i].n.en}. ${cur.parts[i].f.en}`);
  const go = () => { if (!tour) return; i++; if (i >= cur.parts.length) { stopTour(); return; } pick(i, true); tour = setTimeout(go, 6500); }; tour = setTimeout(go, 6500); }
 function stopTour() { if (tour) clearTimeout(tour); tour = 0; const b = $('bTour'); if (b) b.setAttribute('aria-pressed', 'false'); }
 /* quiz */
@@ -229,7 +269,7 @@ function quizHtml() {
  if (z.ans != null) { const ok = z.ans === q.i; h += `<div class="res ${ok ? 'ok' : 'no'}">${ok ? '✅ ' + esc(t('right')) + ' ' + esc(x(p.n)) : '❌ ' + esc(t('wrong')) + ' ' + esc(x(p.n))}</div><p style="margin-top:10px"><button class="big" type="button" onclick="nextQ()">${esc(t('next'))}</button></p>`; }
  return h;
 }
-function answer(i) { const z = quiz; if (!z || z.done || z.ans != null || i < 0) return; z.ans = i; const q = z.qs[z.n]; if (i === q.i) z.score++; pick(q.i); try { navigator.vibrate && navigator.vibrate(i === q.i ? 30 : [40, 40, 40]) } catch (e) {} }
+function answer(i) { const z = quiz; if (!z || z.done || z.ans != null || i < 0) return; z.ans = i; const q = z.qs[z.n]; if (i === q.i) { z.score++; ding(); } else buzz(); pick(q.i); try { navigator.vibrate && navigator.vibrate(i === q.i ? 30 : [40, 40, 40]) } catch (e) {} }
 function nextQ() { const z = quiz; z.ans = null; z.n++; if (z.n >= z.qs.length) z.done = true; pick(-1); $('st').classList.remove('sel'); }
 window.startQuiz = startQuiz; window.nextQ = nextQ;
 addEventListener('hashchange', render);
