@@ -185,9 +185,30 @@ for s, n, h1, d in SECTIONS:
     ld = {"@context":"https://schema.org","@graph":[crumbs([("Home",BASE+"/"),(n,url)]),{"@type":"ItemList","name":h1,"itemListElement":[{"@type":"ListItem","position":k+1,"url":f'{BASE}/{href}',"name":t} for k,(href,_,t,_) in enumerate(HUB[s])]}]}
     open(f'{OUT}/{path}','w').write(page(path, f'{h1} · TLP Yantra Gurukul', d, url, body, ld, HUB[s][0][1], s)); urls.append(url)
 
-# ---- sitemap + robots
-sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', f'<url><loc>{BASE}/</loc><lastmod>{TODAY}</lastmod><priority>1.0</priority></url>']
-sm += [f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls] + ['</urlset>']
+# ---- sitemap with real "last changed" dates + list of changed pages
+import hashlib, re as _re
+STATE = pathlib.Path(__file__).resolve().parent/'pagestate.json'
+state = json.loads(STATE.read_text()) if STATE.exists() else {}
+def _file_for(u):
+    rel = u[len(BASE)+1:] or 'index.html'
+    return pathlib.Path(OUT)/rel
+changed = []
+for u in [BASE+'/'] + urls:
+    txt = _file_for(u).read_text(encoding='utf-8')
+    txt = _re.sub(r'© \d{4}', '', txt)
+    h = hashlib.sha1(txt.encode()).hexdigest()
+    if state.get(u, {}).get('hash') != h:
+        state[u] = {'hash': h, 'lastmod': TODAY}; changed.append(u)
+STATE.write_text(json.dumps(state, indent=1))
+_hist_f = pathlib.Path(__file__).resolve().parent/'changed.json'
+hist = json.loads(_hist_f.read_text()) if _hist_f.exists() else []
+if changed:
+    if hist and hist[0]['date'] == TODAY: hist[0]['urls'] = sorted(set(hist[0]['urls']) | set(changed))
+    else: hist.insert(0, {'date': TODAY, 'urls': changed})
+_hist_f.write_text(json.dumps(hist[:40], indent=1))
+sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sm += [f'<url><loc>{u}</loc><lastmod>{state[u]["lastmod"]}</lastmod></url>' for u in [BASE+'/'] + urls] + ['</urlset>']
 open(f'{OUT}/sitemap.xml','w').write('\n'.join(sm))
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {BASE}/sitemap.xml\n')
+print('changed pages:', len(changed))
 print(len(urls), 'pages')

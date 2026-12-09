@@ -1,0 +1,38 @@
+# After every update goes live, tell Bing / Yandex / Seznam / Naver (IndexNow) which pages changed.
+# Bing results also feed ChatGPT search and Copilot. Google is handled from _src/google.html.
+name: Notify search engines
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Send changed pages to IndexNow
+        run: |
+          HOST=$(cat CNAME | tr -d '[:space:]')
+          KEY=$(cat _src/indexnow_key.txt | tr -d '[:space:]')
+          git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^_src/' | grep -v '^apps/' > changed.txt || true
+          if git diff --name-only HEAD~1 HEAD | grep -q '^apps/'; then echo "index.html" >> changed.txt; fi
+          sort -u changed.txt -o changed.txt
+          if [ ! -s changed.txt ]; then echo "No page changes"; exit 0; fi
+          python3 - "$HOST" "$KEY" <<'PY'
+          import json, sys, urllib.request
+          host, key = sys.argv[1], sys.argv[2]
+          urls = []
+          for f in open('changed.txt').read().split():
+              urls.append(f'https://{host}/' if f == 'index.html' else f'https://{host}/{f}')
+          body = json.dumps({'host': host, 'key': key, 'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); print('IndexNow:', r.status, len(urls), 'pages'); print('\n'.join(urls))
+          except Exception as e:
+              print('IndexNow error (site will still be crawled normally):', e)
+          PY

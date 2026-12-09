@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Google indexing helper · TLP Yantra Gurukul</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f6fb;color:#14213d;line-height:1.5}
+header{background:linear-gradient(120deg,#0b3d91,#062a66);color:#fff;padding:14px 16px}
+header b{font-size:18px;display:block}header small{opacity:.85}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #dfe4ee;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 8px}
+.btn{display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;font-weight:800;border-radius:22px;padding:10px 16px;margin:4px 6px 4px 0;border:0;font-size:14.5px;cursor:pointer}
+.btn.g{background:#16a34a}.btn.o{background:#e6ebf5;color:#14213d}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef1f6}
+.row:first-of-type{border-top:0}
+.row .u{flex:1;min-width:0;font-size:14px;word-break:break-all}
+.row .u small{display:block;color:#5b6785}
+.row a{white-space:nowrap;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:13px;border-radius:18px;padding:8px 12px}
+.row.done a{background:#cbd5e1;color:#14213d}
+.row.done .u{opacity:.55}
+.date{font-weight:900;color:#0b3d91;margin:10px 0 2px}
+input{width:100%;font:inherit;padding:9px 11px;border:1.5px solid #dfe4ee;border-radius:10px}
+.note{font-size:13.5px;color:#5b6785}
+ol{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header><b>Google indexing helper</b><small>TLP Yantra Gurukul · for Hitesh and the website team</small></header>
+<main>
+<div class="card"><h2>After an update: 2 taps per page</h2>
+<ol><li>Tap <b>Ask Google ›</b> next to a new or changed page below.</li><li>Search Console opens. Tap <b>Request indexing</b>. Done.</li></ol>
+<p class="note">Bing, Yandex and the AI search tools that use Bing (ChatGPT search, Copilot) are told automatically after every update. Google limits requests to about 10 pages a day, so start with the newest ones.</p>
+<a class="btn" id="gsc" target="_blank" rel="noopener">Open Search Console</a><a class="btn o" id="smap" target="_blank" rel="noopener">Check sitemap</a>
+</div>
+<div class="card"><h2>Recently changed pages</h2><div id="recent"><p class="note">Loading…</p></div></div>
+<div class="card"><h2>All pages</h2><div id="all"><p class="note">Loading…</p></div></div>
+<div class="card"><h2>Settings</h2>
+<p class="note">Your Search Console property. Use <b>sc-domain:tlpathakgroup.com</b> if the whole domain is added (recommended), or the full address like <b>https://gurukul.tlpathakgroup.com/</b>.</p>
+<input id="prop" aria-label="Search Console property"></div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{const v=localStorage.getItem('ygidx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem('ygidx_'+k,JSON.stringify(v))}catch(e){}};
+let prop=get('prop','sc-domain:tlpathakgroup.com'),done=get('done',{});
+const insp=u=>`https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(prop)}&id=${encodeURIComponent(u)}`;
+const short=u=>u.replace(/^https?:\/\/[^/]+/,'')||'/';
+function links(){$('gsc').href=`https://search.google.com/search-console?resource_id=${encodeURIComponent(prop)}`;$('smap').href=`https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(prop)}`}
+function row(u,sub){const k=u,d=done[k];return `<div class="row${d?' done':''}" data-u="${u}"><div class="u">${short(u)}${sub?`<small>${sub}</small>`:''}</div><a href="${insp(u)}" target="_blank" rel="noopener" data-k="${k}">${d?'Asked ✓':'Ask Google ›'}</a></div>`}
+async function load(){
+ links();$('prop').value=prop;
+ try{const h=await (await fetch('changed.json',{cache:'no-store'})).json();
+  $('recent').innerHTML=h.length?h.slice(0,6).map(e=>`<div class="date">${e.date} · ${e.urls.length} page${e.urls.length>1?'s':''}</div>`+e.urls.map(u=>row(u,'')).join('')).join(''):'<p class="note">No changes recorded yet.</p>'}
+ catch(e){$('recent').innerHTML='<p class="note">Open this page on the live website to see changes.</p>'}
+ try{const x=new DOMParser().parseFromString(await (await fetch('../sitemap.xml',{cache:'no-store'})).text(),'application/xml');
+  const items=[...x.querySelectorAll('url')].map(n=>({u:n.querySelector('loc').textContent,d:(n.querySelector('lastmod')||{}).textContent||''})).sort((a,b)=>b.d.localeCompare(a.d));
+  $('all').innerHTML=items.map(i=>row(i.u,'Last changed '+i.d)).join('')}
+ catch(e){$('all').innerHTML='<p class="note">Could not read the sitemap.</p>'}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;done[a.dataset.k]=Date.now();set('done',done);setTimeout(()=>{document.querySelectorAll(`.row[data-u="${CSS.escape(a.dataset.k)}"]`).forEach(r=>{r.classList.add('done');r.querySelector('a').textContent='Asked ✓'})},300)});
+$('prop').addEventListener('change',e=>{prop=e.target.value.trim()||'sc-domain:tlpathakgroup.com';set('prop',prop);load()});
+load();
+</script>
+</body>
+</html>

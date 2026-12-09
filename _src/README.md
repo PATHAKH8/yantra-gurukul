@@ -16,3 +16,12 @@ Every push to `main` goes live automatically in about 1 minute.
 3. Add its page text to `_src/content.py` (TOOLS, SIMS or GAMES; lessons go in LESSONS and in tool-school.html).
 4. Run `cd _src && python3 build.py` (needs node) — rebuilds all SEO pages and the sitemap with today's date.
 5. Commit and push to `main`. Then in Google Search Console: URL inspection → Request indexing for the new page.
+
+## Search engines after an update
+- **Bing, Yandex, Naver, Seznam (and ChatGPT search / Copilot via Bing):** automatic. The GitHub Action
+  `.github/workflows/indexnow.yml` sends the changed pages to IndexNow about 90 seconds after every push.
+  Key file: `9f18a8bd153f1d8afc1be3fb313ccd5b.txt` at the site root (do not delete).
+- **Google:** open `https://gurukul.tlpathakgroup.com/_src/google.html`, tap **Ask Google ›** next to the
+  newest pages, then **Request indexing** in Search Console (about 10 per day).
+- `build.py` keeps a real "last changed" date per page (`_src/pagestate.json`) and a change history
+  (`_src/changed.json`), so the sitemap tells Google exactly which pages are new.
