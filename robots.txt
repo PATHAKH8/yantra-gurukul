@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://gurukul.tlpathakgroup.com/sitemap.xml
 Disallow: /_src/
+
+Sitemap: https://gurukul.tlpathakgroup.com/sitemap.xml

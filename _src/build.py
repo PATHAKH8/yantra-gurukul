@@ -189,5 +189,5 @@ for s, n, h1, d in SECTIONS:
 sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', f'<url><loc>{BASE}/</loc><lastmod>{TODAY}</lastmod><priority>1.0</priority></url>']
 sm += [f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls] + ['</urlset>']
 open(f'{OUT}/sitemap.xml','w').write('\n'.join(sm))
-open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {BASE}/sitemap.xml\n')
 print(len(urls), 'pages')
