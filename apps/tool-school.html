@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool School · Learn to read measuring tools | TL Pathak Group</title>
+<style>
+:root{--blue:#0b3d91;--blue2:#062a66;--red:#d92f35;--ink:#14213d;--mut:#5b6785;--line:#dfe4ee;--bg:#eef2f8;--green:#16a34a;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header .lg{background:#fff;color:var(--blue);font-weight:900;border-radius:8px;padding:6px 8px;font-size:14px;letter-spacing:-.02em}
+header .lg b{color:var(--red)}
+header h1{font-size:17px;margin:0;line-height:1.15}
+header small{display:block;font-size:11.5px;opacity:.8;font-weight:500}
+header .bk{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:20px;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:14px}
+.hero{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hero h2{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;color:var(--mut);line-height:1.5}
+.grp{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px;text-decoration:none;color:inherit;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
+.lc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,61,145,.12)}
+.lc .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:28px;background:#e8efff;flex:none}
+.lc b{display:block;font-size:15.5px}
+.lc span{font-size:13px;color:var(--mut)}
+.lc em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--green)}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.top h2{margin:0;font-size:20px;flex:1;min-width:180px}
+.use{margin:0 0 10px;color:var(--mut);font-size:14px}
+.use b{color:var(--ink)}
+.seg{display:inline-flex;background:#e6ebf5;border-radius:24px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:20px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.opt button[aria-pressed=true]{border-color:var(--blue);background:#e8efff;color:var(--blue)}
+.stage{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;margin:0 auto;touch-action:pan-y}
+.hs{transition:opacity .25s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.stage[data-g="1"] .hs:not(.hs1),.stage[data-g="2"] .hs:not(.hs2),.stage[data-g="3"] .hs:not(.hs3),.stage[data-g="4"] .hs:not(.hs4){opacity:.12}
+.stage[data-g="1"] .hs1,.stage[data-g="2"] .hs2,.stage[data-g="3"] .hs3,.stage[data-g="4"] .hs4{animation:pulse 1.1s ease-in-out infinite}
+.ctl{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+.ctl input[type=range]{flex:1;accent-color:var(--blue);height:30px}
+.ctl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:800;color:var(--blue);cursor:pointer;flex:none}
+.hint{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+.ex{margin-top:12px;border-radius:12px;background:#0f1d3a;color:#e8eefc;padding:12px 14px}
+.exh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.exh span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9fb3df}
+.gbtn{border:0;border-radius:18px;background:#fbbf24;color:#14213d;font-weight:900;padding:7px 14px;cursor:pointer;font-size:13.5px}
+.ex ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ex li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s,opacity .2s}
+.ex li:hover{background:rgba(255,255,255,.06)}
+.ex li.on{background:rgba(251,191,36,.18);outline:2px solid #fbbf24}
+.ex.guiding li:not(.on){opacity:.4}
+.ex li .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;margin-top:1px}
+.ex .tot{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:22px;font-weight:900}
+.ex .tot small{display:block;font-size:12.5px;font-weight:600;color:#9fb3df}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.box h3{margin:0 0 8px;font-size:15px;color:var(--blue)}
+.box ul{margin:0;padding-left:18px;line-height:1.55;font-size:14.5px}
+.box.warn h3{color:var(--red)}
+.test{margin-top:12px;border-radius:12px;background:#fff8e6;border:1px solid #f6d68a;padding:14px}
+.test .q{font-weight:800;font-size:16px;margin-bottom:10px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{flex:1;min-width:120px;font-size:20px;font-weight:800;padding:10px 12px;border-radius:10px;border:2px solid #e5c56a;outline:none}
+.ans input:focus{border-color:var(--blue)}
+.ans .u{font-weight:800;color:var(--mut)}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer}
+.btn.b{background:var(--blue);color:#fff}
+.btn.r{background:var(--red);color:#fff}
+.btn.g{background:#e6ebf5;color:var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choices .btn{background:#fff;border:2px solid #e5c56a;color:var(--ink);padding:12px 6px}
+.choices .btn:disabled{opacity:.45}
+.res{margin-top:10px;font-weight:800;font-size:15.5px;display:none;line-height:1.45}
+.res.ok{color:var(--green);display:block}
+.res.no{color:var(--red);display:block}
+.res.hi{color:#9a5b00;display:block}
+.score{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:8px;font-weight:700;flex-wrap:wrap}
+.score b{color:var(--ink)}
+.cta{display:flex;gap:10px;align-items:center;background:linear-gradient(120deg,#0b3d91,#14213d);color:#fff;border-radius:14px;padding:14px 16px;text-decoration:none}
+.cta b{display:block}
+.cta span{font-size:13px;opacity:.85}
+.cta i{margin-left:auto;font-style:normal;background:#25d366;color:#fff;border-radius:20px;padding:8px 14px;font-weight:900;white-space:nowrap}
+.embed header,.embed .two,.embed .cta,.embed #bk{display:none!important}.embed main{padding:8px}.embed .card{box-shadow:none;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<header><span class="lg">TL<b>P</b></span><h1>Tool School<small>TLP Yantra Gurukul · by TL Pathak Group</small></h1><a class="bk" id="bk" href="#" hidden>‹ All lessons</a></header>
+<main id="main"></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const WA='919681929247';
+const store={get(k,d){try{const v=localStorage.getItem('tlpschool_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tlpschool_'+k,JSON.stringify(v))}catch(e){}}};
+const C={blue:'#2563eb',green:'#16a34a',red:'#dc2626',orange:'#ea580c',purple:'#7c3aed'};
+const r2=(x,d)=>Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+const fx=(x,d)=>(+x).toFixed(d);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const deg=a=>a*Math.PI/180;
+const H=n=>` class="hs hs${n}"`;
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const Ln=(x1,y1,x2,y2,s,w=1.5,o='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}" ${o}/>`;
+const svg=(h,body,w=640,maxw)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Roboto,sans-serif"${maxw?` style="max-width:${maxw}px"`:''}>${body}</svg>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac16=n=>{if(!n)return '';const g=gcd(n,16);return `${n/g}/${16/g}`};
+const parseNum=s=>{s=String(s).trim().replace(/,/g,'.').replace(/[^\d.\/\s-]/g,' ').trim();if(!s)return NaN;
+ let m=s.match(/^(\d+)[\s-]+(\d+)\s*\/\s*(\d+)$/);if(m)return +m[1]+ +m[2]/ +m[3];
+ m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m)return +m[1]/ +m[2];return parseFloat(s)};
+
+const LESSONS=[];
+/* ===== Linear & dial measuring ===== */
+/* 1. Steel ruler */
+LESSONS.push({id:'ruler',grp:'Length',ic:'📏',name:'Steel ruler',short:'cm, mm (0.5 mm) and inch',use:'Quick length checks, marking out, cutting lists. Accuracy about ±0.5 mm.',
+ opts:{key:'unit',list:[['cm','cm side (1 mm lines)'],['mm','mm side (0.5 mm lines)'],['in','Inch side (1/16")']]},
+ range:st=>st.unit==='in'?{min:0,max:12,step:1/16,def:3+5/16}:st.unit==='mm'?{min:0,max:300,step:0.5,def:74.5}:{min:0,max:300,step:1,def:74},
+ unit:st=>st.unit==='in'?'inch':'mm',
+ draw(v,hl,st){
+  const u=st.unit,ppu=u==='in'?150:u==='mm'?12:7.5,win=u==='in'?4:u==='mm'?50:80,maxv=u==='in'?12:300;
+  let ws=u==='in'?Math.min(Math.max(Math.floor(v-2.5),0),maxv-win):Math.min(Math.max(Math.floor((v-(u==='mm'?32:55))/10)*10,0),maxv-win);
+  const X=q=>20+(q-ws)*ppu;let b='';
+  b+=`<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#cfd6df"/><stop offset="1" stop-color="#aeb8c4"/></linearGradient><linearGradient id="rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b27a"/><stop offset="1" stop-color="#a65a1e"/></linearGradient></defs>`;
+  b+=`<rect x="0" y="118" width="640" height="88" fill="url(#st)" stroke="#8b97a7"/>`;
+  const x0=Math.max(X(0),0);b+=`<rect x="${x0}" y="64" width="${Math.max(0,X(v)-x0)}" height="44" rx="4" fill="url(#rod)"/>`;
+  if(X(0)<0)b+=T(8,92,'… starts at 0','font-size="13" fill="#7a3d10" font-weight="700"');
+  if(u==='cm'){const base=Math.floor(v/10)*10;for(let mm=ws;mm<=ws+win;mm++){const x=X(mm),L=mm%10===0?36:mm%5===0?24:15,on=hl&&mm>base&&mm<=v;
+    b+=Ln(x,118,x,118+L,on?C.green:'#1f2937',on?2.6:1.3,on?H(3):'');if(mm%10===0)b+=T(x,178,mm/10,`font-size="20" font-weight="800" text-anchor="middle" fill="${hl&&mm===base?C.blue:'#1f2937'}"`)}
+   b+=T(604,198,'cm','font-size="12" fill="#475569"');if(hl)b+=`<circle cx="${X(base)}" cy="172" r="17" fill="none" stroke="${C.blue}" stroke-width="3"${H(2)}/>`}
+  else if(u==='mm'){const base=Math.floor(v/10)*10;for(let k=ws*2;k<=(ws+win)*2;k++){const q=k/2,x=X(q),L=k%20===0?36:k%10===0?25:k%2===0?16:9,on=hl&&q>base&&q<=v&&k%20!==0;
+    b+=Ln(x,118,x,118+L,on?C.green:'#1f2937',on?2.4:k%2?1:1.3,on?H(3):'');if(k%20===0)b+=T(x,180,q,`font-size="18" font-weight="800" text-anchor="middle" fill="${hl&&q===base?C.blue:'#1f2937'}"`)}
+   b+=T(604,198,'mm','font-size="12" fill="#475569"');if(hl)b+=`<circle cx="${X(base)}" cy="174" r="19" fill="none" stroke="${C.blue}" stroke-width="3"${H(2)}/>`}
+  else{const n16=Math.round(v*16),base=Math.floor(n16/16)*16;for(let k=ws*16;k<=(ws+win)*16;k++){const x=X(k/16),L=k%16===0?40:k%8===0?30:k%4===0?23:k%2===0?17:11,on=hl&&k>base&&k<=n16;
+    b+=Ln(x,118,x,118+L,on?C.green:'#1f2937',on?2.4:1.2,on?H(3):'');if(k%16===0)b+=T(x,184,k/16,`font-size="20" font-weight="800" text-anchor="middle" fill="${hl&&k===base?C.blue:'#1f2937'}"`)}
+   b+=T(600,200,'inch','font-size="12" fill="#475569"');if(hl)b+=`<circle cx="${X(base/16)}" cy="178" r="17" fill="none" stroke="${C.blue}" stroke-width="3"${H(2)}/>`}
+  b+=Ln(X(v),56,X(v),206,C.red,hl?2.5:0,'stroke-dasharray="5 4"'+(hl?H(1):''))+T(Math.min(X(v)+6,560),58,'end','font-size="13" fill="'+C.red+'" font-weight="800"');
+  return svg(214,b)},
+ explain(v,st){if(st.unit==='in'){const w=Math.floor(v+1e-9),n=Math.round((v-w)*16);return{steps:[[C.red,'Find where the object ends (red line).'],[C.blue,`Last big number before the end: <b>${w}</b> → ${w} full inch${w===1?'':'es'}.`],[C.green,`Count tiny lines after it: <b>${n}</b> × 1/16"${n?` = <b>${frac16(n)}"</b>`:''}. Long lines are 1/2", then 1/4", 1/8".`]],total:`${w}${n?' '+frac16(n):''}"`,sub:`= ${fx(v,4)} inch = ${fx(v*25.4,2)} mm`}}
+  if(st.unit==='mm'){const base=Math.floor(v/10)*10,r=v-base;return{steps:[[C.red,'Find where the object ends (red line).'],[C.blue,`Last numbered line before the end: <b>${base} mm</b>.`],[C.green,`Lines after it: <b>${Math.floor(r)}</b> full mm${r%1?` + one short half line (0.5 mm)`:''} → <b>${fx(r,1)} mm</b>. Long lines = 1 mm, short lines = 0.5 mm.`]],total:`${fx(v,1)} mm`,sub:`${base} + ${fx(r,1)} = ${fx(v,1)} mm = ${fx(v/10,2)} cm`}}
+  const cm=Math.floor(v/10),mm=v%10;return{steps:[[C.red,'Find where the object ends (red line).'],[C.blue,`Last big number before the end: <b>${cm}</b> → ${cm} cm = ${cm*10} mm.`],[C.green,`Count small lines after it: <b>${mm}</b> → ${mm} mm. Each small line = 1 mm.`]],total:`${v} mm`,sub:`= ${fx(v/10,1)} cm`}},
+ rand(st){return st.unit==='in'?ri(8,190)/16:st.unit==='mm'?ri(24,580)/2:ri(12,290)},
+ check(a,v,st){const n=parseNum(a);return st.unit==='in'?Math.abs(n-v)<1/40:(Math.abs(n-v)<0.2||Math.abs(n*10-v)<0.2)},
+ fmt(v,st){return st.unit==='in'?this.explain(v,st).total:fx(v,st.unit==='mm'?1:0)+' mm'},
+ testOpt:true,
+ how:['Put the 0 of the ruler exactly at one end of the object.','Look straight down at the other end, not from the side.','Read the big number, then count the small lines after it.'],
+ tips:['Reading from an angle (parallax) gives a wrong value. Keep your eye straight above the mark.','An old ruler end may be worn: start at the 10 mm line and subtract 10.','On the inch side the longest small line is 1/2", then 1/4", 1/8", and the tiniest 1/16".']});
+
+/* 2. Measuring tape */
+LESSONS.push({id:'tape',grp:'Length',ic:'📐',name:'Measuring tape',short:'metres, cm and mm',use:'Rooms, furniture, sheets, machine foundations: long lengths up to 5 m or more.',
+ range:()=>({min:0,max:500,step:0.1,def:147.3}),unit:()=>'cm',
+ draw(v,hl){const ppc=37.5,ws=Math.min(Math.max(Math.floor(v-9.5),0),500-16),X=c=>20+(c-ws)*ppc;let b='';
+  b+=`<defs><linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f6c12f"/></linearGradient><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#8a5326"/></linearGradient></defs>`;
+  b+=`<rect x="0" y="56" width="${X(v)}" height="48" fill="url(#wd)"/>`+T(12,86,'cupboard','font-size="14" fill="#fff3e0" font-weight="700"');
+  b+=`<rect x="0" y="112" width="640" height="92" fill="url(#tp)" stroke="#c99a12"/>`;
+  const cmLast=Math.floor(v+1e-9);
+  for(let mm=Math.ceil(ws*10);mm<=(ws+16)*10;mm++){const c=mm/10,x=X(c),isC=mm%10===0,L=isC?30:mm%5===0?20:11,on=hl&&mm>cmLast*10&&mm<=Math.round(v*10)&&!isC;
+   b+=Ln(x,112,x,112+L,on?C.green:'#111',on?2.6:1.2,on?H(3):'');
+   if(isC){const lab=Math.round(c),red=lab%10===0;b+=T(x,170,lab,`font-size="${red?17:15}" font-weight="800" text-anchor="middle" fill="${hl&&lab===cmLast?C.blue:red?'#c01616':'#111'}"`);
+    if(lab%100===0&&lab>0)b+=`<rect x="${x-20}" y="178" width="40" height="18" rx="4" fill="#c01616"/>`+T(x,192,lab/100+'m','font-size="13" fill="#fff" font-weight="900" text-anchor="middle"')}}
+  if(hl)b+=`<circle cx="${X(cmLast)}" cy="164" r="18" fill="none" stroke="${C.blue}" stroke-width="3"${H(2)}/>`;
+  b+=Ln(X(v),48,X(v),206,C.red,hl?2.5:1.5,'stroke-dasharray="5 4"'+(hl?H(1):''));
+  return svg(214,b)},
+ explain(v){const cm=Math.floor(v+1e-9),mm=Math.round((v-cm)*10),m=Math.floor(cm/100);return{steps:[[C.red,'The edge of the object is at the red line.'],[C.blue,`Last number before the edge: <b>${cm}</b> → ${cm} cm${m?` (= ${m} m ${cm-m*100} cm)`:''}.`],[C.green,`Small lines after it: <b>${mm}</b> → ${mm} mm.`]],total:`${fx(v,1)} cm`,sub:`= ${fx(v*10,0)} mm = ${fx(v/100,3)} m`}},
+ rand(){return ri(150,4950)/10},
+ check(a,v){const n=parseNum(a);return Math.abs(n-v)<0.06||Math.abs(n*100-v)<0.06||Math.abs(n/10-v)<0.06},
+ fmt(v){return fx(v,1)+' cm'},
+ how:['Hook the metal tip on one end of the object.','Pull the tape straight and flat to the other end.','Read the last full cm number, then count the small mm lines.'],
+ tips:['The metal hook is loose on purpose: it slides by its own thickness so pushing and hooking both read correctly.','Red numbers usually mark every 10 cm; "1m", "2m" marks show the metres.','A sagging tape reads longer than the real length. Keep it tight and straight.']});
+
+/* 3. Vernier caliper */
+LESSONS.push({id:'vernier',grp:'Precision',ic:'🔧',name:'Vernier caliper',short:'read to 0.02 mm',use:'Outside, inside and depth sizes of machined parts, shafts, holes. Reads to 0.02 mm.',
+ range:()=>({min:0,max:140,step:0.02,def:12.14}),unit:()=>'mm',
+ draw(v,hl){let b='';const s=3.6,xj=40+v*s;
+  b+=`<rect x="0" y="0" width="640" height="128" fill="#eef2f7"/><rect x="28" y="26" width="590" height="20" fill="#c3cad6" stroke="#64748b"/>`;
+  b+=`<polygon points="28,26 52,26 52,112 40,118 28,112" fill="#9aa5b5" stroke="#475569"/><rect x="${xj-6}" y="20" width="70" height="34" rx="4" fill="#d4dbe5" stroke="#475569"/>`;
+  b+=`<polygon points="${xj},46 ${xj+14},46 ${xj+14},112 ${xj+2},118 ${xj},112" fill="#9aa5b5" stroke="#475569"/>`;
+  if(v>3)b+=`<rect x="52" y="74" width="${Math.max(0,xj-52)}" height="32" rx="6" fill="#3b82f6" opacity=".85"/>`+(v>16?T((52+xj)/2,95,'job','font-size="13" fill="#fff" font-weight="800" text-anchor="middle"'):'');
+  b+=`<rect x="${xj-14}" y="10" width="84" height="54" rx="8" fill="none" stroke="${C.orange}" stroke-width="2.5" stroke-dasharray="5 4"/>`+T(xj+76,22,'zoom ↓','font-size="12" fill="'+C.orange+'" font-weight="800"');
+  const z=11,ws=v-4.5,X=m=>20+(m-ws)*z,Y=230,main=Math.floor(v+1e-9),coin=Math.round((v-main)/0.02);
+  b+=`<rect x="0" y="136" width="640" height="210" fill="#fbfcfe"/><rect x="0" y="150" width="640" height="${Y-150}" fill="#e2e7ef" stroke="#94a3b8"/>`;
+  for(let m=Math.ceil(ws);m<=ws+57;m++){const x=X(m),L=m%10===0?34:m%5===0?24:15,hb=hl&&m===main;b+=Ln(x,Y,x,Y-L,hb?C.blue:'#111',hb?3.4:1.3,hb?H(2):'');if(m%10===0)b+=T(x,Y-40,m/10,`font-size="19" font-weight="800" text-anchor="middle" fill="${hb?C.blue:'#111'}"`)}
+  b+=T(8,166,'MAIN SCALE (mm)','font-size="11" fill="#475569" font-weight="800"');
+  b+=`<rect x="${X(v)-16}" y="${Y}" width="${49*z+32}" height="70" fill="#cfd7e3" stroke="#64748b"/>`;
+  for(let i=0;i<=50;i++){const x=X(v+0.98*i),L=i%5===0?22:13,isC=hl&&i===coin&&i!==0,is0=i===0&&hl;b+=Ln(x,Y,x,Y+L,isC?C.green:is0?C.red:'#111',isC||is0?3.2:1.2,isC?H(3):is0?H(1):'');if(i%5===0)b+=T(x,Y+40,i/5,`font-size="15" font-weight="800" text-anchor="middle" fill="${is0?C.red:isC?C.green:'#111'}"`)}
+  if(hl&&coin>0&&coin<50){const x=X(v+0.98*coin);b+=`<g${H(3)}><circle cx="${x}" cy="${Y}" r="9" fill="none" stroke="${C.green}" stroke-width="3"/>`+T(x,Y+62,'lines meet','font-size="12" font-weight="800" text-anchor="middle" fill="'+C.green+'"')+`</g>`}
+  b+=T(8,Y+64,'VERNIER (0.02 mm)','font-size="11" fill="#475569" font-weight="800"');
+  return svg(346,b)},
+ explain(v){const main=Math.floor(v+1e-9),coin=Math.round((v-main)/0.02);return{steps:[[C.red,'Find the <b>0 of the vernier</b> (bottom scale, red line).'],[C.blue,`Main scale line just <b>before</b> the vernier 0: <b>${main} mm</b>.`],[C.green,coin?`Vernier line that <b>lines up exactly</b> with a main-scale line: line <b>${coin}</b> → ${coin} × 0.02 = <b>${fx(coin*0.02,2)} mm</b>. (Vernier number ${fx(coin/5,1).replace(/\.0$/,'')} = ${fx(coin*0.02,2)} mm.)`:`The vernier <b>0</b> itself lines up with a main line → add <b>0.00 mm</b>.`]],total:`${fx(v,2)} mm`,sub:`${main} + ${fx(coin*0.02,2)} = ${fx(v,2)} mm`}},
+ rand(){return ri(150,6000)*0.02},
+ check(a,v){return Math.abs(parseNum(a)-v)<0.006},
+ fmt(v){return fx(v,2)+' mm'},
+ how:['Clean the jaws, close them and check both zeros line up (no zero error).','Hold the job gently between the jaws, square to them.','Read the main scale just before the vernier 0, then find the vernier line that lines up best.'],
+ tips:['The vernier numbers 1, 2, 3… mean 0.1, 0.2, 0.3 mm; each small vernier line is 0.02 mm.','Do not squeeze hard: the jaws bend and you read less.','Upper (small) jaws measure inside (holes); the tail rod measures depth.']});
+
+/* 4. Micrometer */
+LESSONS.push({id:'micrometer',grp:'Precision',ic:'🔩',name:'Micrometer',short:'read to 0.01 mm',use:'Shaft and pin diameters, sheet thickness, bearing fits. Reads to 0.01 mm.',
+ range:()=>({min:0,max:25,step:0.01,def:7.38}),unit:()=>'mm',
+ draw(v,hl){let b='';const x0=56,s=18,Y=134,xe=x0+v*s,half=Math.floor(v*2+1e-9)/2,mm=Math.floor(v+1e-9),usedHalf=half-mm>0.25,t=Math.round((v-half)*100);
+  b+=`<defs><linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient><linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset=".25" stop-color="#e5e7eb"/><stop offset=".5" stop-color="#f9fafb"/><stop offset=".75" stop-color="#d1d5db"/><stop offset="1" stop-color="#4b5563"/></linearGradient></defs>`;
+  b+=`<rect x="${x0-12}" y="104" width="${xe-x0+12}" height="60" fill="url(#sl)" stroke="#64748b"/>`;
+  b+=Ln(x0-12,Y,xe,Y,hl?C.red:'#111',hl?2.6:1.6,hl?H(3):'');
+  for(let m=0;m<=mm;m++){const x=x0+m*s,hb=hl&&m===mm;b+=Ln(x,Y,x,Y-17,hb?C.blue:'#111',hb?3.2:1.4,hb?H(1):'');if(m%5===0)b+=T(x,96,m,`font-size="16" font-weight="800" text-anchor="middle" fill="#111"`)}
+  for(let h=0.5;h<=v+1e-9;h+=1){const x=x0+h*s,hb=hl&&usedHalf&&Math.abs(h-half)<1e-6;b+=Ln(x,Y,x,Y+14,hb?C.orange:'#111',hb?3.2:1.4,hb?H(2):'')}
+  b+=`<rect x="${xe}" y="60" width="118" height="148" rx="6" fill="url(#th)" stroke="#4b5563"/><rect x="${xe}" y="60" width="16" height="148" fill="#f3f4f6" opacity=".7"/>`;
+  for(let k=-8;k<=8;k++){const a=deg(k*7.2);if(Math.abs(a)>deg(64))continue;const d=((t+k)%50+50)%50,y=Y-70*Math.sin(a),on=hl&&k===0,L=d%5===0?22:12;
+   b+=Ln(xe,y,xe+L,y,on?C.green:'#111',(on?3:1.3)*Math.cos(a)+.3,on?H(3):'');if(d%5===0)b+=T(xe+28,y+5,d,`font-size="${15*Math.cos(a)+3}" font-weight="800" fill="${on?C.green:'#111'}"`)}
+  if(hl)b+=`<circle cx="${xe+6}" cy="${Y}" r="10" fill="none" stroke="${C.green}" stroke-width="2.5"${H(3)}/>`;
+  b+=T(x0,186,'SLEEVE','font-size="11" fill="#475569" font-weight="800"')+T(xe+58,226,'THIMBLE','font-size="11" fill="#475569" font-weight="800" text-anchor="middle"');
+  b+=`<rect x="${xe+118}" y="110" width="${Math.max(0,620-xe-118)}" height="48" rx="6" fill="#9ca3af"/>`;
+  const vx=Math.max(0,Math.min(xe-270,640-450));return `<svg viewBox="${vx} 40 450 200" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Roboto,sans-serif">${b}</svg>`},
+ explain(v){const half=Math.floor(v*2+1e-9)/2,mm=Math.floor(v+1e-9),uh=half-mm>0.25,t=Math.round((v-half)*100);
+  return{steps:[[C.blue,`Last full mm line on the sleeve (top): <b>${mm} mm</b>.`],[C.orange,uh?`A half-mm line (bottom) shows after it → add <b>0.50 mm</b>.`:`No half-mm line (bottom) after it → add <b>0.00</b>.`],[C.green,`Thimble line on the datum (red) line: <b>${t}</b> → ${t} × 0.01 = <b>${fx(t/100,2)} mm</b>.`]],total:`${fx(v,2)} mm`,sub:`${mm} + ${uh?'0.50':'0.00'} + ${fx(t/100,2)} = ${fx(v,2)} mm`}},
+ rand(){return ri(30,2480)/100},
+ check(a,v){return Math.abs(parseNum(a)-v)<0.004},
+ fmt(v){return fx(v,2)+' mm'},
+ how:['Clean the anvil and spindle, close them and check the reading is 0.00.','Close on the job using the ratchet only (2–3 clicks); never force the thimble.','Read sleeve mm, add 0.5 if a lower half-line shows, then add the thimble line on the datum.'],
+ tips:['Most common mistake: forgetting the 0.5 mm half-line under the datum line.','One full turn of the thimble = 0.50 mm, so the 50 thimble lines are 0.01 mm each.','Hold it by the insulated frame: hand heat makes the steel grow.']});
+
+/* 5. Dial indicator */
+LESSONS.push({id:'dial',grp:'Precision',ic:'⏱️',name:'Dial indicator',short:'read to 0.01 mm',use:'Run-out of shafts, flatness, machine alignment and setting jobs. Reads movement to 0.01 mm.',
+ range:()=>({min:0,max:9.99,step:0.01,def:2.37}),unit:()=>'mm',
+ draw(v,hl){let b='';const cx=320,cy=182,R=150,rev=Math.floor(v+1e-9),h=Math.round((v-rev)*100);
+  b+=`<circle cx="${cx}" cy="${cy}" r="${R+16}" fill="#9aa5b5"/><circle cx="${cx}" cy="${cy}" r="${R+8}" fill="#e5e9f0"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#475569"/><rect x="${cx-12}" y="${cy+R+10}" width="24" height="30" fill="#9aa5b5"/>`;
+  for(let i=0;i<100;i++){const a=deg(i*3.6-90),L=i%10===0?22:i%5===0?15:9;b+=Ln(cx+R*Math.cos(a),cy+R*Math.sin(a),cx+(R-L)*Math.cos(a),cy+(R-L)*Math.sin(a),'#111',i%10===0?2:1.1);
+   if(i%10===0)b+=T(cx+(R-40)*Math.cos(a),cy+(R-40)*Math.sin(a)+6,i,`font-size="17" font-weight="800" text-anchor="middle" fill="#111"`)}
+  const sx=cx,sy=cy-50,sr=30;b+=`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#f8fafc" stroke="#64748b"/>`;
+  for(let i=0;i<10;i++){const a=deg(i*36-90);b+=Ln(sx+sr*Math.cos(a),sy+sr*Math.sin(a),sx+(sr-6)*Math.cos(a),sy+(sr-6)*Math.sin(a),'#111',1.2)+T(sx+(sr-14)*Math.cos(a),sy+(sr-14)*Math.sin(a)+4,i,`font-size="10" font-weight="800" text-anchor="middle" fill="${hl&&i===rev?C.blue:'#111'}"`)}
+  const sa=deg((v/10)*360-90);b+=Ln(sx,sy,sx+(sr-4)*Math.cos(sa),sy+(sr-4)*Math.sin(sa),hl?C.blue:'#111',3,'stroke-linecap="round"'+(hl?H(1):''))+`<circle cx="${sx}" cy="${sy}" r="4" fill="#111"/>`;
+  if(hl)b+=`<circle cx="${sx}" cy="${sy}" r="${sr+5}" fill="none" stroke="${C.blue}" stroke-width="3"${H(1)}/>`;
+  b+=T(sx+sr+6,sy+4,'turns (mm)','font-size="10.5" fill="#475569" font-weight="700"');
+  const a=deg((v-rev)*360-90);b+=Ln(cx-24*Math.cos(a),cy-24*Math.sin(a),cx+(R-14)*Math.cos(a),cy+(R-14)*Math.sin(a),hl?C.green:'#c01616',4,'stroke-linecap="round"'+(hl?H(2):''))+`<circle cx="${cx}" cy="${cy}" r="9" fill="#111"/>`;
+  b+=T(cx,cy+62,'0.01 mm','font-size="12" fill="#475569" text-anchor="middle" font-weight="800"');
+  return svg(372,b)},
+ explain(v){const rev=Math.floor(v+1e-9),h=Math.round((v-rev)*100);return{steps:[[C.blue,`Small dial (turn counter): pointer has passed <b>${rev}</b> → <b>${rev}.00 mm</b>. One full turn of the big pointer = 1 mm.`],[C.green,`Big pointer: <b>${h}</b> small divisions past 0 → ${h} × 0.01 = <b>${fx(h/100,2)} mm</b>.`]],total:`${fx(v,2)} mm`,sub:`${rev} + ${fx(h/100,2)} = ${fx(v,2)} mm`}},
+ rand(){return ri(20,980)/100},
+ check(a,v){return Math.abs(parseNum(a)-v)<0.006},
+ fmt(v){return fx(v,2)+' mm'},
+ how:['Mount the indicator firmly on a magnetic stand, plunger square to the surface.','Pre-load the plunger about half a turn, then turn the bezel to set 0.','Move the job; read full turns on the small dial and hundredths on the big dial.'],
+ tips:['You read the change in position, not the size of the job.','A tilted plunger reads more than the true movement (cosine error).','Pushing the plunger in turns the pointer clockwise (+).']});
+
+/* 6. Protractor */
+LESSONS.push({id:'protractor',grp:'Angle & level',ic:'📐',name:'Protractor',short:'inner and outer scales',use:'Measuring and marking angles on drawings, sheets and jobs.',
+ opts:{key:'side',list:[['right','Base line on the right'],['left','Base line on the left']]},
+ range:()=>({min:0,max:180,step:1,def:65}),unit:()=>'°',
+ draw(v,hl,st){let b='';const cx=320,cy=322,R=292,left=st.side==='left',ang=left?180-v:v;
+  b+=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} Z" fill="rgba(186,230,253,.55)" stroke="#0369a1" stroke-width="2"/><path d="M${cx-R+72} ${cy} A${R-72} ${R-72} 0 0 1 ${cx+R-72} ${cy}" fill="none" stroke="#0369a1" opacity=".4"/>`;
+  for(let k=0;k<=180;k++){const a=deg(k),L=k%10===0?22:k%5===0?14:8;b+=Ln(cx+R*Math.cos(a),cy-R*Math.sin(a),cx+(R-L)*Math.cos(a),cy-(R-L)*Math.sin(a),'#0c4a6e',k%10===0?1.6:1);
+   if(k%10===0&&k>0&&k<180){const near=hl&&Math.abs(k-ang)<5;
+    b+=T(cx+(R-36)*Math.cos(a),cy-(R-36)*Math.sin(a)+5,180-k,`font-size="14" font-weight="800" text-anchor="middle" fill="${near&&left?C.green:'#0c4a6e'}"`);
+    b+=T(cx+(R-60)*Math.cos(a),cy-(R-60)*Math.sin(a)+5,k,`font-size="11.5" font-weight="700" text-anchor="middle" fill="${near&&!left?C.green:'#0369a1'}"`)}}
+  b+=T(cx-R+30,cy-8,'0','font-size="14" font-weight="900" fill="#0c4a6e"')+T(cx+R-36,cy-8,'0','font-size="12" font-weight="900" fill="#0369a1"');
+  b+=T(cx-R+52,cy-60,'outer','font-size="10" fill="#0c4a6e" font-weight="800"')+T(cx+R-84,cy-60,'inner','font-size="10" fill="#0369a1" font-weight="800"');
+  b+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#0c4a6e"/>`;
+  b+=Ln(cx,cy,cx+(left?-1:1)*(R+14),cy,hl?C.blue:'#111',5,'stroke-linecap="round"'+(hl?H(1):''));
+  const a=deg(ang);b+=Ln(cx,cy,cx+(R+14)*Math.cos(a),cy-(R+14)*Math.sin(a),hl?C.red:'#111',5,'stroke-linecap="round"'+(hl?H(3):''));
+  if(hl){const sx=cx+60*Math.cos(deg(ang)),sy=cy-60*Math.sin(deg(ang)),scale=left?'outer':'inner',lr=left?R-36:R-60;
+   b+=`<g${H(2)}><circle cx="${cx+lr*Math.cos(a)}" cy="${cy-lr*Math.sin(a)}" r="15" fill="none" stroke="${C.green}" stroke-width="3"/></g>`;
+   b+=`<path d="M${cx+(left?-60:60)} ${cy} A60 60 0 0 ${left?1:0} ${sx} ${sy}" fill="none" stroke="${C.green}" stroke-width="4"${H(3)}/>`+T(cx,cy-74,v+'°','font-size="18" font-weight="900" text-anchor="middle" fill="'+C.green+'"'+H(3))}
+  return svg(330,b)},
+ explain(v,st){const left=st.side==='left';return{steps:[[C.blue,`The base line lies along the <b>0 on the ${left?'LEFT':'RIGHT'}</b>.`],[C.green,`Use the scale that starts at 0 on that side: the <b>${left?'outer (big numbers)':'inner (small numbers)'}</b> scale.`],[C.red,`The other line crosses that scale at <b>${v}</b>.`]],total:`${v}°`,sub:v<90?'Less than 90°: acute angle':v===90?'Exactly 90°: right angle':'More than 90°: obtuse angle'}},
+ rand(){return ri(8,172)},randOpt(st){st.side=Math.random()<.5?'left':'right'},
+ qx(st){return ` <small style="font-weight:600;color:#5b6785">(base line on the ${st.side})</small>`},
+ check(a,v){return Math.abs(parseNum(a)-v)<1.01},
+ fmt(v){return v+'°'},
+ how:['Put the centre point exactly on the corner (vertex) of the angle.','Line up the base line with one arm of the angle.','Read the scale that starts at 0 on that arm\'s side, where the other arm crosses.'],
+ tips:['The #1 mistake is reading the wrong scale. Check: does the angle look smaller or bigger than 90°?','Extend short lines with a ruler so they reach the scale.','A bevel protractor works the same way but has a vernier for 5-minute accuracy.']});
+
+/* 7. Spirit level */
+LESSONS.push({id:'level',grp:'Angle & level',ic:'🫧',name:'Spirit level',short:'which side is high?',choice:true,use:'Levelling machines, tables, shelves, floors and foundations.',
+ range:()=>({min:-3,max:3,step:0.5,def:1}),unit:()=>'',
+ draw(v,hl){let b='';const tilt=-v*1.4,cx=320,cy=150,off=Math.max(-92,Math.min(92,v*30));
+  b+=`<g transform="rotate(${tilt} ${cx} ${cy+46})"><rect x="40" y="${cy+46}" width="560" height="26" fill="#a8774a"/>`+T(56,cy+64,'surface','font-size="12" fill="#fff" font-weight="700"');
+  b+=`<rect x="70" y="${cy-20}" width="500" height="66" rx="10" fill="#1d4ed8" stroke="#0f2d7a" stroke-width="3"/>`+T(100,cy+18,'TL PATHAK','font-size="16" fill="#fff" font-weight="900"');
+  b+=`<rect x="${cx-110}" y="${cy-8}" width="220" height="42" rx="21" fill="#d9f99d" stroke="#3f6212" stroke-width="2.5"/>`+Ln(cx-22,cy-8,cx-22,cy+34,'#111',2.5)+Ln(cx+22,cy-8,cx+22,cy+34,'#111',2.5);
+  b+=`<g${hl?H(1):''}><ellipse cx="${cx+off}" cy="${cy+13}" rx="22" ry="13" fill="#fefce8" stroke="${hl?C.green:'#65a30d'}" stroke-width="${hl?3.5:2}"/><ellipse cx="${cx+off-6}" cy="${cy+8}" rx="7" ry="3.5" fill="#fff"/></g></g>`;
+  if(hl&&v!==0)b+=T(v>0?560:80,60,'▲ higher','font-size="18" font-weight="900" fill="'+C.red+'" text-anchor="middle"'+H(2));
+  if(hl&&v===0)b+=T(320,60,'✓ Level','font-size="20" font-weight="900" fill="'+C.green+'" text-anchor="middle"'+H(1));
+  return svg(250,b)},
+ explain(v){if(v===0)return{steps:[[C.green,'The bubble sits exactly <b>between the two lines</b>.']],total:'Level ✓',sub:'Nothing needs adjusting.'};
+  const side=v>0?'RIGHT':'LEFT';return{steps:[[C.green,`The bubble has moved to the <b>${side}</b>. A bubble always floats to the <b>higher</b> side.`],[C.red,`So the <b>${side}</b> side is higher. Lower it (or raise the other side) until the bubble is between the lines.`]],total:`${side==='RIGHT'?'Right':'Left'} side higher`,sub:`Bubble ${Math.abs(v)>1.5?'far':'a little'} off centre`}},
+ rand(){return pick([-3,-2,-1.5,-1,-0.5,0,0,0.5,1,1.5,2,3])},
+ q:()=>'Is the surface level? Which side is higher?',
+ choices:()=>[['left','Left side higher'],['level','Level'],['right','Right side higher']],
+ ansOf(v){return v===0?'level':v>0?'right':'left'},
+ fmt(v){return this.explain(v).total},
+ how:['Clean the surface and the bottom of the level.','Place the level and look at the bubble straight on.','Bubble between the lines = level. The bubble moves towards the higher side.'],
+ tips:['Check the level itself: read it, turn it end-for-end on the same spot, read again. Both must match.','The end vials check plumb (vertical) for columns and machine legs.','Machine installation needs a precision machinist level (0.02 mm/m per division), not a builder\'s level.']});
+
+/* 8. Pressure gauge */
+LESSONS.push({id:'pressure',grp:'Dials & meters',ic:'🛞',name:'Pressure gauge',short:'bar and psi',use:'Tyres, air compressors, hydraulic presses and pumps.',
+ range:()=>({min:0,max:10,step:0.1,def:6.6}),unit:()=>'bar',
+ draw(v,hl){let b='';const cx=320,cy=192,R=150,A=x=>deg(225-x/10*270),P=(r,a)=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+  b+=`<circle cx="${cx}" cy="${cy}" r="${R+18}" fill="#334155"/><circle cx="${cx}" cy="${cy}" r="${R+6}" fill="#cbd5e1"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff"/><rect x="${cx-16}" y="${cy+R+12}" width="32" height="26" fill="#b45309"/>`;
+  const major=Math.floor(v+1e-9);
+  for(let i=0;i<=50;i++){const x=i*0.2,a=A(x),mj=i%5===0,[x1,y1]=P(R,a),[x2,y2]=P(R-(mj?22:12),a),on=hl&&x>major+1e-6&&x<=v+1e-6&&!mj;b+=Ln(x1,y1,x2,y2,on?C.green:'#111',on?3:mj?2:1.2,on?H(2):'');
+   if(mj){const[tx,ty]=P(R-38,a);b+=T(tx,ty+6,x,`font-size="18" font-weight="900" text-anchor="middle" fill="${hl&&x===major?C.blue:'#111'}"`)}}
+  b+=`<g${hl?H(3):''}>`;for(let p=0;p<=140;p+=10){const a=A(p/14.5038),[x1,y1]=P(R-64,a),[x2,y2]=P(R-72,a);b+=Ln(x1,y1,x2,y2,'#c01616',1.2);if(p%20===0){const[tx,ty]=P(R-86,a);b+=T(tx,ty+4,p,'font-size="11" font-weight="700" text-anchor="middle" fill="#c01616"')}}b+='</g>';
+  b+=T(cx,cy+52,'bar','font-size="16" font-weight="900" text-anchor="middle"')+T(cx,cy+70,'psi','font-size="12" font-weight="800" text-anchor="middle" fill="#c01616"');
+  if(hl){const[x,y]=P(R-38,A(major));b+=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${C.blue}" stroke-width="3"${H(1)}/>`}
+  const a=A(v),[px,py]=P(R-16,a),[qx,qy]=P(-22,a);b+=Ln(qx,qy,px,py,'#c01616',4,'stroke-linecap="round"')+`<circle cx="${cx}" cy="${cy}" r="10" fill="#111"/>`;
+  return svg(380,b)},
+ explain(v){const major=Math.floor(v+1e-9),sm=Math.round((v-major)/0.2),exact=Math.abs(major+sm*0.2-v)<1e-6;return{steps:[[C.blue,`Last big number before the pointer: <b>${major} bar</b>.`],[C.green,`5 small spaces between numbers, so each small line = <b>0.2 bar</b>. Pointer is ${exact?sm+' line'+(sm===1?'':'s'):'between lines, about '+fx((v-major)/0.2,1)+' lines'} past ${major} → <b>+${fx(v-major,1)} bar</b>.`],[C.red,`Inner red scale gives psi: about <b>${Math.round(v*14.5038)} psi</b> (1 bar ≈ 14.5 psi).`]],total:`${fx(v,1)} bar`,sub:`≈ ${Math.round(v*14.5038)} psi`}},
+ rand(){return ri(2,48)*0.2},
+ check(a,v){const n=parseNum(a);return Math.abs(n-v)<0.11||(n>15&&Math.abs(n/14.5038-v)<0.15)},
+ fmt(v){return fx(v,1)+' bar'},
+ how:['Find the unit on the dial: bar, psi or kg/cm² (1 kg/cm² ≈ 0.98 bar).','Work out one small line: difference between two numbers ÷ number of spaces.','Read the last number, then add the small lines up to the pointer.'],
+ tips:['Look straight at the pointer; from the side you can be off by a line.','Car tyres are usually 30–35 psi (about 2.1–2.4 bar). Check your door sticker.','Choose a gauge where normal working pressure is around the middle of the dial.']});
+
+/* ===== New batch ===== */
+/* 9. Feeler gauge */
+const BL=[0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.60,0.70,0.80,0.90,1.00];
+const blades=g=>{g=r2(g,2);if(BL.some(b=>Math.abs(b-g)<1e-6))return[g];const big=[...BL].reverse().find(b=>b<g-1e-6&&BL.some(c=>Math.abs(c-r2(g-b,2))<1e-6));return big?[big,r2(g-big,2)]:[g]};
+LESSONS.push({id:'feeler',grp:'Gaps & threads',ic:'🪒',name:'Feeler gauge',short:'measure small gaps',use:'Valve clearance, tool and die gaps, bearing and guide clearances, spark plug gaps.',
+ range:()=>({min:0.05,max:1.5,step:0.05,def:0.35}),unit:()=>'mm',
+ draw(v,hl){let b='';const g=Math.min(190,v*125),top=60,y1=top+70,y2=y1+g,bs=blades(v),cols=['#f59e0b','#38bdf8','#a3e635'];
+  b+=`<rect x="80" y="${top}" width="480" height="70" rx="10" fill="#64748b"/>`+T(100,top+42,'rocker arm / upper part','font-size="14" fill="#fff" font-weight="700"');
+  b+=`<rect x="80" y="${y2}" width="480" height="70" rx="10" fill="#475569"/>`+T(100,y2+42,'valve stem / lower part','font-size="14" fill="#fff" font-weight="700"');
+  let yy=y1;bs.forEach((t,i)=>{const h=t*125;b+=`<g${hl?H(1):''}><rect x="40" y="${yy}" width="430" height="${h}" fill="${cols[i]}" stroke="#7c2d12" stroke-width="${h>4?1:0}"/>`+(h>=10?T(300,yy+h/2+5,fx(t,2)+' mm',`font-size="${Math.min(15,h-2)}" font-weight="900" text-anchor="middle" fill="#1f2937"`):'')+`</g>`;yy+=h});
+  b+=`<g${hl?H(1):''}>`;let lx=476;bs.forEach((t,i)=>{b+=`<rect x="${lx}" y="${y2+80}" width="78" height="24" rx="5" fill="${cols[i]}"/>`+T(lx+39,y2+97,'stamped '+fx(t,2),'font-size="11" font-weight="800" text-anchor="middle"');lx-=86});b+='</g>';
+  b+=Ln(600,y1,600,y2,hl?C.blue:'#111',2,hl?H(2):'')+Ln(590,y1,610,y1,'#111',2)+Ln(590,y2,610,y2,'#111',2);
+  b+=T(612,y1+g/2+5,'gap','font-size="13" font-weight="800" fill="'+(hl?C.blue:'#111')+'"');
+  if(hl)b+=T(320,36,'Slight drag ✓ (feels like pulling a sheet of paper)','font-size="15" font-weight="800" text-anchor="middle" fill="'+C.green+'"'+H(3));
+  return svg(y2+116,b)},
+ explain(v){const bs=blades(v);return{steps:[[C.green,`Blades that slide in with a <b>slight drag</b>: ${bs.map(b=>'<b>'+fx(b,2)+'</b>').join(' + ')} (read the numbers stamped on the blades).`],[C.blue,bs.length>1?`Add them: ${bs.map(b=>fx(b,2)).join(' + ')} = <b>${fx(v,2)} mm</b>.`:`One blade fits, so the gap = <b>${fx(v,2)} mm</b>.`],[C.red,`Check: the next thicker blade (${fx(r2(v+0.05,2),2)}) should <b>not</b> go in. A blade that slides freely is too thin.`]],total:`${fx(v,2)} mm`,sub:'Gap = total thickness of blades with slight drag'}},
+ rand(){return ri(2,28)*0.05},
+ q:()=>'These blades slide in with a slight drag. What is the gap?',
+ check(a,v){return Math.abs(parseNum(a)-v)<0.006},
+ fmt(v){return fx(v,2)+' mm'},
+ how:['Wipe the blades and the gap clean of oil and dirt.','Try blades until one slides in with a slight drag: not loose, not forced.','If no single blade fits, stack two and add their numbers.'],
+ tips:['Never force a blade: it bends and gives a wrong (bigger) feel next time.','Stacking more than 2–3 blades adds error; use the fewest blades possible.','Engine valve clearance is usually set cold; check the engine manual.']});
+
+/* 10. Thread pitch gauge */
+const BOLTS=[['M6',1.0],['M8',1.25],['M10',1.5],['M12',1.75],['M16',2.0],['M20',2.5]];
+const LEAVES=[0.5,0.7,0.8,1.0,1.25,1.5,1.75,2.0,2.5,3.0];
+LESSONS.push({id:'thread',grp:'Gaps & threads',ic:'🔩',name:'Thread pitch gauge',short:'find the pitch of a bolt',choice:true,use:'Identifying bolts, nuts and tapped holes before buying or cutting threads.',
+ opts:{key:'bolt',list:BOLTS.map((b,i)=>[String(i),b[0]])},
+ range:()=>({min:0,max:LEAVES.length-1,step:1,def:4}),unit:()=>'',
+ draw(v,hl,st){let b='';const [bn,p]=BOLTS[+st.bolt||0],q=LEAVES[v],s=34,yb=210,h=p*s*0.62,hq=q*s*0.62,fit=Math.abs(p-q)<1e-6;
+  b+=`<rect x="20" y="${yb}" width="600" height="70" fill="#9ca3af"/>`;let d=`M20 ${yb}`;for(let x=20;x<620;x+=p*s){d+=` L${x+p*s/2} ${yb-h} L${Math.min(620,x+p*s)} ${yb}`}b+=`<path d="${d} L620 ${yb+70} L20 ${yb+70} Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>`;
+  b+=T(36,yb+46,bn+' bolt (coarse)','font-size="16" font-weight="900" fill="#1f2937"');
+  const tipY=fit?yb:yb-h-3,hh=fit?h:hq,pts=[];for(let i=0,x=20;x<=620+1e-6;i++,x=20+i*q*s/2)pts.push([Math.min(x,620),i%2?tipY-hh:tipY]);
+  const topY=tipY-hh-60;let e=`M20 ${topY} L620 ${topY} `+pts.slice().reverse().map(p=>`L${p[0]} ${p[1]}`).join(' ');
+  b+=`<path d="${e} Z" fill="${fit?'#bbf7d0':'#fde68a'}" stroke="${fit?C.green:'#b45309'}" stroke-width="2"${hl?H(2):''}/>`;
+  b+=T(36,topY+28,'Gauge leaf stamped '+q,'font-size="16" font-weight="900" fill="#1f2937"');
+  const ly=tipY;
+  if(!fit)b+=`<rect x="20" y="${yb-h-3}" width="600" height="3" fill="#facc15"/>`;
+  if(hl)b+=T(320,30,fit?'✓ Teeth sit fully in the threads: no light shows':(q<p?'✗ Leaf too fine: light shows, teeth don\'t sit':'✗ Leaf too coarse: light shows, teeth don\'t sit'),`font-size="16" font-weight="900" text-anchor="middle" fill="${fit?C.green:C.red}"${H(3)}`);
+  if(hl){b+=`<g${H(1)}>`+Ln(20+p*s/2,yb-h-4,20+p*s*1.5,yb-h-4,C.blue,3)+T(20+p*s,yb-h-10,'pitch '+p,'font-size="13" font-weight="900" text-anchor="middle" fill="'+C.blue+'"')+`</g>`}
+  return svg(300,b)},
+ explain(v,st){const [bn,p]=BOLTS[+st.bolt||0],q=LEAVES[v],fit=Math.abs(p-q)<1e-6;return{steps:[[C.blue,`Pitch = distance from one thread crest to the next. An ${bn} coarse bolt has pitch <b>${p} mm</b>.`],[C.orange,`The gauge leaf is stamped <b>${q}</b> (mm between its teeth).`],[C.green,fit?`Teeth sit fully in the threads with <b>no light</b> showing → the pitch is <b>${q} mm</b>.`:`Light shows and the teeth ${q<p?'are too close together (leaf too fine)':'are too far apart (leaf too coarse)'} → try ${q<p?'a bigger':'a smaller'} number.`]],total:fit?`Fits: pitch ${q} mm`:`Doesn't fit (${q<p?'too fine':'too coarse'})`,sub:`${bn} = ${p} mm pitch`}},
+ rand(st){return Math.random()<.45?LEAVES.indexOf(BOLTS[+st.bolt][1]):ri(0,LEAVES.length-1)},randOpt(st){st.bolt=String(ri(0,BOLTS.length-1))},
+ q:(st)=>`Hold this leaf against the bolt (it is a real ${BOLTS[+st.bolt][0]}). Does it fit?`,
+ choices:()=>[['fine','Leaf too fine'],['fit','Fits ✓'],['coarse','Leaf too coarse']],
+ ansOf(v,st){const p=BOLTS[+st.bolt][1],q=LEAVES[v];return Math.abs(p-q)<1e-6?'fit':q<p?'fine':'coarse'},
+ fmt(v,st){return this.explain(v,st).total},
+ sliderHint:'Slide to try a different gauge leaf. Pick the bolt size above.',
+ how:['Clean the thread with a brush.','Press a leaf into the thread along the bolt axis.','Hold it up to light: no light between leaf and thread = correct pitch.'],
+ tips:['Metric gauges read pitch in mm; inch gauges read threads per inch (TPI). Don\'t mix them.','Check over at least 4–5 threads: close pitches like 1.25 and 1.5 can look similar on one tooth.','No gauge? Measure the length of 10 crests and divide by 10.']});
+
+/* 11. Try square */
+LESSONS.push({id:'square',grp:'Angle & level',ic:'📐',name:'Try square',short:'check 90° corners',choice:true,use:'Checking jobs, welded frames and machine set-ups for a true right angle.',
+ range:()=>({min:-3,max:3,step:0.5,def:1.5}),unit:()=>'',
+ draw(v,hl){let b='';const by=270,Hh=200,cx=330,dx=Hh*Math.tan(deg(v*2.2)),tx=cx+dx,bx=Math.max(cx,tx);
+  b+=`<rect x="20" y="${by}" width="600" height="30" fill="#334155"/>`+T(32,by+20,'surface plate (flat reference)','font-size="12" fill="#e2e8f0" font-weight="700"');
+  b+=`<polygon points="90,${by} ${cx},${by} ${tx},${by-Hh} 90,${by-Hh}" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>`+T(150,by-Hh/2,'job','font-size="18" fill="#1e3a8a" font-weight="900"');
+  if(Math.abs(v)>1e-9)b+=`<polygon points="${cx},${by} ${bx},${by} ${bx},${by-Hh} ${tx},${by-Hh}" fill="#fde047" opacity=".9"${hl?H(1):''}/>`;
+  b+=`<rect x="${bx}" y="${by-Hh-24}" width="16" height="${Hh+24}" fill="#cbd5e1" stroke="#475569"/><rect x="${bx}" y="${by-34}" width="150" height="34" fill="#78350f" stroke="#451a03"/>`+T(bx+30,by-12,'stock','font-size="12" fill="#fde68a" font-weight="800"')+T(bx+22,by-Hh-8,'blade','font-size="12" fill="#334155" font-weight="800"');
+  if(hl&&Math.abs(v)>1e-9)b+=T(bx+60,v>0?by-60:by-Hh+30,'← light',`font-size="15" font-weight="900" fill="${C.orange}"${H(1)}`);
+  if(hl){const r=36;b+=`<path d="M${cx-r} ${by} A${r} ${r} 0 0 1 ${cx+r*Math.sin(deg(v*2.2))} ${by-r*Math.cos(deg(v*2.2))}" fill="none" stroke="${C.red}" stroke-width="3"${H(2)}/>`+T(cx-60,by-44,v===0?'90°':v>0?'> 90°':'< 90°',`font-size="16" font-weight="900" fill="${C.red}"${H(2)}`)}
+  return svg(310,b)},
+ explain(v){if(v===0)return{steps:[[C.green,'The blade touches the job <b>all along</b>: no light shows anywhere.']],total:'Square (90°) ✓',sub:'The corner is a true right angle.'};
+  return{steps:[[C.orange,`Light shows at the <b>${v>0?'bottom':'top'}</b> of the blade.`],[C.red,v>0?'The face leans <b>outward</b> at the top, so the corner angle is <b>more than 90°</b>.':'The face leans <b>inward</b> at the top, so the corner angle is <b>less than 90°</b>.']],total:v>0?'More than 90°':'Less than 90°',sub:`Out of square by about ${fx(Math.abs(v),1)}° (exaggerated in the picture)`}},
+ rand(){return pick([-3,-2,-1,-0.5,0,0,0.5,1,2,3])},
+ q:()=>'Look at the light between the blade and the job. Is the corner square?',
+ choices:()=>[['less','Less than 90°'],['square','Square 90° ✓'],['more','More than 90°']],
+ ansOf(v){return v===0?'square':v>0?'more':'less'},
+ fmt(v){return this.explain(v).total},
+ how:['Press the stock firmly flat against the reference face (or surface plate).','Slide the blade gently until it touches the face being checked.','Hold it up to light: no light = square. Light at top or bottom shows which way it is out.'],
+ tips:['Check your square: draw a line along the blade, flip the square over, draw again. One line means it is true.','Check at both ends of a long job; it can be square at one end only.','Never drop a square: a bent blade is no longer square.']});
+
+/* 12. Vernier height gauge */
+LESSONS.push({id:'height',grp:'Precision',ic:'📏',name:'Vernier height gauge',short:'heights to 0.02 mm',use:'Marking out and measuring heights of jobs on a surface plate.',
+ range:()=>({min:0,max:300,step:0.02,def:56.34}),unit:()=>'mm',
+ draw(v,hl){let b='';const z=10,ws=v-6,Y=m=>600-(m-ws)*z,XL=170,main=Math.floor(v+1e-9),coin=Math.round((v-main)/0.02);
+  b+=`<rect x="0" y="0" width="360" height="640" fill="#fbfcfe"/><rect x="${XL-90}" y="0" width="90" height="640" fill="#e2e7ef" stroke="#94a3b8"/>`;
+  for(let m=Math.ceil(ws);m<=ws+62;m++){const y=Y(m),L=m%10===0?34:m%5===0?24:15,hb=hl&&m===main;b+=Ln(XL,y,XL-L,y,hb?C.blue:'#111',hb?3.4:1.3,hb?H(2):'');if(m%10===0)b+=T(XL-40,y+6,m/10,`font-size="18" font-weight="800" text-anchor="end" fill="${hb?C.blue:'#111'}"`)}
+  b+=T(XL-86,14,'MAIN (mm)','font-size="10.5" fill="#475569" font-weight="800"');
+  b+=`<rect x="${XL}" y="${Y(v+49)-14}" width="86" height="${49*z+28}" fill="#cfd7e3" stroke="#64748b"/>`;
+  for(let i=0;i<=50;i++){const y=Y(v+0.98*i),L=i%5===0?22:13,isC=hl&&i===coin&&i!==0,is0=i===0&&hl;b+=Ln(XL,y,XL+L,y,isC?C.green:is0?C.red:'#111',isC||is0?3.2:1.2,isC?H(3):is0?H(1):'');if(i%5===0)b+=T(XL+34,y+5,i/5,`font-size="14" font-weight="800" fill="${is0?C.red:isC?C.green:'#111'}"`)}
+  if(hl&&coin>0&&coin<50)b+=`<circle cx="${XL}" cy="${Y(v+0.98*coin)}" r="9" fill="none" stroke="${C.green}" stroke-width="3"${H(3)}/>`;
+  b+=T(XL+6,Y(v+49)-20,'VERNIER','font-size="10.5" fill="#475569" font-weight="800"');
+  b+=`<rect x="${XL+86}" y="${Y(v)-6}" width="94" height="12" fill="#64748b"/><polygon points="${XL+180},${Y(v)-6} ${XL+190},${Y(v)} ${XL+180},${Y(v)+6}" fill="#111"/>`+T(XL+96,Y(v)+28,'scriber','font-size="12" font-weight="800" fill="#475569"');
+  return svg(640,b,360,400)},
+ explain(v){const main=Math.floor(v+1e-9),coin=Math.round((v-main)/0.02);return{steps:[[C.red,'Find the <b>0 of the vernier</b> (red line on the slider).'],[C.blue,`Main scale line just <b>below</b> the vernier 0: <b>${main} mm</b>.`],[C.green,coin?`Vernier line that lines up exactly: <b>${coin}</b> → ${coin} × 0.02 = <b>${fx(coin*0.02,2)} mm</b>.`:'The vernier 0 itself lines up → add <b>0.00</b>.']],total:`${fx(v,2)} mm`,sub:`${main} + ${fx(coin*0.02,2)} = ${fx(v,2)} mm above the surface plate`}},
+ rand(){return ri(500,12000)*0.02},
+ check(a,v){return Math.abs(parseNum(a)-v)<0.006},
+ fmt(v){return fx(v,2)+' mm'},
+ how:['Clean the surface plate and gauge base. Lower the scriber to the plate: it must read 0.00.','Raise the slider to the height, lock it, then use the fine-adjust screw.','Read it exactly like a vernier caliper: main scale below the vernier 0, plus the matching vernier line.'],
+ tips:['Always work on a surface plate; the plate is your zero.','Lock the slider before scribing, or it drops and the line moves.','Keep the scriber point sharp and the gauge base flat on the plate.']});
+
+/* 13. Bore gauge */
+const NOMS=[25,40,50,63,80,100];
+LESSONS.push({id:'bore',grp:'Precision',ic:'🎯',name:'Dial bore gauge',short:'inside diameters',use:'Engine cylinders, bearing housings, hydraulic cylinder bores: size, taper and ovality.',
+ opts:{key:'nom',list:NOMS.map(n=>[String(n),'Set to '+n+'.00'])},
+ range:()=>({min:-0.4,max:0.4,step:0.01,def:0.12}),unit:()=>'mm',
+ draw(v,hl,st){let b='';const cx=320,cy=196,R=150,d=Math.round(v*100);
+  b+=`<circle cx="${cx}" cy="${cy}" r="${R+16}" fill="#475569"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#334155"/>`;
+  for(let i=0;i<100;i++){const a=deg(i*3.6-90),L=i%10===0?22:i%5===0?15:9;b+=Ln(cx+R*Math.cos(a),cy+R*Math.sin(a),cx+(R-L)*Math.cos(a),cy+(R-L)*Math.sin(a),'#111',i%10===0?2:1.1);
+   if(i%10===0){const lab=i<=50?i:100-i;b+=T(cx+(R-40)*Math.cos(a),cy+(R-40)*Math.sin(a)+6,lab,'font-size="16" font-weight="800" text-anchor="middle"')}}
+  b+=T(cx-70,cy-40,'+ bigger','font-size="13" font-weight="900" text-anchor="middle" fill="'+C.green+'"')+T(cx+70,cy-40,'− smaller','font-size="13" font-weight="900" text-anchor="middle" fill="'+C.red+'"');
+  b+=T(cx,cy+60,'0.01 mm','font-size="12" font-weight="800" text-anchor="middle" fill="#475569"');
+  b+=`<rect x="${cx-70}" y="${cy+R+22}" width="140" height="26" rx="13" fill="#1e3a8a"${hl?H(1):''}/>`+T(cx,cy+R+40,'Zero set at '+st.nom+'.00 mm','font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle"');
+  const ang=deg(-d*3.6-90);if(hl&&d!==0){const r=R-60;b+=`<path d="M${cx} ${cy-r} A${r} ${r} 0 ${Math.abs(d)>50?1:0} ${d>0?0:1} ${cx+r*Math.cos(ang)} ${cy+r*Math.sin(ang)}" fill="none" stroke="${d>0?C.green:C.red}" stroke-width="5" opacity=".7"${H(2)}/>`}
+  b+=Ln(cx-24*Math.cos(ang),cy-24*Math.sin(ang),cx+(R-14)*Math.cos(ang),cy+(R-14)*Math.sin(ang),'#c01616',4,'stroke-linecap="round"')+`<circle cx="${cx}" cy="${cy}" r="9" fill="#111"/>`;
+  return svg(400,b)},
+ explain(v,st){const d=Math.round(v*100),n=+st.nom;return{steps:[[C.blue,`The gauge was set to zero at <b>${n}.00 mm</b> (with a micrometer or setting ring).`],[d>=0?C.green:C.red,d===0?'Pointer is on <b>0</b> → bore is exactly the set size.':`Pointer moved <b>${Math.abs(d)}</b> divisions ${d>0?'<b>anticlockwise</b> (plunger came out) → bore is <b>bigger</b>':'<b>clockwise</b> (plunger pushed in) → bore is <b>smaller</b>'}: ${d>0?'+':'−'}${fx(Math.abs(d)/100,2)} mm.`],[C.purple,`Bore = ${n}.00 ${d>=0?'+':'−'} ${fx(Math.abs(d)/100,2)} = <b>${fx(n+d/100,2)} mm</b>.`]],total:`${fx(n+d/100,2)} mm`,sub:`Set size ${n}.00 ${d>=0?'+':'−'} ${fx(Math.abs(d)/100,2)}`}},
+ rand(){return ri(-38,38)/100},randOpt(st){st.nom=String(pick(NOMS))},
+ qx(st){return ` <small style="font-weight:600;color:#5b6785">(gauge zeroed at ${st.nom}.00 mm)</small>`},
+ q:()=>'What is the bore diameter?',
+ check(a,v,st){return Math.abs(parseNum(a)-(+st.nom+Math.round(v*100)/100))<0.006},
+ fmt(v,st){return fx(+st.nom+Math.round(v*100)/100,2)+' mm'},
+ sliderHint:'Slide to make the bore bigger (+) or smaller (−). Pick the set size above.',
+ how:['Set the gauge to zero at the nominal size using a micrometer or setting ring.','Put it in the bore and rock it gently up and down.','Read at the turning point (where the pointer reverses): that is the true diameter.'],
+ tips:['Anticlockwise from zero = bore bigger; clockwise = smaller.','Measure at top, middle and bottom, and at 90° apart, to find taper and ovality.','The turning point is the smallest reading while rocking; any other reading is across a slant.']});
+
+/* 14. Torque wrench */
+LESSONS.push({id:'torque',grp:'Dials & meters',ic:'🔧',name:'Torque wrench',short:'set Nm correctly',use:'Tightening wheel nuts, cylinder heads, flanges and machine bolts to the right tension.',
+ range:()=>({min:20,max:100,step:1,def:57}),unit:()=>'Nm',
+ draw(v,hl){let b='';const x0=70,s=6,Y=140,xe=x0+(v-20)*s,ten=Math.floor(v/10)*10,g=v-ten;
+  b+=`<rect x="0" y="118" width="${x0}" height="44" fill="#1f2937"/>`+T(8,145,'head →','font-size="11" fill="#e5e7eb" font-weight="700"');
+  b+=`<rect x="${x0-10}" y="106" width="${xe-x0+10}" height="68" fill="#e5e7eb" stroke="#64748b"/>`;
+  b+=Ln(x0-10,Y,xe,Y,hl?C.red:'#111',hl?2.6:1.6,hl?H(2):'');
+  for(let n=20;n<=v+1e-9;n+=10){const x=x0+(n-20)*s,hb=hl&&n===ten;b+=Ln(x,Y,x,Y-20,hb?C.blue:'#111',hb?3.4:1.5,hb?H(1):'')+T(x,Y-26,n,`font-size="15" font-weight="800" text-anchor="middle" fill="${hb?C.blue:'#111'}"`)}
+  b+=T(x0,Y+28,'Nm','font-size="12" fill="#475569" font-weight="800"');
+  b+=`<rect x="${xe}" y="70" width="190" height="140" rx="10" fill="#111827"/><rect x="${xe}" y="70" width="18" height="140" fill="#e5e7eb"/>`;
+  for(let k=-3;k<=3;k++){const a=deg(k*19),y=Y-62*Math.sin(a),dd=((g+k)%10+10)%10,on=hl&&k===0;b+=Ln(xe,y,xe+14,y,on?C.green:'#111',(on?3:1.4)*Math.cos(a)+.3,on?H(3):'')+T(xe+30,y+5,dd,`font-size="${16*Math.cos(a)+2}" font-weight="900" fill="${on?C.green:'#e5e7eb'}"`)}
+  if(hl)b+=`<circle cx="${xe+8}" cy="${Y}" r="10" fill="none" stroke="${C.green}" stroke-width="2.5"${H(3)}/>`;
+  b+=T(xe+95,230,'GRIP (turns to set)','font-size="11" fill="#475569" font-weight="800" text-anchor="middle"');
+  b+=`<rect x="${xe+190}" y="118" width="${Math.max(0,640-xe-190)}" height="44" fill="#374151"/>`;
+  const vx=Math.max(0,Math.min(xe-300,640-470));return `<svg viewBox="${vx} 50 470 190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Roboto,sans-serif">${b}</svg>`},
+ explain(v){const ten=Math.floor(v/10)*10,g=v-ten;return{steps:[[C.blue,`Last main line visible on the handle: <b>${ten} Nm</b>.`],[C.red,'Find the datum (centre) line on the handle.'],[C.green,`Grip number on the datum line: <b>${g}</b> → +${g} Nm (one grip line = 1 Nm, one full turn = 10 Nm).`]],total:`${v} Nm`,sub:`${ten} + ${g} = ${v} Nm ≈ ${fx(v/9.81,2)} kgf·m`}},
+ rand(){return ri(21,99)},
+ check(a,v){const n=parseNum(a);return Math.abs(n-v)<0.51||Math.abs(n*9.81-v)<1.2},
+ fmt(v){return v+' Nm'},
+ how:['Unlock the grip, turn it until the main line and grip number add up to the torque you need.','Lock the grip. Fit the socket and pull smoothly at the centre of the handle.','Stop the moment it clicks. Do not pull further.'],
+ tips:['Never use a torque wrench to loosen nuts; it ruins the calibration.','After use, wind it down to the lowest marked setting (not below) to rest the spring.','1 kgf·m ≈ 9.81 Nm. Check which unit the manual uses.']});
+
+/* 15. Analog multimeter */
+const RNG=[10,50,250];
+LESSONS.push({id:'meter',grp:'Dials & meters',ic:'🔌',name:'Analog multimeter',short:'DC volts scales',use:'Checking battery, panel and control-circuit voltages; continuity and resistance.',
+ opts:{key:'rng',list:RNG.map((r,i)=>[String(i),'Range DCV '+r])},
+ range:()=>({min:0,max:50,step:1,def:34}),unit:st=>'V',
+ draw(v,hl,st){let b='';const cx=320,cy=330,R=250,ri_=+st.rng||0,A=f=>deg(135-f*90),P=(r,a)=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+  b+=`<rect x="10" y="10" width="620" height="330" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="3"/>`;
+  const om=[[0,'0'],[5,'5'],[10,'10'],[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k']];om.forEach(([r,l])=>{const f=20/(r+20),a=A(f),[x1,y1]=P(R+30,a),[x2,y2]=P(R+22,a);b+=Ln(x1,y1,x2,y2,'#15803d',1.4);const[tx,ty]=P(R+40,a);b+=T(tx,ty+4,l,'font-size="11" font-weight="800" text-anchor="middle" fill="#15803d"')});
+  {const[tx,ty]=P(R+40,A(0));b+=T(tx,ty+4,'∞','font-size="13" font-weight="800" text-anchor="middle" fill="#15803d"');const[ox,oy]=P(R+58,A(0.5));b+=T(ox,oy,'Ω','font-size="13" font-weight="900" fill="#15803d"')}
+  b+=`<path d="M${P(R,A(0))[0]} ${P(R,A(0))[1]} A${R} ${R} 0 0 1 ${P(R,A(1))[0]} ${P(R,A(1))[1]}" fill="none" stroke="#111" stroke-width="2"/>`;
+  for(let i=0;i<=50;i++){const a=A(i/50),L=i%10===0?18:i%5===0?12:7,[x1,y1]=P(R,a),[x2,y2]=P(R-L,a),on=hl&&i===v;b+=Ln(x1,y1,x2,y2,on?C.red:'#111',on?3:i%5===0?1.6:1)}
+  RNG.forEach((r,k)=>{const rr=R-30-k*24,used=k===ri_;b+=`<g${hl&&used?H(1):''}>`;for(let j=0;j<=5;j++){const[tx,ty]=P(rr,A(j/5));b+=T(tx,ty+4,r*j/5,`font-size="${used&&hl?13:11.5}" font-weight="${used&&hl?900:700}" text-anchor="middle" fill="${hl&&used?C.blue:'#111'}"`)}const[lx,ly]=P(rr,A(1.05));b+=T(lx+6,ly+4,'·'+r,`font-size="10" font-weight="800" fill="${hl&&used?C.blue:'#64748b'}"`)+'</g>'});
+  b+=`<path d="M${P(R-110,A(0))[0]} ${P(R-110,A(0))[1]} A${R-110} ${R-110} 0 0 1 ${P(R-110,A(1))[0]} ${P(R-110,A(1))[1]}" fill="none" stroke="#94a3b8" stroke-width="10" opacity=".6"/>`+T(cx,cy-R+124,'mirror','font-size="10" fill="#64748b" text-anchor="middle"');
+  b+=T(40,320,'DCV range: '+RNG[ri_],`font-size="15" font-weight="900" fill="${hl?C.blue:'#111'}"${hl?H(1):''}`);
+  const[px,py]=P(R+6,A(v/50));b+=Ln(cx,cy,px,py,'#c01616',3,'stroke-linecap="round"'+(hl?H(3):''))+`<circle cx="${cx}" cy="${cy}" r="12" fill="#111"/>`;
+  if(hl){const[tx,ty]=P(R+6,A(v/50));b+=`<circle cx="${tx}" cy="${ty}" r="7" fill="none" stroke="${C.green}" stroke-width="3"${H(2)}/>`}
+  return svg(350,b)},
+ explain(v,st){const r=RNG[+st.rng||0],div=r/50,val=v*div;return{steps:[[C.blue,`Range switch is on <b>DCV ${r}</b>, so read the scale row that ends in <b>${r}</b>.`],[C.green,`That row has 50 small divisions, so each small line = ${r} ÷ 50 = <b>${r===10?'0.2':div} V</b>.`],[C.red,`Pointer is on division <b>${v}</b> → ${v} × ${r===10?'0.2':div} = <b>${r===10?fx(val,1):val} V</b>.`]],total:`${r===10?fx(val,1):val} V`,sub:`On range ${r} V. Green top scale is for ohms (Ω) only.`}},
+ rand(){return ri(4,48)},randOpt(st){st.rng=String(ri(0,2))},
+ qx(st){return ` <small style="font-weight:600;color:#5b6785">(range switch: DCV ${RNG[+st.rng]})</small>`},
+ q:()=>'What voltage does the meter show?',
+ check(a,v,st){const r=RNG[+st.rng];return Math.abs(parseNum(a)-v*r/50)<r/50/2+1e-6},
+ fmt(v,st){const r=RNG[+st.rng];return(r===10?fx(v*r/50,1):v*r/50)+' V'},
+ sliderHint:'Slide to move the pointer. Change the range switch above and see which row to read.',
+ how:['Set the range switch higher than the voltage you expect; go lower only if the pointer barely moves.','Read the scale row that matches the range (10, 50 or 250).','Look so the pointer hides its own reflection in the mirror strip, then read.'],
+ tips:['The ohms (Ω) scale runs right-to-left and is not evenly spaced; zero it by touching the probes together first.','Never measure resistance on a live circuit.','A pointer going backwards means the probes are swapped (DC).']});
+
+/* 16. Dial weighing scale */
+LESSONS.push({id:'weigh',grp:'Dials & meters',ic:'⚖️',name:'Dial weighing scale',short:'kg and grams',use:'Shops, stores, kitchens and workshops: weighing parts, material and parcels.',
+ range:()=>({min:0,max:9.9,step:0.1,def:6.4}),unit:()=>'kg',
+ draw(v,hl){let b='';const cx=320,cy=200,R=160,kg=Math.floor(v+1e-9),g=Math.round((v-kg)*10);
+  b+=`<rect x="${cx-190}" y="${cy+150}" width="380" height="40" rx="10" fill="#b91c1c"/><circle cx="${cx}" cy="${cy}" r="${R+16}" fill="#dc2626"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff"/>`;
+  for(let i=0;i<100;i++){const a=deg(i*3.6-90),L=i%10===0?24:i%5===0?16:9,on=hl&&i>kg*10&&i<=kg*10+g&&i%10!==0;b+=Ln(cx+R*Math.cos(a),cy+R*Math.sin(a),cx+(R-L)*Math.cos(a),cy+(R-L)*Math.sin(a),on?C.green:'#111',on?3:i%10===0?2.2:1.2,on?H(2):'');
+   if(i%10===0)b+=T(cx+(R-44)*Math.cos(a),cy+(R-44)*Math.sin(a)+8,i/10,`font-size="22" font-weight="900" text-anchor="middle" fill="${hl&&i/10===kg?C.blue:'#111'}"`)}
+  if(hl){const a=deg(kg*36-90);b+=`<circle cx="${cx+(R-44)*Math.cos(a)}" cy="${cy+(R-44)*Math.sin(a)+1}" r="18" fill="none" stroke="${C.blue}" stroke-width="3"${H(1)}/>`}
+  b+=T(cx,cy+56,'kg · 100 g per line','font-size="13" font-weight="800" text-anchor="middle" fill="#475569"')+T(cx,cy-60,'TL PATHAK','font-size="14" font-weight="900" text-anchor="middle" fill="#dc2626"');
+  const a=deg(v*36-90);b+=Ln(cx-14*Math.cos(a),cy-14*Math.sin(a),cx+(R-10)*Math.cos(a),cy+(R-10)*Math.sin(a),'#c01616',5,'stroke-linecap="round"')+`<circle cx="${cx}" cy="${cy}" r="10" fill="#111"/>`;
+  return svg(400,b)},
+ explain(v){const kg=Math.floor(v+1e-9),g=Math.round((v-kg)*10);return{steps:[[C.blue,`Last number the needle has passed: <b>${kg} kg</b>.`],[C.green,`Small lines after it: <b>${g}</b>. Each line = 100 g → <b>${g*100} g</b>.`]],total:`${fx(v,1)} kg`,sub:`= ${kg} kg ${g*100} g = ${Math.round(v*1000)} g`}},
+ rand(){return ri(3,98)/10},
+ check(a,v){const n=parseNum(a);return Math.abs(n-v)<0.051||(n>20&&Math.abs(n/1000-v)<0.051)},
+ fmt(v){return fx(v,1)+' kg'},
+ how:['With the pan empty, turn the zero knob until the needle is exactly on 0.','Place the load in the centre of the pan and wait for the needle to settle.','Read the number passed, then count the small lines (100 g each).'],
+ tips:['Weighing in a box or bowl? Put it on empty, set the needle to 0 (tare), then add the load.','Look straight at the needle, not from the side.','Do not overload: a bent spring will read wrong forever.']});
+
+/* =================== UI =================== */
+const LIVE=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+let cur=null,mode='learn',val=0,tv=0,st={},answered=false,tries=0,g=0,gTimer=null;
+const main=$('main');
+function menu(){$('bk').hidden=true;document.title='Tool School · TLP Yantra Gurukul';const grps=[...new Set(LESSONS.map(l=>l.grp))];
+ main.innerHTML=`<div class="hero"><h2>Learn to read measuring tools</h2><p>Move the tool, tap <b>Guide me</b> to see each step light up, then test yourself. Free, from TL Pathak Group, machines for future.</p></div>
+ ${grps.map(gr=>`<div class="grp">${gr}</div><div class="grid">${LESSONS.filter(l=>l.grp===gr).map(l=>{const sc=store.get('best_'+l.id,0);return `<a class="lc" href="#${l.id}"><span class="ic">${l.ic}</span><span><b>${l.name}</b><span>${l.short}</span>${sc?`<em><br>Best streak: ${sc}</em>`:''}</span></a>`}).join('')}</div>`).join('')}
+ <div style="margin-top:14px">${cta()}</div>`}
+const cta=()=>`<a class="cta" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak Group, I used your Tool School app. I need measuring tools / machines.')}" target="_blank" rel="noopener"><span><b>Need measuring tools or machines?</b><span>TL Pathak Group · Howrah · 60+ years</span></span><i>WhatsApp</i></a>`;
+function lesson(id){cur=LIVE[id];if(!cur)return menu();$('bk').hidden=false;document.title='How to read a '+cur.name.toLowerCase()+' · TLP Yantra Gurukul';
+ st={};if(cur.opts)st[cur.opts.key]=cur.opts.list[0][0];if(id==='bore')st.nom='50';mode='learn';val=cur.range(st).def;render()}
+const exHTML=(e,guide)=>`<div class="exh"><span>How to read it</span>${guide?`<button type="button" class="gbtn" id="gb">${g?'Next step ›':'▶ Guide me'}</button>`:''}</div><ol>${e.steps.map((s,i)=>`<li data-s="${i+1}" class="${g===i+1?'on':''}"><span class="n" style="background:${s[0]}">${i+1}</span><span>${s[1]}</span></li>`).join('')}</ol><div class="tot">${e.total}<small>${e.sub||''}</small></div>`;
+function render(){const l=cur,rg=l.range(st);g=0;clearTimeout(gTimer);
+ main.innerHTML=`<div class="card"><div class="top"><h2>${l.ic} ${l.name}</h2><span class="seg"><button type="button" data-m="learn" aria-pressed="${mode==='learn'}">Learn</button><button type="button" data-m="test" aria-pressed="${mode==='test'}">Test me</button></span></div>
+ <p class="use"><b>Used for:</b> ${l.use}</p>
+ ${l.opts&&(mode==='learn'||l.testOpt)?`<div class="opt">${l.opts.list.map(o=>`<button type="button" data-o="${o[0]}" aria-pressed="${st[l.opts.key]===o[0]}">${o[1]}</button>`).join('')}</div>`:''}
+ <div class="stage" id="stage"></div>
+ ${mode==='learn'?`<div class="ctl"><button type="button" data-d="-1" aria-label="Less">−</button><input type="range" id="rng" min="${rg.min}" max="${rg.max}" step="${rg.step}" value="${val}" aria-label="Move the tool"><button type="button" data-d="1" aria-label="More">+</button></div><p class="hint">${l.sliderHint||'Drag the slider or tap − / + to move the tool. Tap a step below to light it up.'}</p><div class="ex" id="ex"></div>`:`<div class="test" id="test"></div>`}
+ </div>
+ <div class="two"><div class="card box"><h3>Step by step</h3><ul>${l.how.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card box warn"><h3>Common mistakes and tips</h3><ul>${l.tips.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${cta()}`;
+ if(mode==='learn')upd();else newQ()}
+function setG(n){g=n;const sg=$('stage');if(sg)sg.dataset.g=g;const ex=$('ex');if(!ex)return;ex.classList.toggle('guiding',g>0);ex.querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.s===g));const gb=$('gb');if(gb)gb.textContent=g?(g>=ex.querySelectorAll('li').length?'Show all ✓':'Next step ›'):'▶ Guide me'}
+function upd(){$('stage').innerHTML=cur.draw(val,true,st);const e=cur.explain(val,st);$('ex').innerHTML=exHTML(e,true);setG(g>e.steps.length?0:g)}
+function newQ(){answered=false;tries=0;g=0;if(cur.randOpt&&!cur.testOpt)cur.randOpt(st);tv=r2(cur.rand(st),4);const sg=$('stage');sg.dataset.g=0;sg.innerHTML=cur.draw(tv,false,st);
+ const sc=store.get('sc_'+cur.id,{r:0,t:0,s:0});
+ $('test').innerHTML=`<div class="q">${cur.q?cur.q(st):`What does this ${cur.name.toLowerCase()} read?`}${cur.qx?cur.qx(st):''}</div>
+ ${cur.choice?`<div class="choices">${cur.choices(st).map(c=>`<button type="button" class="btn" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>`:`<form class="ans" id="af"><input id="ai" inputmode="decimal" autocomplete="off" placeholder="${cur.id==='ruler'&&st.unit==='in'?'e.g. 3 5/16':'Your reading'}" aria-label="Your reading"><span class="u">${cur.unit(st)}</span><button class="btn b" type="submit">Check</button></form>`}
+ <div class="res" id="res"></div><div class="ex" id="ex" style="display:none"></div>
+ <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn r" id="nx">Next reading ›</button><button type="button" class="btn g" id="hn">💡 Hint</button><button type="button" class="btn g" id="sh">Show answer</button></div>
+ <div class="score">Correct: <b>${sc.r}/${sc.t}</b> · Streak: <b>${sc.s}</b> · Best: <b>${store.get('best_'+cur.id,0)}</b></div>`;
+ const ai=$('ai');if(ai&&matchMedia('(pointer:fine)').matches)ai.focus()}
+function reveal(ok){answered=true;g=0;const sg=$('stage');sg.dataset.g=0;sg.innerHTML=cur.draw(tv,true,st);const e=cur.explain(tv,st),ex=$('ex');ex.style.display='block';ex.innerHTML=exHTML(e,true);
+ const res=$('res');if(ok===true){res.className='res ok';res.textContent='✓ Correct! '+pick(['Well read!','Spot on!','Like a pro!','Perfect!'])}else if(ok===false){res.className='res no';res.textContent='✗ Not quite. The correct reading is '+cur.fmt(tv,st)+'. See the steps below.'}else{res.className='res no';res.textContent='Answer: '+cur.fmt(tv,st)}
+ document.querySelectorAll('.choices .btn').forEach(b=>b.disabled=true)}
+function hint(){if(answered)return;const e=cur.explain(tv,st),res=$('res'),k=Math.min(e.steps.length-1,tries);res.className='res hi';res.innerHTML='💡 '+e.steps[k][1].replace(/<b>[^<]*\d[^<]*<\/b>/g,'<b>?</b>')}
+function score(ok){const sc=store.get('sc_'+cur.id,{r:0,t:0,s:0});sc.t++;if(ok){sc.r++;sc.s++}else sc.s=0;store.set('sc_'+cur.id,sc);if(sc.s>store.get('best_'+cur.id,0))store.set('best_'+cur.id,sc.s);
+ const el=document.querySelector('.score');if(el)el.innerHTML=`Correct: <b>${sc.r}/${sc.t}</b> · Streak: <b>${sc.s}</b> · Best: <b>${store.get('best_'+cur.id,0)}</b>`;beep(ok)}
+function attempt(ok){if(ok){score(true);reveal(true);return}tries++;if(tries>=2){score(false);reveal(false);return}beep(false);const res=$('res');res.className='res hi';res.innerHTML='Not quite, try once more. 💡 '+cur.explain(tv,st).steps[0][1].replace(/<b>[^<]*\d[^<]*<\/b>/g,'<b>?</b>');const ai=$('ai');if(ai){ai.select()}}
+let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gg=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(ok?660:220,t);if(ok)o.frequency.setValueAtTime(990,t+.09);gg.gain.setValueAtTime(.08,t);gg.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(gg).connect(AC.destination);o.start(t);o.stop(t+.26)}catch(e){}}
+main.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;render();return}
+ const o=e.target.closest('[data-o]');if(o){st[cur.opts.key]=o.dataset.o;if(mode==='learn'){val=cur.range(st).def;render()}else{main.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o.dataset.o));newQ()}return}
+ const d=e.target.closest('[data-d]');if(d){const rg=cur.range(st);val=r2(Math.min(rg.max,Math.max(rg.min,val+ +d.dataset.d*rg.step)),4);$('rng').value=val;upd();return}
+ const c=e.target.closest('[data-c]');if(c&&!answered){const ok=c.dataset.c===cur.ansOf(tv,st);if(!ok&&tries===0){c.disabled=true}attempt(ok);return}
+ if(e.target.id==='gb'){const n=$('ex').querySelectorAll('li').length;setG(g>=n?0:g+1);return}
+ const li=e.target.closest('#ex li');if(li){setG(+li.dataset.s===g?0:+li.dataset.s);return}
+ if(e.target.id==='nx'){newQ();return}if(e.target.id==='hn'){hint();return}if(e.target.id==='sh'&&!answered){score(false);reveal(null)}});
+main.addEventListener('input',e=>{if(e.target.id==='rng'){val=r2(+e.target.value,4);upd()}});
+main.addEventListener('submit',e=>{e.preventDefault();if(answered){newQ();return}const a=$('ai').value;if(!a.trim()){$('ai').focus();return}attempt(cur.check(a,tv,st))});
+function route(){const h=location.hash.slice(1);if(h&&LIVE[h])lesson(h);else menu();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLP Yantra Gurukul · Free engineering lessons, calculators and machine simulators</title>
+<meta name="claude:search" content="A marketplace-style app store of free machinery tools, laid out like Amazon or Flipkart: blue header with a big search bar, department strip, rotating illustrated banners, round category icons, product-card rows on a grey background, and product pages for each tool. Tools include a press brake tonnage calculator with a live die drawing and a lathe RPM calculator, with WhatsApp enquiry buttons, saved favourites, a row of real machines for sale and banners and product rows of CNC machines such as turn-mill centres, machining centres, press brakes and laser cutters, 14 interactive machine apps and simulators, a list of all showrooms, works and offices with directions, and a photo gallery of the company's plant and office.">
+<link rel="icon" href="logo.png">
+<link rel="canonical" href="https://gurukul.tlpathakgroup.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TLP Yantra Gurukul"><meta property="og:title" content="TLP Yantra Gurukul · Free engineering lessons, calculators and machine simulators"><meta property="og:url" content="https://gurukul.tlpathakgroup.com/"><meta property="og:image" content="https://gurukul.tlpathakgroup.com/img/learn-vernier.webp"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="TLP Yantra Gurukul by TL Pathak Group: free interactive lessons on reading a vernier caliper, micrometer, steel rule and more, engineering calculators, machine simulators and games. Works on any phone.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600;62..125,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"TL Pathak Group","alternateName":"Pathak Industries","url":"https://pathak.in","email":"info@pathak.in","slogan":"Think Machines, Think Us.","address":{"@type":"PostalAddress","streetAddress":"116, 117 G.T. Road, Salkia","addressLocality":"Howrah","addressRegion":"West Bengal","postalCode":"711106","addressCountry":"IN"}},
+{"@type":"WebSite","name":"TLP Yantra Gurukul","url":"https://tools.pathak.in","publisher":{"@type":"Organization","name":"TL Pathak Group"}}
+]}
+</script>
+<style>
+/* VOICE everyday marketplace, busy and trustworthy like a big Indian shopping app
+   IDEA a machinery store: every tool is a product with a picture, a price (free) and a product page
+   PICTURE rotating illustrated banners of machines in a factory, product cards with drawn machines
+   COLOUR TL blue header #0b4ea2, grey store floor, white cards, yellow #ffc21a buttons, red #e2231a offers
+   TYPE Archivo condensed for banners and prices + Inter for everything else
+   LAYOUT header, department strip, banner, round categories, rows of cards; phone: bottom tab bar */
+:root{color-scheme:light dark;--pg:light-dark(#e9edf2,#070d17);--card:light-dark(#fff,#111b2b);--ink:light-dark(#0f1720,#e9eef6);--mut:light-dark(#5a6878,#9aaabf);--line:light-dark(#dde3ea,#223047);--blue:#0b4ea2;--navy:#083a7a;--link:light-dark(#0b5fc6,#7fb2ff);--red:#e2231a;--yel:#ffc21a;--org:#fb641b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--pg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:max(2vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#b9c4d2"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e74d0"/><stop offset="1" stop-color="#0a3f86"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#c2170f"/></linearGradient>
+<linearGradient id="gYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd659"/><stop offset="1" stop-color="#e9a400"/></linearGradient>
+<symbol id="ill-brake" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="66" ry="6" fill="#000" opacity=".12"/><rect x="18" y="14" width="22" height="92" rx="3" fill="url(#gBlue)"/><rect x="120" y="14" width="22" height="92" rx="3" fill="url(#gBlue)"/><rect x="18" y="14" width="6" height="92" fill="#fff" opacity=".18"/><rect x="34" y="20" width="92" height="20" rx="2" fill="#1d2b3f"/><rect x="40" y="40" width="80" height="12" fill="url(#gSteel)"/><path d="M76 52h8l-4 12z" fill="#e9eef5"/><path d="M30 70h100" stroke="#e2231a" stroke-width="3"/><rect x="40" y="74" width="80" height="10" fill="url(#gSteel)"/><path d="M72 74h16l-8 7z" fill="#8a97a8"/><rect x="34" y="84" width="92" height="22" rx="2" fill="#1d2b3f"/><rect x="126" y="46" width="12" height="18" rx="2" fill="#ffc21a"/><circle cx="132" cy="52" r="2" fill="#e2231a"/></symbol>
+<symbol id="ill-lathe" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="70" ry="6" fill="#000" opacity=".12"/><rect x="22" y="78" width="10" height="28" fill="#1d2b3f"/><rect x="128" y="78" width="10" height="28" fill="#1d2b3f"/><rect x="14" y="66" width="134" height="14" rx="2" fill="url(#gBlue)"/><rect x="14" y="66" width="134" height="3" fill="#fff" opacity=".25"/><rect x="16" y="30" width="34" height="36" rx="3" fill="url(#gBlue)"/><rect x="20" y="36" width="12" height="8" rx="1" fill="#ffc21a"/><circle cx="56" cy="48" r="12" fill="url(#gSteel)"/><circle cx="56" cy="48" r="4" fill="#5c6a7c"/><rect x="66" y="45" width="56" height="6" fill="url(#gSteel)"/><rect x="84" y="52" width="22" height="14" fill="#1d2b3f"/><path d="M95 52l-3-5h6z" fill="#e2231a"/><rect x="118" y="36" width="22" height="30" rx="3" fill="url(#gBlue)"/><rect x="112" y="45" width="8" height="6" fill="url(#gSteel)"/></symbol>
+<symbol id="ill-drill" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="50" ry="6" fill="#000" opacity=".12"/><rect x="44" y="96" width="72" height="12" rx="2" fill="#1d2b3f"/><rect x="62" y="14" width="10" height="84" fill="url(#gSteel)"/><rect x="54" y="72" width="50" height="8" rx="2" fill="url(#gBlue)"/><rect x="58" y="14" width="56" height="30" rx="4" fill="url(#gBlue)"/><rect x="58" y="14" width="56" height="5" fill="#fff" opacity=".2"/><rect x="92" y="44" width="10" height="10" fill="url(#gSteel)"/><path d="M95 54h4l-2 12z" fill="#5c6a7c"/><path d="M114 28l18 -6" stroke="#e2231a" stroke-width="4" stroke-linecap="round"/><circle cx="132" cy="22" r="4" fill="#e2231a"/></symbol>
+<symbol id="ill-lift" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="66" ry="6" fill="#000" opacity=".12"/><rect x="30" y="10" width="8" height="90" fill="#1d2b3f"/><rect x="40" y="10" width="4" height="90" fill="#3b4a60"/><path d="M14 92h28v4H14zM14 70h28v4H14z" fill="#5c6a7c"/><rect x="16" y="56" width="22" height="14" fill="#c48a3a"/><path d="M48 50h50l12 22v24H48z" fill="url(#gYel)"/><path d="M58 30h36l4 20H58z" fill="none" stroke="#1d2b3f" stroke-width="4"/><rect x="104" y="64" width="34" height="32" rx="4" fill="#1d2b3f"/><circle cx="64" cy="98" r="11" fill="#1d2b3f"/><circle cx="64" cy="98" r="4" fill="#8a97a8"/><circle cx="120" cy="98" r="11" fill="#1d2b3f"/><circle cx="120" cy="98" r="4" fill="#8a97a8"/></symbol>
+<symbol id="ill-motor" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="36" y="92" width="80" height="12" rx="2" fill="#1d2b3f"/><rect x="30" y="34" width="84" height="58" rx="10" fill="url(#gBlue)"/><g fill="#fff" opacity=".18"><rect x="40" y="34" width="5" height="58"/><rect x="54" y="34" width="5" height="58"/><rect x="68" y="34" width="5" height="58"/><rect x="82" y="34" width="5" height="58"/><rect x="96" y="34" width="5" height="58"/></g><rect x="114" y="56" width="26" height="12" fill="url(#gSteel)"/><rect x="58" y="22" width="28" height="14" rx="2" fill="#1d2b3f"/><rect x="62" y="26" width="10" height="6" fill="#ffc21a"/></symbol>
+<symbol id="ill-mixer" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="64" ry="6" fill="#000" opacity=".12"/><path d="M24 96h100l10 -10" stroke="#1d2b3f" stroke-width="6" fill="none"/><path d="M44 30l60 10 6 40-56 6z" fill="url(#gRed)"/><path d="M48 36l54 8" stroke="#fff" stroke-width="3" opacity=".35"/><ellipse cx="46" cy="58" rx="10" ry="28" fill="#8e1009"/><rect x="104" y="58" width="22" height="30" rx="2" fill="#1d2b3f"/><circle cx="40" cy="98" r="10" fill="#1d2b3f"/><circle cx="112" cy="98" r="10" fill="#1d2b3f"/><circle cx="40" cy="98" r="3" fill="#8a97a8"/><circle cx="112" cy="98" r="3" fill="#8a97a8"/></symbol>
+<symbol id="ill-roi" viewBox="0 0 160 120"><rect x="20" y="18" width="120" height="86" rx="8" fill="#fff"/><path d="M34 90h92" stroke="#c9d2de" stroke-width="2"/><rect x="40" y="70" width="14" height="20" fill="#9bbbe6"/><rect x="62" y="58" width="14" height="32" fill="#5b8fd6"/><rect x="84" y="44" width="14" height="46" fill="#2e74d0"/><rect x="106" y="30" width="14" height="60" fill="#0b4ea2"/><circle cx="126" cy="30" r="16" fill="url(#gYel)"/><text x="126" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#8a5a00" font-family="Inter">₹</text></symbol>
+<symbol id="ill-find" viewBox="0 0 160 120"><g transform="translate(62 58)"><circle r="30" fill="url(#gSteel)"/><g fill="url(#gSteel)"><rect x="-6" y="-40" width="12" height="80"/><rect x="-40" y="-6" width="80" height="12"/><rect x="-6" y="-40" width="12" height="80" transform="rotate(45)"/><rect x="-6" y="-40" width="12" height="80" transform="rotate(-45)"/></g><circle r="12" fill="#5c6a7c"/></g><circle cx="100" cy="56" r="26" fill="#cfe2fb" opacity=".7" stroke="#0b4ea2" stroke-width="7"/><path d="M118 74l22 22" stroke="#0b4ea2" stroke-width="10" stroke-linecap="round"/></symbol>
+<symbol id="ill-game" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".12"/><path d="M20 104V60l24-14v14l24-14v14l24-14v58z" fill="url(#gBlue)"/><rect x="100" y="22" width="12" height="82" fill="#1d2b3f"/><rect x="118" y="44" width="24" height="60" fill="#1d2b3f"/><g fill="#ffc21a"><rect x="30" y="76" width="10" height="10"/><rect x="50" y="76" width="10" height="10"/><rect x="70" y="76" width="10" height="10"/><rect x="124" y="54" width="6" height="8"/><rect x="124" y="70" width="6" height="8"/></g><circle cx="106" cy="14" r="8" fill="#c9d2de" opacity=".8"/><circle cx="116" cy="8" r="6" fill="#c9d2de" opacity=".6"/></symbol>
+<symbol id="ill-plate" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="34" y="88" width="92" height="18" rx="3" fill="#1d2b3f"/><rect x="62" y="94" width="36" height="8" rx="2" fill="#7fe09a"/><g><path d="M30 80l20-14h80l-20 14z" fill="url(#gSteel)"/><path d="M30 72l20-14h80l-20 14z" fill="#d9e1ea"/><path d="M30 64l20-14h80l-20 14z" fill="url(#gSteel)"/><path d="M30 56l20-14h80l-20 14z" fill="#e9eef4"/><path d="M30 56v24l0 0h80V56" fill="none" stroke="#8a97a8" stroke-width="1.5"/></g></symbol>
+<symbol id="ill-weld" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="24" y="44" width="66" height="60" rx="6" fill="url(#gRed)"/><rect x="34" y="54" width="28" height="16" rx="2" fill="#1d2b3f"/><text x="48" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#7fe09a" font-family="Inter">160A</text><circle cx="76" cy="62" r="6" fill="#1d2b3f"/><path d="M90 84c20 0 20-30 40-30" stroke="#1d2b3f" stroke-width="5" fill="none"/><path d="M128 50l14-14" stroke="#5c6a7c" stroke-width="8" stroke-linecap="round"/><circle cx="146" cy="32" r="6" fill="#ffc21a"/><path d="M146 22v-6M154 30h6M152 24l4-4" stroke="#ffc21a" stroke-width="2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18l1.5-4A8 8 0 1 1 9 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="logo" viewBox="0 0 120 48"><path d="M4 38h70v4H4zM8 38V18h16v20zM24 24h34v8H24zM58 22h8v12h-8zM66 26h8v4h-8z" fill="#0b4ea2"/><circle cx="28" cy="28" r="6" fill="#fff" stroke="#0b4ea2" stroke-width="3"/><text x="78" y="30" font-family="Archivo,sans-serif" font-weight="800" font-size="22" fill="#e2231a">TL</text><text x="78" y="42" font-family="Archivo,sans-serif" font-weight="600" font-size="10" fill="#e2231a">GROUP</text></symbol>
+</defs></svg>
+
+<style>
+.hdr{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20}
+.hdr .wrap{display:flex;align-items:center;gap:14px;padding-block:9px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.logo img{height:48px;width:auto;background:#fff;border-radius:8px;padding:4px 6px;display:block}
+@media(max-width:760px){.logo img{height:42px}}
+.logo b{font:800 20px/1 Archivo,sans-serif;font-stretch:78%;display:block}
+.logo i{font-style:normal;font-size:12px;color:#ffd659;display:block}
+.sbox{flex:1;display:flex;max-width:760px;margin:0 auto;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sbox select{border:0;background:#f1f3f6;color:#333;font:14px Inter,sans-serif;padding:0 8px;max-width:140px;border-right:1px solid #dde3ea}
+.sbox input{flex:1;border:0;font:16px Inter,sans-serif;padding:11px 12px;color:#111;background:#fff;min-height:44px}
+.sbox input:focus{outline:none}
+.sbox:focus-within{box-shadow:0 0 0 3px #ffc21a}
+.sbox button{border:0;background:var(--yel);width:54px;display:grid;place-items:center;color:#222}
+.sbox button svg{width:22px;height:22px}
+.hlink{display:flex;flex-direction:column;text-decoration:none;font-size:12px;line-height:1.2;padding:6px 8px;border:1px solid transparent;border-radius:6px;white-space:nowrap;flex:none}
+.hlink b{font-size:15px}
+.hlink:hover{border-color:#fff}
+.wab{display:flex;align-items:center;gap:9px;flex:none;margin-left:auto;background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:6px 16px 6px 7px;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .15s,transform .15s;min-height:46px}
+.wab:hover{background:#1ebe5a;transform:translateY(-1px)}
+.wab svg{width:34px;height:34px;background:#fff;color:#25d366;border-radius:50%;padding:5px;flex:none}
+.wab span{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.wab small{font-size:11px;opacity:.95}
+.wab b{font-size:15px}
+.wafab{position:fixed;right:18px;bottom:20px;z-index:35;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s}
+.wafab:hover{transform:scale(1.07)}
+.wafab svg{width:32px;height:32px}
+.wafab::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wap 2.2s ease-out infinite}
+@keyframes wap{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+@media(max-width:760px){.logo i{display:none}.wab b{font-size:14px}.wab{padding:5px 12px 5px 5px;min-height:42px}.wab svg{width:30px;height:30px}.wab small{display:none}.wafab{bottom:76px;right:14px;width:52px;height:52px}}
+.sub{background:var(--navy);color:#fff}
+.sub .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:4px;scrollbar-width:none}
+.sub a{flex:none;text-decoration:none;font-weight:500;font-size:14px;padding:7px 10px;border:1px solid transparent;border-radius:6px}
+.sub a:hover,.sub a[aria-current=page]{border-color:#fff}
+.sub a.hot{color:#ffd659;font-weight:700}
+@media(max-width:760px){.hdr .wrap{flex-wrap:wrap;gap:8px 10px}.logo{margin-right:auto}.wab{order:2}.sbox{order:3;flex-basis:100%}.sbox select{display:none}.hlink.hide{display:none}}
+</style>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#home"><img src="logo.png" alt="TL Pathak Group, Machines for Future" width="104" height="52"><span><b>Yantra Gurukul</b><i>by TL Pathak Group</i></span></a>
+  <form class="sbox" id="sform" role="search"><select id="scat" aria-label="Department"></select><input id="q" type="search" placeholder="Search: vernier, micrometer, tonnage, simulator…" aria-label="Search tools" autocomplete="off"><button type="submit" aria-label="Search"><svg><use href="#i-search"/></svg></button></form>
+  <a class="hlink hide" href="#saved"><span>Your</span><b>Saved tools</b></a>
+  <a class="wab" href="https://wa.me/919681929247?text=Hi%20TL%20Pathak%2C%20I%20have%20a%20question%20about%20your%20Tools%20app" aria-label="Chat with TL Pathak Group on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 10 9.9 5.2 16 5.2S27 10 27 15.9s-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6.3-.6c.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4 .8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg><span><small>Questions?</small><b>Ask an expert</b></span></a>
+</div></header>
+<nav class="sub" aria-label="Departments"><div class="wrap" id="subnav"></div></nav>
+<style>
+.assure{background:var(--card);border-bottom:1px solid var(--line)}
+.assure .wrap{display:flex;gap:8px 28px;justify-content:center;flex-wrap:wrap;padding-block:7px;font-size:13px;font-weight:600;color:var(--mut)}
+.assure span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.assure i{width:18px;height:18px;border-radius:50%;background:#1a8a3a;color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}
+@media(max-width:640px){.assure span:nth-child(n+3){display:none}}
+.feat.gm .gs{display:flex;justify-content:center}.feat.gm .gs img{width:100%;max-width:300px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.25)}
+.feat.gm{background:linear-gradient(120deg,#7a0f1a,#1f2a6b);color:#fff;text-decoration:none}.feat.gm .k{color:#ffd98a}.feat.gm p{color:#e6ebff}.feat.gm .bt{display:inline-block;padding:11px 24px;font-size:16px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;background:linear-gradient(120deg,#fff7df,#ffe7b0);color:#2a1d00;border-radius:12px;padding:20px;margin-bottom:14px;overflow:hidden}
+:root[data-theme=dark] .feat{background:linear-gradient(120deg,#2a2210,#3a2c08);color:#fff1cc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat{background:linear-gradient(120deg,#2a2210,#3a2c08);color:#fff1cc}}
+.feat .pic{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(255,255,255,.8),transparent);border-radius:12px}
+.feat .pic svg{width:90%;height:90%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.2))}
+.feat .k{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:12px;border-radius:20px;padding:3px 10px}
+.feat h2{font:800 clamp(26px,3vw,38px)/1.05 Archivo,sans-serif;font-stretch:78%;margin:8px 0 6px}
+.feat p{margin:0 0 12px;opacity:.85}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:520px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.jobs button{text-align:left;border:0;border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.75);color:#2a1d00;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.jobs button:hover{outline:2px solid var(--org)}
+.jobs b{display:block;font:800 26px Archivo,sans-serif;font-stretch:78%;white-space:nowrap}
+.jobs span{font-size:13px}
+.feat .bt{display:inline-block;padding:11px 22px}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat .pic{aspect-ratio:2/1}}
+.fill{display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line);border-radius:4px;aspect-ratio:4/3;font-size:13px;font-weight:600;color:var(--link);text-decoration:none;padding:6px}
+
+.mrow>.mc{flex:0 0 240px}
+@media(max-width:480px){.mrow>.mc{flex-basis:200px}}
+@media(max-width:900px){.mach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.mc .pi2{background:#fff;height:210px;padding:10px}
+.mc .pi2 img{width:100%;height:100%;object-fit:contain;display:block}
+.mc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.mc h3{font:600 15px/1.3 Inter,sans-serif}
+.mc .ds{font-size:13px;color:var(--mut)}
+.mc a.bt{margin-top:auto;padding:8px;font-size:14px}
+.mc.more{background:linear-gradient(160deg,#0b4ea2,#083a7a);color:#fff;justify-content:center;align-items:flex-start;padding:18px;gap:10px;border:0}
+.mc.more h3{font:800 24px/1.1 Archivo,sans-serif;font-stretch:78%}
+.mc.more p{margin:0;color:#cfe0f7;font-size:14px}
+.gal6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px;gap:10px}
+.gal6 figure{margin:0;position:relative;border-radius:10px;overflow:hidden}
+
+.gal6 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal6 figure:hover img{transform:scale(1.04)}
+.gal6 figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:600;font-size:14px}
+.gal6 figcaption small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.gal6 .tg{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#333;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px}
+@media(max-width:700px){.gal6{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about img{width:100%;border-radius:10px;display:block;aspect-ratio:16/10;object-fit:cover}
+.about img.lg{width:auto;aspect-ratio:auto;height:54px;object-fit:contain}
+.about figure{margin:0;position:relative}
+.about figure .illtag{left:auto;top:auto;right:8px;bottom:8px}
+.about h2{font:800 clamp(26px,3vw,36px)/1.05 Archivo,sans-serif;font-stretch:78%;margin:8px 0}
+.about p{color:var(--mut);margin:0 0 12px}
+.about .lg{height:54px;background:#fff;border-radius:8px;padding:5px 8px}
+.shstrip{display:flex;flex-wrap:wrap;gap:8px 24px;margin:-4px 0 14px;font-size:14px;color:var(--mut)}
+.shstrip b{color:var(--ink);font-size:16px}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.shc{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--card);position:relative;overflow:hidden}
+.shc.hq{border-color:var(--blue);box-shadow:inset 0 4px 0 var(--blue)}
+.shh{display:flex;align-items:center;gap:10px}
+.shh .pin{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);display:grid;place-items:center;flex:none}
+.shh .pin svg{width:22px;height:22px}
+.shh b{display:block;font-size:17px;line-height:1.2}
+.shh span{font-size:13px;color:var(--mut)}
+.ty{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.ty-showroom{background:#e3efff;color:#0b4ea2}
+.ty-manufacturing{background:#fff1d6;color:#9a5a00}
+.ty-works{background:#fde7e6;color:#b3140d}
+.ty-office{background:#e5f6ec;color:#1a7a3a}
+.ty-international{background:#efe8ff;color:#5b3fa8}
+.shc h3{font:600 15px/1.3 Inter,sans-serif}
+.shc h3 i{font-style:normal;font-size:12px;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.shc p{margin:0;font-size:14px;color:var(--mut);flex:1}
+.sha{display:flex;gap:8px}
+.sha .bt{flex:1;padding:8px;font-size:14px}
+.bt.w{background:#25d366;color:#fff}
+</style>
+<div class="assure"><div class="wrap"><span><i>✓</i>All free</span><span><i>✓</i>No signup</span><span><i>✓</i>Made by machine engineers</span><span><i>✓</i>Lessons, simulators and games</span></div></div>
+
+<style>
+main{padding-bottom:30px;min-height:70svh}
+.hero{position:relative;max-width:1440px;margin:0 auto}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;height:clamp(240px,30vw,380px);color:#fff;text-decoration:none;overflow:hidden;display:block}
+.slide svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.slide .txt{position:absolute;left:max(5vw,20px);top:50%;transform:translateY(-58%);max-width:min(46%,540px)}
+.slide .k{display:inline-block;background:var(--yel);color:#222;font-weight:700;font-size:13px;border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.slide h2{font:800 clamp(26px,4vw,50px)/1.02 Archivo,sans-serif;font-stretch:78%;text-wrap:balance}
+.slide p{margin:8px 0 14px;font-size:clamp(14px,1.4vw,17px);color:#dbe8fb}
+.slide .go{display:inline-block;background:#fff;color:#0b3a7a;font-weight:700;border-radius:6px;padding:10px 16px}
+.slide .art{position:absolute;right:6%;top:6%;width:min(44%,460px);height:68%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.slide .glow{position:absolute;right:4%;top:0;width:48%;height:90%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);pointer-events:none}
+.slide img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,28,66,.94) 0%,rgba(5,28,66,.72) 42%,rgba(5,28,66,.08) 78%)}
+@media(max-width:640px){.slide .ov{background:linear-gradient(90deg,rgba(5,28,66,.94),rgba(5,28,66,.55))}}
+.slide.lt{background:radial-gradient(70% 90% at 72% 55%,#ffffff 0%,#e9f1fb 55%,#cfe0f4 100%);color:#0b2a55}
+.slide.lt p{color:#3a4f6b}
+.slide.lt .go{background:var(--blue);color:#fff}
+.slide.lt .k{background:var(--red);color:#fff}
+.prods{position:absolute;right:3%;top:6%;bottom:14%;width:54%;display:flex;align-items:flex-end;justify-content:flex-end;gap:2%}
+.prods img{mix-blend-mode:multiply;object-fit:contain;max-height:100%;min-width:0}
+.prods .p0{flex:1.25;max-width:58%}.prods .p1{flex:1;max-width:44%}
+@media(max-width:640px){.prods{width:44%;right:1%;top:22%;bottom:24%}.prods .p1{display:none}.prods .p0{max-width:100%}.slide.lt .txt{max-width:58%}.slide.lt h2{font-size:24px}}
+.illtag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;border-radius:4px;padding:2px 7px;z-index:2}
+img.i3{mix-blend-mode:multiply;object-fit:contain;display:block}
+:root[data-theme=dark] img.i3{mix-blend-mode:normal;border-radius:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.i3{mix-blend-mode:normal;border-radius:14px}}
+.cats .cr img{width:64px;height:64px}
+.q4 .im img,.pc .im img{width:72%;height:72%;transition:transform .25s;position:relative;z-index:1}
+.pc:hover .im img{transform:scale(1.06) translateY(-2px)}
+.gal img.i3{width:62%;height:62%}
+.dep nav button img{width:46px;height:46px;margin:0 auto 4px}
+.feat .pic img{width:44%;height:auto}
+.slide img.art{position:absolute;right:9%;top:12%;width:min(22%,250px);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));mix-blend-mode:normal;background:#fff;border-radius:28px;padding:16px;transform:rotate(-4deg)}
+@media(max-width:640px){.slide img.art{width:30%;right:5%;top:20%;border-radius:16px;padding:8px}}
+.fade{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,var(--pg));pointer-events:none}
+.harr{position:absolute;top:35%;width:44px;height:64px;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:26px;border-radius:6px;z-index:2}
+.harr:hover{background:rgba(0,0,0,.45)}
+.harr.l{left:8px}.harr.r{right:8px}
+.dots{position:absolute;top:14px;right:18px;display:flex;justify-content:flex-end;gap:6px;z-index:2}
+.dots button{width:9px;height:9px;border-radius:9px;border:0;background:rgba(120,140,170,.6);padding:0}
+.dots button[aria-current=true]{width:24px;background:var(--red)}
+@media(max-width:640px){.slide .txt{max-width:62%;top:46%}.slide .art{width:52%;right:-2%}.slide p{display:none}.harr{display:none}.dots{bottom:auto;top:12px;justify-content:flex-end;padding-right:14px}}
+.over{position:relative;z-index:3;margin-top:-18px}
+@media(max-width:640px){.over{margin-top:-24px}}
+.wis{position:relative;background:linear-gradient(120deg,#121824,#1f293d);color:#e2e8f0;border-radius:14px;padding:18px 22px;margin-bottom:14px;border-left:5px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .18s}
+.wis.fo{opacity:.25}
+.wk{font:800 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#f59e0b}
+.wq{font-size:19px;line-height:1.45;font-style:italic;margin:8px 0 10px;min-height:2.9em}
+.wf{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wf b{color:#fbbf24;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.wf small{color:#94a3b8;font-size:12.5px}
+.wb{display:flex;gap:10px;align-items:center;margin-top:12px}
+.wn{background:#f59e0b;color:#0a0d14;border:0;border-radius:20px;padding:7px 16px;font-weight:800;cursor:pointer}
+.wb a{color:#fbbf24;font-weight:700;font-size:14px}
+@media(max-width:520px){.wq{font-size:16.5px}}
+.pc .im img[src*="learn-"]{width:100%;height:100%;object-fit:cover;border-radius:8px}
+@media(max-width:430px){.wab b{display:none}.wab{padding:5px}}
+.sug{background:linear-gradient(120deg,#fffbeb,#fef3c7);border:1px solid #fcd34d}
+.sgh{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.sgi{font-size:34px;line-height:1}
+.sgh h2{margin:0 0 4px}
+.sgh p{margin:0;color:#78350f;line-height:1.45}
+.sgc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sug .chip{background:#fff;border:1.5px solid #f59e0b;color:#78350f;border-radius:20px;padding:8px 13px;font-weight:700;font-size:14px;cursor:pointer}
+.sug .chip[aria-pressed=true]{background:#f59e0b;color:#1f1300;border-color:#d97706}
+.sgf textarea,.sgf input{width:100%;border:1.5px solid #fcd34d;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;outline:none}
+.sgf textarea:focus,.sgf input:focus{border-color:#d97706}
+.sgr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:560px){.sgr{grid-template-columns:1fr}}
+.sgb{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;border:0;border-radius:24px;padding:12px 20px;font-weight:900;font-size:15.5px;cursor:pointer}
+.sgb svg{width:22px;height:22px}
+.sgf small{display:block;color:#92400e;margin-top:6px;font-size:12.5px}
+.hh1{font:800 clamp(18px,2.6vw,26px)/1.25 Archivo,system-ui,sans-serif;margin:4px 2px 12px;color:var(--ink)}
+.presenter{display:flex;gap:20px;align-items:center}
+.presenter .lg{height:84px;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line);flex:none}
+.presenter .pk{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.presenter h2{margin:2px 0 6px}
+.presenter p{margin:0 0 10px;color:var(--mut);line-height:1.5;max-width:720px}
+.pst{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.pst b{color:var(--ink)}
+.plinks{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+@media(max-width:640px){.presenter{flex-direction:column;align-items:flex-start}.presenter .lg{height:64px}}
+.ktiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kt{position:relative;display:flex;align-items:stretch;min-height:190px;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .18s}
+.kt:hover{transform:translateY(-3px)}
+.kx{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;padding:18px 20px;max-width:62%}
+.kx b{font:800 28px Archivo,sans-serif;font-stretch:85%}
+.kx span{font-size:14px;opacity:.9;line-height:1.35}
+.kx em{font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 10px;align-self:flex-start}
+.kx i{font-style:normal;font-weight:800;margin-top:auto;color:#ffd98a}
+.kt img{position:absolute;right:16px;top:50%;width:132px;height:132px;object-fit:cover;object-position:top;background:#fff;border-radius:16px;border:3px solid rgba(255,255,255,.35);box-shadow:0 12px 26px rgba(0,0,0,.4);transform:translateY(-50%) rotate(5deg);transition:transform .2s}
+.kt:hover img{transform:translateY(-50%) rotate(0) scale(1.04)}
+.kt img.shot{background:#0b1220}
+@media(max-width:420px){.kt img{width:108px;height:108px;right:12px}}
+@media(max-width:820px){.ktiles{grid-template-columns:minmax(0,1fr)}.kt{min-height:150px}}
+.kc{font:600 13px system-ui;color:var(--mut);margin-left:8px}
+#subnav .sep{width:1px;background:rgba(255,255,255,.3);margin:8px 4px;flex:0 0 1px}
+#subnav .kn{font-weight:800}
+.box{background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cats{display:flex;justify-content:space-around;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:14px;width:92px;text-align:center}
+.cats .cr{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.cats .cr svg{width:60px;height:46px}
+.cats a:hover span:last-child{color:var(--link)}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bh h2{font:700 21px Inter,sans-serif}
+.bh a{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border-radius:4px;padding:7px 12px;white-space:nowrap}
+.rowx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+.rowx>*{flex:0 0 200px;scroll-snap-align:start}
+@media(max-width:480px){.rowx>*{flex-basis:160px}}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:1000px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quad{grid-template-columns:minmax(0,1fr)}}
+.quad .box{margin:0;display:flex;flex-direction:column}
+.quad h3{font:700 19px Inter,sans-serif;margin-bottom:10px}
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}
+.q4 a{text-decoration:none;font-size:13px}
+.q4 .im{aspect-ratio:4/3;border-radius:4px;display:grid;place-items:center;margin-bottom:4px}
+.q4 .im svg{width:84%;height:84%}
+.quad .more{margin-top:10px;color:var(--link);font-weight:600;text-decoration:none;font-size:14px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.trust b{display:block;font:800 30px Archivo,sans-serif;font-stretch:78%;color:var(--blue)}
+:root[data-theme=dark] .trust b{color:#7fb2ff}
+.trust span{font-size:13px;color:var(--mut)}
+@media(max-width:560px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.pc{position:relative;background:var(--card);border-radius:12px;border:1px solid var(--line);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:box-shadow .15s}
+.pc:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.pc .im{aspect-ratio:4/3;display:grid;place-items:center;position:relative;margin:6px;border-radius:9px;overflow:hidden}
+.pc .im::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 35%,rgba(255,255,255,.55),transparent 70%);pointer-events:none}
+.pc:hover{transform:translateY(-3px)}
+.pc:hover .im svg{transform:scale(1.05)}
+.pc .im svg{transition:transform .25s;position:relative;z-index:1}
+.pc .cat{font-size:12px;font-weight:600;letter-spacing:0;color:var(--link)}
+.pc .im svg{width:82%;height:82%}
+.pc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pc h3{font:600 15px/1.3 Inter,sans-serif}
+.pc .ds{font-size:13px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pr{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.pc .pr b{font:800 20px Archivo,sans-serif;font-stretch:80%}
+.pc .pr span{font-size:13px;color:#1a8a3a;font-weight:600}
+.pc .open{margin-top:10px;text-align:center;border-radius:22px;padding:8px;font-weight:700;font-size:14px;background:var(--yel);color:#222;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.pc.soon .open{background:transparent;color:var(--link);border:1.5px solid currentColor;box-shadow:none}
+.badge{position:absolute;top:8px;left:8px;z-index:2;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;color:#fff;background:#1a8a3a}
+.pc.soon .badge{background:#fff;color:#c25a00;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hrt{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:1}
+.hrt svg{width:18px;height:18px;fill:none;stroke:#8a97a8;stroke-width:2}
+.hrt[aria-pressed=true] svg{fill:#e2231a;stroke:#e2231a}
+.lst{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;padding-top:14px}
+@media(max-width:860px){.lst{grid-template-columns:minmax(0,1fr)}.filt{display:none}}
+.filt{background:var(--card);border-radius:6px;padding:14px;align-self:start;position:sticky;top:120px}
+.filt h4{font-size:14px;margin:4px 0 8px}
+.filt a{display:flex;justify-content:space-between;padding:7px 8px;border-radius:4px;text-decoration:none;font-size:14px}
+.filt a:hover{background:var(--pg)}
+.filt a[aria-current=page]{background:var(--blue);color:#fff;font-weight:600}
+.filt hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.res{background:var(--card);border-radius:6px;padding:12px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.res h1{font:700 20px Inter,sans-serif}
+.res span{color:var(--mut);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;font-size:14px;min-height:38px}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sel{font:14px Inter,sans-serif;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:38px}
+.gridp{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+@media(max-width:480px){.gridp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.none{background:var(--card);border-radius:6px;padding:30px;text-align:center;color:var(--mut)}
+.dep{display:grid;grid-template-columns:120px minmax(0,1fr);background:var(--card);border-radius:6px;overflow:hidden;margin-top:12px;min-height:60svh}
+.dep nav{background:var(--pg)}
+.dep nav button{display:block;width:100%;border:0;background:transparent;text-align:center;padding:12px 6px;font-size:13px;font-weight:600;border-left:3px solid transparent}
+.dep nav button svg{width:44px;height:34px;display:block;margin:0 auto 4px}
+.dep nav button[aria-pressed=true]{background:var(--card);border-left-color:var(--blue);color:var(--link)}
+.dep .r{padding:14px}
+</style>
+
+<style>
+.crumb{font-size:13px;color:var(--mut);padding:12px 0 8px}
+.crumb a{color:var(--link);text-decoration:none}
+.pdp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 300px;gap:18px;background:var(--card);border-radius:6px;padding:18px}
+@media(max-width:1100px){.pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.buy{grid-column:1/-1}}
+@media(max-width:700px){.pdp{grid-template-columns:minmax(0,1fr)}}
+.gal{border-radius:6px;display:grid;place-items:center;aspect-ratio:4/3;position:relative}
+.gal svg{width:86%;height:86%}
+.pi h1{font:700 clamp(22px,2.6vw,30px)/1.2 Inter,sans-serif}
+.pi .by{color:var(--link);font-size:14px;margin:4px 0 8px;text-decoration:none;display:inline-block}
+.pi .price{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:10px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.pi .price b{font:800 34px Archivo,sans-serif;font-stretch:78%}
+.pi .price span{color:#1a8a3a;font-weight:700}
+.pi ul{padding-left:18px;margin:6px 0}
+.pi li{margin-bottom:4px}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.perks span{background:var(--pg);border-radius:4px;padding:4px 10px;font-size:13px;font-weight:500}
+.buy{border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start}
+.buy .st{color:#1a8a3a;font-weight:700;font-size:17px}
+.buy .st.s{color:var(--org)}
+.bt{display:block;text-align:center;border:0;border-radius:22px;padding:11px;font-weight:600;text-decoration:none;font-size:15px;min-height:44px}
+.bt.y{background:var(--yel);color:#222}
+.bt.o{background:var(--org);color:#fff}
+.bt.g{background:transparent;border:1px solid var(--line)}
+.bt[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.buy small{color:var(--mut);font-size:13px}
+.usebox{background:var(--card);border-radius:6px;padding:18px;margin-top:14px;scroll-margin-top:130px}
+.usebox>h2{font:700 22px Inter,sans-serif;margin-bottom:14px}
+.soonp{display:grid;gap:12px;justify-items:start}
+.soonp p{color:var(--mut);margin:0}
+.frame{width:100%;height:min(80svh,860px);border:0;border-radius:10px;display:block;background:#0f172a}
+.playing,.playing body{overflow:hidden}
+#player{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#0b1220}
+#player .pbar{display:flex;align-items:center;gap:10px;height:50px;padding:0 10px;background:var(--blue);color:#fff;flex:none}
+#player .pback{color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.14);white-space:nowrap}
+#player .pbar img{height:34px;background:#fff;border-radius:6px;padding:2px 4px}
+#player .pbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#player .pwa{background:#25d366;color:#fff;text-decoration:none;font-weight:700;border-radius:20px;padding:8px 14px;font-size:14px}
+#player iframe{flex:1;width:100%;border:0;display:block}
+@media(max-width:560px){#player .pback span,#player .pbar img{display:none}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f1720;color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+</style>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:8px;padding:16px}
+.f{margin-bottom:14px}
+.f label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:6px}
+.f label output{color:var(--link);font-variant-numeric:tabular-nums}
+.panel select,.panel input[type=number]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.panel input[type=range]{width:100%;accent-color:var(--org);height:32px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;font-weight:600;font-size:15px;border:0;background:var(--card);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.out{background:linear-gradient(160deg,#0b4ea2,#083a7a);color:#fff;border-radius:8px;padding:18px;display:grid;gap:14px}
+.big{font:800 clamp(50px,7vw,80px)/1 Archivo,sans-serif;font-stretch:78%;white-space:nowrap}
+.big small{font-size:.4em;margin-left:6px}
+.out .s2{color:#cfe0f7;margin:4px 0 0}
+.fig{position:relative;min-height:200px;background:rgba(255,255,255,.08);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+.facts div{background:rgba(255,255,255,.1);border-radius:6px;padding:10px 12px}
+.facts b{display:block;font:800 21px Archivo,sans-serif;white-space:nowrap}
+.facts span{font-size:13px;color:#cfe0f7}
+.rec{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;color:#0f1720;border-radius:6px;padding:12px 14px}
+.rec b{font:800 21px Archivo,sans-serif}
+.rec a{background:var(--org);color:#fff;text-decoration:none;font-weight:600;border-radius:20px;padding:10px 16px;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h3{font:700 18px Inter,sans-serif;margin-bottom:8px}
+.info p{color:var(--mut)}
+.formula{font-weight:600;font-size:15px;background:var(--pg);border-left:4px solid var(--org);padding:12px 14px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+</style>
+
+<main id="main" tabindex="-1"></main>
+
+<style>
+.top-btn{display:block;width:100%;border:0;background:#1d3a63;color:#fff;padding:14px;font-size:14px}
+footer{background:#0d2340;color:#c9d6e8;font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:32px}
+@media(max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{text-decoration:underline}
+footer .bot{border-top:1px solid #23406a;padding-block:16px;text-align:center;font-size:13px}
+.tab{display:none}
+@media(max-width:760px){body{padding-bottom:62px}.tab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom,0)}.tab a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-decoration:none;padding:8px 0;color:var(--mut)}.tab a svg{width:24px;height:24px}.tab a[aria-current=page]{color:var(--link);font-weight:600}.tab a .hs{fill:none;stroke:currentColor;stroke-width:2}}
+</style>
+<button class="top-btn" type="button" id="totop">Back to top</button>
+<footer>
+  <div class="wrap cols">
+    <div><h4>Free lessons</h4><a href="learn/how-to-read-vernier-caliper.html">How to read a vernier caliper</a><a href="learn/how-to-read-micrometer.html">How to read a micrometer</a><a href="learn/how-to-read-steel-ruler.html">How to read a steel ruler</a><a href="learn/how-to-read-dial-indicator.html">How to read a dial indicator</a><a href="learn.html">All lessons ›</a></div>
+    <div><h4>Tools, simulators, games</h4><a href="tools.html">Engineering calculators</a><a href="simulators.html">Machine simulators</a><a href="games.html">Engineering games</a><a href="tools/press-brake-tonnage-calculator.html">Press brake tonnage calculator</a></div>
+    <div><h4>Get to know us</h4><a href="#home">About TL Pathak Group</a><a href="#all">All free tools</a><a href="#saved">Saved tools</a><a href="#suggest">Suggest an app ›</a></div>
+    <div><h4>Departments</h4><div id="fdeps"></div></div>
+    <div><h4>Talk to us</h4><a href="https://wa.me/919681929247">WhatsApp +91 96819 29247</a><a href="mailto:info@pathak.in">info@pathak.in</a><span>116, 117 G.T. Road, Salkia, Howrah 711106</span></div>
+    <div><h4>Our showrooms</h4><a href="#showrooms">All showrooms and works ›</a><span>Howrah · Kolkata · Bengaluru · Coimbatore · Cuttack · Bhubaneswar · Ludhiana · Dubai</span></div>
+  </div>
+  <div class="wrap bot"><img src="logo.png" alt="TL Pathak Group" style="height:56px;background:#fff;border-radius:8px;padding:6px 8px;display:block;margin:0 auto 10px">TLP Yantra Gurukul. © <span id="yr"></span> TL Pathak Group, Pathak Industries Kol. ISO 9001:2008. All tools and content are copyrighted.</div>
+</footer>
+<nav class="tab" id="tab" aria-label="App menu">
+  <a href="#home"><svg><use href="#i-home"/></svg>Home</a>
+  <a href="#learn"><svg><use href="#i-grid"/></svg>Learn</a>
+  <a href="#saved"><svg class="hs"><use href="#i-heart"/></svg>Saved</a>
+  <a href="https://wa.me/919681929247"><svg><use href="#i-chat"/></svg>Help</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<template id="t-press-brake">
+  <div class="calc">
+    <div class="panel">
+      <div class="f"><label for="pbMat">Material</label><select id="pbMat"></select></div>
+      <div class="f"><label for="pbT">Sheet thickness <output id="pbTo"></output></label><input id="pbT" type="range" min="0.5" max="20" step="0.5" value="3"></div>
+      <div class="row2">
+        <div class="f"><label for="pbL">Bend length (mm)</label><input id="pbL" type="number" min="100" max="8000" step="50" value="2500"></div>
+        <div class="f"><label for="pbV">V-die (mm)</label><input id="pbV" type="number" min="4" max="250" value="24"></div>
+      </div>
+      <div class="f"><label>V-die choice</label><div class="seg" id="pbAuto"><button type="button" aria-pressed="true" data-v="1">Auto (8×t)</button><button type="button" aria-pressed="false" data-v="0">My own</button></div></div>
+      <p class="note">Air bending, typical values. Bottoming or coining needs 3 to 5 times more force.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><div class="big" id="pbBig"></div><p class="s2" id="pbSub"></p></div>
+      <div class="fig"><svg id="pbFig" role="img" aria-label="Punch, sheet and V-die drawing"></svg></div>
+      <div class="facts" id="pbFacts"></div>
+      <div class="rec"><span>Recommended machine<br><b id="pbRec"></b></span><a id="pbWa" href="#">Get best price</a></div>
+    </div>
+  </div>
+  <div class="info">
+    <div><h3>How it is worked out</h3><p class="formula">Force (kN) = 1.42 × tensile strength × t² × length (m) ÷ V<br>Tonnes = kN ÷ 9.81</p><p id="pbWork"></p><p>We add a 20% margin before suggesting a machine, so it never runs at its limit.</p></div>
+    <div><h3>Common questions</h3>
+      <details open><summary>Which V-die opening should I use?</summary><p>8 times the thickness up to 12 mm, 10 to 12 times for thicker plate. A wider V needs less force but gives a bigger inside radius.</p></details>
+      <details><summary>Why does stainless need more force?</summary><p>Stainless 304 is about 1.5 times stronger than mild steel, so it needs about 1.5 times the tonnage.</p></details>
+      <details><summary>NC or CNC press brake?</summary><p>NC hydraulic suits simple repeat bends. CNC with backgauge saves time and scrap on parts with many bends.</p></details>
+    </div>
+  </div>
+</template>
+
+<template id="t-lathe-rpm">
+  <div class="calc">
+    <div class="panel">
+      <div class="f"><label for="lMat">Job material</label><select id="lMat"></select></div>
+      <div class="f"><label>Tool</label><div class="seg" id="lTool"><button type="button" aria-pressed="false" data-v="hss">HSS</button><button type="button" aria-pressed="true" data-v="carb">Carbide</button></div></div>
+      <div class="f"><label for="lD">Job diameter <output id="lDo"></output></label><input id="lD" type="range" min="5" max="600" step="5" value="50"></div>
+      <div class="f"><label for="lVc">Cutting speed (m/min)</label><input id="lVc" type="number" min="5" max="1000" step="5"></div>
+      <p class="note">Typical starting speeds. Reduce 20 to 30% for rough cuts or older machines.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><div class="big" id="lBig"></div><p class="s2" id="lSub"></p></div>
+      <div class="facts" id="lFacts"></div>
+      <p class="formula" style="background:#fff;color:#0f1720" id="lWork"></p>
+      <div class="rec"><span>Lathe for this job<br><b id="lRec"></b></span><a id="lWa" href="#">Ask on WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="info">
+    <div><h3>How it is worked out</h3><p class="formula">RPM = 1000 × cutting speed ÷ (π × diameter)</p><p>Cutting speed depends on job material and tool. Carbide runs 3 to 5 times faster than HSS.</p></div>
+    <div><h3>Common questions</h3>
+      <details open><summary>My lathe has fixed speeds. What do I pick?</summary><p>Choose the nearest gear speed below the calculated RPM.</p></details>
+      <details><summary>Why use lower RPM for roughing?</summary><p>Heavy cuts load the tool more. About 70% of the finishing speed is a safe start.</p></details>
+    </div>
+  </div>
+</template>
+
+<script>
+{
+/* ===== Add new apps here. type: 'calc' (built in), 'html' (your own file, e.g. apps/abc.html, set url), or 'soon' ===== */
+const cats=[
+ {id:'sheet-metal',n:'Sheet metal',c:'#0b4ea2',il:'brake'},
+ {id:'machine-tools',n:'Machine tools',c:'#1b7a4f',il:'lathe'},
+ {id:'material-handling',n:'Material handling',c:'#d08a00',il:'lift'},
+ {id:'construction',n:'Construction',c:'#c2170f',il:'mixer'},
+ {id:'electrical',n:'Electrical',c:'#5b3fa8',il:'motor'},
+ {id:'buying',n:'Buying help',c:'#0a7f8f',il:'find'},
+ {id:'fun',n:'Games',c:'#1d2b3f',il:'game'}
+];
+const kinds=[
+ {id:'learn',n:'Learn',one:'Lesson',d:'Learn to read a ruler, vernier, micrometer and more in minutes',c1:'#6d28d9',c2:'#2e1065',img:'img/learn-vernier.webp',go:'Start lesson'},
+ {id:'tools',n:'Tools',one:'Tool',d:'Calculators that answer shop-floor questions in seconds',c1:'#0b4ea2',c2:'#062c5e',img:'img/i3d-roi.webp',go:'Open tool'},
+ {id:'sims',n:'Simulators',one:'Simulator',d:'Run real machines on your screen before you buy one',c1:'#0f6b5c',c2:'#06302b',img:'img/c-router.webp',go:'Start simulator'},
+ {id:'games',n:'Games',one:'Game',d:'Play, build a factory and win prizes from TL Pathak Group',c1:'#8a1020',c2:'#2a0b3a',img:'img/yantra-shot.webp',go:'Play now'}
+];
+const kindOf=id=>kinds.find(k=>k.id===id)||kinds[0];
+const apps=[
+ {id:'yantra-tycoon',k:'games',t:'Yantra Tycoon',d:'Build your own factory with TL Pathak machines and win ₹1,000',cat:'fun',il:'game',type:'html',url:'apps/yantra-tycoon.html',pop:1,f:['Play on your phone','10 levels, each harder','₹1,000 prize for the final level']},
+ {id:'hydraulic-press-crusher',k:'games',t:'Hydraulic press crusher',d:'Crush cans, clocks, toy cars and a diamond. Earn cash and upgrade your press',cat:'fun',il:'press',type:'html',url:'apps/hydraulic-press-crusher.html',pop:1,f:['6 objects to crush','Force, coolant and torque upgrades','Overheat warning and crunch sounds']},
+ {id:'machine-wisdom-forge',k:'games',t:'Machine wisdom forge',d:'Forge machine proverbs in 8 Indian languages and hear them read aloud',cat:'fun',il:'find',type:'html',url:'apps/machine-wisdom-forge.html',f:['English, Hinglish, Hindi, Bengali and more','Motivational, safety and witty tones','Listen, copy and auto-play']},
+ {id:'almirah-factory-tycoon',k:'games',t:'Steel almirah factory tycoon',d:'Grow a sheet metal almirah factory with CNC machines',cat:'fun',il:'game',type:'soon',f:['Sheet metal production line','Grow profit level by level']},
+ {id:'learn-ruler',k:'learn',t:'How to read a steel ruler',d:'Read cm, mm (0.5 mm lines) and inch (1/16) sides of a steel rule',cat:'machine-tools',il:'img/learn-ruler.webp',type:'html',url:'apps/tool-school.html#ruler',pop:1,f:['cm, mm and inch sides', 'Guide me: each step lights up', 'Test yourself with a score']},
+ {id:'learn-tape',k:'learn',t:'How to read a measuring tape',d:'Read metres, cm and mm on a measuring tape',cat:'construction',il:'img/learn-tape.webp',type:'html',url:'apps/tool-school.html#tape',f:['Metre and 10 cm marks', 'Why the hook moves', 'Practice readings']},
+ {id:'learn-vernier',k:'learn',t:'How to read a vernier caliper',d:'Read a vernier caliper to 0.02 mm, step by step',cat:'machine-tools',il:'img/learn-vernier.webp',type:'html',url:'apps/tool-school.html#vernier',pop:1,f:['Main scale and vernier lines', 'See which lines meet', 'Random test readings']},
+ {id:'learn-micrometer',k:'learn',t:'How to read a micrometer',d:'Read sleeve, half-mm line and thimble to 0.01 mm',cat:'machine-tools',il:'img/learn-micrometer.webp',type:'html',url:'apps/tool-school.html#micrometer',pop:1,f:['Sleeve + half line + thimble', 'The most common mistake explained', 'Practice readings']},
+ {id:'learn-dial',k:'learn',t:'How to read a dial indicator',d:'Read the big and small dials to 0.01 mm',cat:'machine-tools',il:'img/learn-dial.webp',type:'html',url:'apps/tool-school.html#dial',f:['Turn counter and hundredths', 'Setting zero', 'Practice readings']},
+ {id:'learn-protractor',k:'learn',t:'How to read a protractor',d:'Measure angles and pick the right scale every time',cat:'machine-tools',il:'img/learn-protractor.webp',type:'html',url:'apps/tool-school.html#protractor',f:['Inner vs outer scale', 'Base on left or right', 'Angle practice']},
+ {id:'learn-level',k:'learn',t:'How to read a spirit level',d:'Find which side is high and level a machine or surface',cat:'construction',il:'img/learn-level.webp',type:'html',url:'apps/tool-school.html#level',f:['Bubble moves to the high side', 'Checking the level itself', 'Quick quiz']},
+ {id:'learn-pressure',k:'learn',t:'How to read a pressure gauge',d:'Read bar and psi on tyre, compressor and hydraulic gauges',cat:'machine-tools',il:'img/learn-pressure.webp',type:'html',url:'apps/tool-school.html#pressure',f:['Value of each small line', 'bar to psi', 'Practice readings']},
+ {id:'learn-feeler',k:'learn',t:'How to use a feeler gauge',d:'Measure small gaps like valve and tool clearance with blades',cat:'machine-tools',il:'img/learn-feeler.webp',type:'html',url:'apps/tool-school.html#feeler',f:['Find the blade with slight drag', 'Stack blades and add', 'Practice readings']},
+ {id:'learn-thread',k:'learn',t:'How to use a thread pitch gauge',d:'Find the pitch of any metric bolt or nut',cat:'machine-tools',il:'img/learn-thread.webp',type:'html',url:'apps/tool-school.html#thread',f:['M6 to M20 coarse bolts', 'Too fine vs too coarse', 'Quiz with real pitches']},
+ {id:'learn-square',k:'learn',t:'How to use a try square',d:'Check 90° corners using the light test',cat:'machine-tools',il:'img/learn-square.webp',type:'html',url:'apps/tool-school.html#square',f:['Light at top or bottom', 'More or less than 90°', 'How to check the square itself']},
+ {id:'learn-height',k:'learn',t:'How to read a vernier height gauge',d:'Read heights on a surface plate to 0.02 mm',cat:'machine-tools',il:'img/learn-height.webp',type:'html',url:'apps/tool-school.html#height',f:['Vertical vernier scale', 'Zero on the surface plate', 'Practice readings']},
+ {id:'learn-bore',k:'learn',t:'How to read a dial bore gauge',d:'Inside diameters from the set size plus or minus the dial',cat:'machine-tools',il:'img/learn-bore.webp',type:'html',url:'apps/tool-school.html#bore',f:['Plus and minus direction', 'Rocking to the turning point', 'Practice readings']},
+ {id:'learn-torque',k:'learn',t:'How to set a torque wrench',d:'Set and read Nm on the handle and grip',cat:'machine-tools',il:'img/learn-torque.webp',type:'html',url:'apps/tool-school.html#torque',f:['Main scale plus grip', 'Nm and kgf·m', 'Care and storage']},
+ {id:'learn-meter',k:'learn',t:'How to read an analog multimeter',d:'Pick the right scale row for each range',cat:'machine-tools',il:'img/learn-meter.webp',type:'html',url:'apps/tool-school.html#meter',f:['10, 50 and 250 V ranges', 'Value of one division', 'Mirror and ohms scale tips']},
+ {id:'learn-weigh',k:'learn',t:'How to read a dial weighing scale',d:'Read kg and grams on a dial scale',cat:'machine-tools',il:'img/learn-weigh.webp',type:'html',url:'apps/tool-school.html#weigh',f:['100 g per line', 'Zero and tare', 'Practice readings']},
+ {id:'press-brake',k:'tools',t:'Press brake tonnage calculator',d:'Bending force, best V-die and the press brake size you need',cat:'sheet-metal',il:'brake',type:'calc',pop:1,f:['Force for MS, SS, GI, aluminium and more','Auto V-die, inside radius and minimum flange','Live drawing of punch, sheet and die','Suggests machine size with 20% safety margin']},
+ {id:'lathe-rpm',k:'tools',t:'Lathe RPM calculator',d:'Right spindle speed from job diameter, material and tool',cat:'machine-tools',il:'lathe',type:'calc',pop:1,f:['HSS and carbide tools','6 common job materials','Roughing speed and swing needed','Shows the full working sum']},
+ {id:'scrap-baler-roi',k:'tools',t:'Scrap baler ROI calculator',d:'Monthly profit, payback months and baler model for your scrap',cat:'buying',il:'roi',type:'soon',f:['Payback in months','Right baler model']},
+ {id:'power-press-tonnage',k:'tools',t:'Power press tonnage calculator',d:'Punching and blanking force with the right press capacity',cat:'sheet-metal',il:'press',type:'html',url:'apps/power-press-tonnage.html',pop:1,f:['8 materials with shear strength','Circle, rectangle or any perimeter','Safety margin and sample parts','Quote request on WhatsApp']},
+ {id:'bandsaw-tpi',k:'tools',t:'Bandsaw calculator',d:'Blade TPI, band speed, blade width for curves, blade length and cutting yield',cat:'machine-tools',il:'img/m-saw.webp',type:'html',url:'apps/bandsaw-tpi.html',pop:1,f:['TPI for bars and tubes','RPM and coolant by material','Blade length and yield','Break-in guide']},
+ {id:'chatter-detector',k:'tools',t:'Machining chatter detector',d:'Find chatter and a stable spindle speed',cat:'machine-tools',il:'lathe',type:'soon',f:['CNC and lathe','Stable speed suggestion']},
+ {id:'sheet-weight',k:'tools',t:'Sheet and plate weight',d:'Weight of MS, SS and aluminium sheets and plates',cat:'sheet-metal',il:'plate',type:'soon',f:['Any size and thickness']},
+ {id:'drill-speed',k:'tools',t:'Drilling speed and feed',d:'RPM and feed for drills and taps',cat:'machine-tools',il:'drill',type:'soon',f:['Drill and tap sizes']},
+ {id:'welding-cost',k:'tools',t:'Welding cost per metre',d:'Wire, gas, power and time per metre of weld',cat:'machine-tools',il:'weld',type:'soon',f:['MIG, TIG and stick']},
+ {id:'forklift-capacity',k:'tools',t:'Forklift capacity',d:'Load centre and safe lifting weight',cat:'material-handling',il:'lift',type:'soon',f:['Load centre chart']},
+ {id:'motor-power',k:'tools',t:'Motor HP, kW and current',d:'Power, full load current and starter size',cat:'electrical',il:'motor',type:'soon',f:['Single and three phase']},
+ {id:'machine-finder',k:'tools',t:'Machine finder',d:'Answer 5 questions and get the right machine',cat:'buying',il:'find',type:'soon',f:['For first-time buyers']},
+ {id:'cnc-router-laser-plasma',k:'sims',t:'CNC router, laser and plasma simulator',d:'Watch cutting heads follow a G-code path',cat:'machine-tools',il:'img/c-router.webp',type:'soon',f:['Compare 3 cutting processes']},
+ {id:'virtual-showroom',k:'sims',t:'3D virtual showroom',d:'Walk through our Salkia, Howrah showroom in 3D',cat:'buying',il:'img/c-turnmill.webp',type:'soon',f:['Walk the showroom floor']},
+ {id:'radial-drill-sim',k:'sims',t:'Radial drill simulator',d:'Move the arm, head and quill of a radial drill',cat:'machine-tools',il:'drill',type:'soon',f:['Real controls']},
+ {id:'woodturning-lathe-sim',k:'sims',t:'Wood lathe simulator',d:'Carve a spinning log with gouge, skew and detail tools, polish it, then see it in 3D',cat:'machine-tools',il:'lathe',type:'html',url:'apps/woodturning-lathe-sim.html',pop:1,f:['4 turning tools plus polish','Real motor and cutting sounds','Rotate your finished piece in 3D']},
+ {id:'plate-rolling-sim',k:'sims',t:'3-roll plate bending simulator',d:'Roll a plate into a cylinder and check springback',cat:'sheet-metal',il:'plate',type:'soon',f:['Diameter and springback']},
+ {id:'shearing-sim',k:'sims',t:'NC shearing simulator',d:'Set the backgauge and cut sheets on an NC shear',cat:'sheet-metal',il:'brake',type:'soon',f:['Backgauge setting']},
+ {id:'tmt-stirrup-maker',k:'sims',t:'CNC TMT stirrup and ring maker',d:'Bend TMT bar into square, rectangle, triangle and diamond rings on the green laser',cat:'construction',il:'weld',type:'html',url:'apps/tmt-stirrup-maker.html',pop:1,f:['Manual timing or auto CNC mode','Customer orders and bonuses','Best played in landscape']},
+ {id:'pillar-drill-sim',k:'sims',t:'Pillar drill simulator',d:'Align the vice, drill the red mark and keep the bit cool',cat:'machine-tools',il:'drill',type:'html',url:'apps/pillar-drill-sim.html',pop:1,f:['Mild steel, stainless and brass jobs','Heat and depth gauges with coolant','10 pieces per batch with a score']},
+ {id:'concrete-mixer-sim',k:'sims',t:'Hydraulic concrete mixer simulator',d:'Start the Kirloskar engine, load the hopper, mix M20 and pour',cat:'construction',il:'mixer',type:'html',url:'apps/concrete-mixer-sim.html',pop:1,f:['1-bag 10/7 CFT hydraulic mixer','Real engine and mixing sounds','Hit the green zone for a perfect mix']}
+];
+const WA='919681929247';
+const machines=[
+ {t:'CNC turn-mill centre',d:'Slant-bed CNC lathe with live tooling',img:'img/c-turnmill.webp'},
+ {t:'CNC vertical machining centre',d:'VMC for precision milling, drilling and tapping',img:'img/c-vmc.webp'},
+ {t:'CNC press brake',d:'3000 mm × 4 mm CNC bending, 100 ton class',img:'img/c-pressbrake.webp'},
+ {t:'CNC fiber laser cutting machine',d:'1500 × 3000 mm bed for sheet cutting',img:'img/c-laser.webp'},
+ {t:'Double column vertical turning lathe',d:'Heavy VTL for large diameter jobs',img:'img/c-vtl.webp'},
+ {t:'CNC router 4540 plus',d:'Engraving and routing on wood, acrylic and soft metals',img:'img/c-router.webp'},
+ {t:'Hydraulic press 100 ton',d:'Heavy H-frame press for pressing and straightening',img:'img/c-press.webp'},
+ {t:'Circular saw with auto feeder',d:'Pneumatic feed for fast, repeat pipe and bar cutting',img:'img/m-saw.webp'},
+ {t:'Pipe embossing machine',d:'Hydraulic embossing for decorative steel pipes',img:'img/m-emboss.webp'},
+ {t:'Wood log splitter',d:'30/50 ton hydraulic splitting, 1000 mm log length',img:'img/m-splitter.webp'}
+];
+const showrooms=[
+ {c:'Howrah',st:'West Bengal',t:'Head office and showroom',ty:'Showroom',a:'116, 117 G.T. Road, Salkia, Howrah 711106',hq:1},
+ {c:'Kolkata',st:'West Bengal',t:'Kolkata showroom',ty:'Showroom',a:'71, Ganesh Chandra Avenue, Chandni Chowk, Kolkata 700013'},
+ {c:'Howrah',st:'West Bengal',t:'Bombay Road works',ty:'Works',a:'NH-6 (Bombay Road), P.O. Argori, Howrah 711302'},
+ {c:'Hooghly',st:'West Bengal',t:'Delhi Road manufacturing unit',ty:'Manufacturing',a:'Durgapur Expressway, Vill. Goye, P.S. Dadpur, P.O. Danpur, Hooghly 712305'},
+ {c:'Bengaluru',st:'Karnataka',t:'Bengaluru showroom',ty:'Showroom',a:'9-B, KIADB Road, 2nd Phase, Vidya Nagar, Peenya, Bengaluru 560058'},
+ {c:'Cuttack',st:'Odisha',t:'Odisha works',ty:'Works',a:'Plot No. 133, Phase-1, New Industrial Estate, Cuttack 754021'},
+ {c:'Bhubaneswar',st:'Odisha',t:'Bhubaneswar office',ty:'Office',a:'National Highway 16, Palasuni, Rasulgarh, Bhubaneswar 751007'},
+ {c:'Ludhiana',st:'Punjab',t:'Punjab manufacturing unit',ty:'Manufacturing',a:'G.T. Road, Dhandari Kalan, Ludhiana, Punjab 141010'},
+ {c:'Coimbatore',st:'Tamil Nadu',t:'Coimbatore',ty:'Office',a:''},
+ {c:'Dubai',st:'UAE',t:'Dubai',ty:'International',a:''}
+];
+const shopCard=x=>{const q=encodeURIComponent('TL Pathak Group '+(x.a||x.c));return `<div class="shc${x.hq?' hq':''}"><div class="shh"><span class="pin"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><b>${esc(x.c)}</b><span>${esc(x.st)}</span></div><em class="ty ty-${x.ty.toLowerCase()}">${esc(x.ty)}</em></div><h3>${esc(x.t)}${x.hq?' <i>Head office</i>':''}</h3><p>${x.a?esc(x.a):'Address on request. Message us for the nearest team.'}</p><div class="sha">${x.a?`<a class="bt g" href="https://www.google.com/maps/search/?api=1&query=${q}">Get directions</a>`:''}<a class="bt w" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak, I want to visit your '+x.c+' '+x.ty.toLowerCase())}">WhatsApp</a></div></div>`};
+const shopGrid=()=>`<div class="shgrid">${showrooms.map(shopCard).join('')}</div>`;
+const gallery=[
+ {t:'Our new plant',d:'Delhi Road',img:'img/plant-outside.webp'},
+ {t:'Inside the new plant',d:'Large production shed',img:'img/plant-inside.webp'},
+ {t:'Our sales and support team',d:'Helping customers choose the right machine',img:'img/office.webp'}
+];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('tlp_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('tlp_'+k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('favs',[]),recent=store.get('recent',[]),query='',qcat='',statusF='all',sortF='live',depSel=cats[0].id,timer=null;
+const isrc=v=>String(v).includes('/')?v:`img/i3d-${v}.webp`;
+const catOf=id=>cats.find(c=>c.id===id)||cats[0];
+const tint=c=>`background:linear-gradient(160deg,color-mix(in srgb,${c} 16%,var(--card)),color-mix(in srgb,${c} 5%,var(--card)))`;
+const main=$('main');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const sortL=(l,s=sortF)=>[...l].sort((a,b)=>s==='az'?a.t.localeCompare(b.t):(a.type==='soon')-(b.type==='soon')||(b.pop||0)-(a.pop||0)||a.t.localeCompare(b.t));
+
+const card=a=>{const c=catOf(a.cat),f=favs.includes(a.id),s=a.type==='soon';return `<a class="pc${s?' soon':''}" href="#app-${a.id}">
+ <span class="im" style="${tint(c.c)}"><span class="badge">${s?'Coming soon':'Live'}</span><img class="i3" src="${isrc(a.il)}" alt="" loading="lazy"></span>
+ <button class="hrt" type="button" data-fav="${a.id}" aria-pressed="${f}" aria-label="Save"><svg><use href="#i-heart"/></svg></button>
+ <span class="bd"><span class="cat">${esc(kindOf(a.k).one)} · ${esc(c.n)}</span><h3>${esc(a.t)}</h3><span class="ds">${esc(a.d)}</span><span class="pr"><b>Free</b><span>No signup</span></span><span class="open">${s?'Coming soon':esc(kindOf(a.k).go)}</span></span></a>`};
+const kindRow=k=>{const l=sortL(apps.filter(a=>a.k===k.id)),live=l.filter(a=>a.type!=='soon').length;return `<div class="box"><div class="bh"><h2>${esc(k.n)} <small class="kc">${live} live · ${l.length-live} coming</small></h2><a href="#${k.id}">View all</a></div><div class="rowx">${l.map(card).join('')}</div></div>`};
+const kindTiles=()=>`<div class="ktiles">${kinds.map(k=>{const l=apps.filter(a=>a.k===k.id),live=l.filter(a=>a.type!=='soon').length;return `<a class="kt" href="#${k.id}" style="background:linear-gradient(135deg,${k.c1},${k.c2})"><span class="kx"><b>${esc(k.n)}</b><span>${esc(k.d)}</span><em>${live} live · ${l.length-live} coming soon</em><i>Explore ${esc(k.id==='learn'?'lessons':k.n.toLowerCase())} ›</i></span><img src="${k.img}" alt="" loading="lazy" class="${k.id==='games'?'shot':''}"></a>`}).join('')}</div>`;
+
+const slidesData=[
+ {k:'New · Tool School',h:'Learn to read a vernier, micrometer and more',p:'Free interactive lessons: move the tool, see the reading worked out, then test yourself.',go:'Start learning',href:'#learn',il:'find',bg:['#5b21b6','#1e1b4b']},
+ {k:'New · Free mobile game',h:'Yantra Tycoon: build your factory, win ₹1,000',p:'Run CNC machines, deliver orders and clear 10 levels. Clear the final level and TL Pathak Group pays you ₹1,000.',go:'Play now',href:'#app-yantra-tycoon',il:'game',bg:['#7a0f1a','#1a0a2e']},
+ {k:'Simulators',h:'Run a hydraulic concrete mixer',p:'Start the engine, load the hopper, mix M20 and pour. Real sounds, right on your phone.',go:'Start simulator',href:'#app-concrete-mixer-sim',il:'mixer',bg:['#0f6b5c','#06302b']},
+ {k:'Tool School',h:'Read a micrometer in 2 minutes',p:'Sleeve, half line and thimble: each step lights up, then test yourself.',go:'Start lesson',href:'#app-learn-micrometer',il:'img/learn-micrometer.webp',bg:['#4c1d95','#1e1b4b']},
+ {k:'Most used tool',h:'Press brake tonnage in 10 seconds',p:'Force, V-die and the right machine size for your sheet.',go:'Calculate now',href:'#app-press-brake',il:'brake',bg:['#0b4ea2','#062c5e']},
+ {k:'For turners and machinists',h:'Lathe RPM for every job',p:'Pick material and tool, get the right spindle speed.',go:'Open calculator',href:'#app-lathe-rpm',il:'lathe',bg:['#14324f','#0a1a2c']},
+];
+const skyline=(c1,c2,i)=>`<svg class="bg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sb${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="1200" height="360" fill="url(#sb${i})"/>
+ <g fill="#fff" opacity=".06"><path d="M560 360V220l60-40v40l60-40v40l60-40v40l60-40v180z"/><rect x="900" y="120" width="26" height="240"/><rect x="960" y="170" width="70" height="190"/><rect x="1060" y="90" width="20" height="270"/><path d="M1100 360V200l100-50v210z"/></g>
+ <g fill="#fff" opacity=".08">${Array.from({length:14},(_,k)=>`<circle cx="${80+k*80}" cy="${40+(k*53)%120}" r="${1.5+(k%3)}"/>`).join('')}</g><rect y="330" width="1200" height="30" fill="#000" opacity=".15"/></svg>`;
+const pbT=(m,t,l)=>1.42*m*t*t*(l/1000)/Math.max(8,Math.round(t*(t<=12?8:t<=20?10:12)))/9.81;
+const jobs=[{n:'Mild steel',m:0,u:450,t:3,l:2500},{n:'Mild steel',m:0,u:450,t:6,l:3200},{n:'Stainless 304',m:1,u:700,t:2,l:1250}];
+const proverbs=[
+ ["The fiber laser cuts clean only when the parameters are perfectly set. Focus your energy before striking.","Absolute focus ensures absolute precision!","CNC fiber laser"],
+ ["Pressure is just energy waiting for a container. Become the press brake that shapes the narrative.","Shape the pressure into power!","CNC press brake"],
+ ["Consistency rules the flow. Keep your daily actions balanced like a concrete pump cylinder.","Never compromise on balance!","Concrete pump cylinder"],
+ ["When life throws tons of junk at you, crush it into valuable components like a TL Pathak scrap baling press.","Turn clutter into compact wealth!","Scrap baling press"],
+ ["A heavy gantry shear doesn't fear massive beams; its strength lies in its unyielding column base.","Stand rigid against tough odds!","Gantry shear"],
+ ["Real power runs smooth. Leverage a clean mechanical advantage instead of fighting with brute speed.","Efficiency outperforms force!","Wood splitter"],
+ ["Keep your guard in place and your feeds measured; bypassing safety yields rough cuts and rapid wear.","Safety precedes success!","Precision lathe"],
+ ["A dull machinist blames the alloy; a master turner keeps razor-sharp tool bits and a clear mind.","Sharpen tools, clear minds!","Precision lathe"],
+ ["The deepest water is reached only by the drilling rig that holds its line without wobbling.","Dig deep without wavering!","Drilling rig"],
+ ["A sharp blade means nothing if the bandsaw wheels lack tension. Tighten your inner resolve.","Tension breeds clean execution!","Bandsaw"],
+ ["Multi-axis movement creates masterpieces only when accuracy is valued above fast feeds.","Accuracy beats rush every time!","Milling machine"],
+ ["A pillar drill stands vertical and true, unbothered by the vibrations around it.","Stay upright amid chaos!","Pillar drill"],
+ ["Life me jab parameters set hote hain, toh fiber laser ki tarah career me clean cut milta hai.","Focus solid toh success pakki!","CNC fiber laser"],
+ ["Pressure kitna bhi ho, agar alignment sahi hai toh press brake har plate ko smoothly mod deta hai.","Pressure ko use karo!","CNC press brake"],
+ ["Apne routine ko concrete pump cylinder ki tarah steady aur functional rakho.","Consistency hi flow banati hai!","Concrete pump cylinder"],
+ ["Faltu negative thoughts ko scrap baling press ki tarah crush karke nikal do aur strong bano.","Be compact, be powerful!","Scrap baling press"]
+];
+const wisdom=()=>`<div class="wis" id="wis" aria-live="polite"><span class="wk">⚙️ Machine wisdom</span><p class="wq" id="wq"></p><div class="wf"><b id="wt"></b><small id="wd"></small></div><div class="wb"><button type="button" class="wn" id="wnext" aria-label="Next proverb">Next ›</button><a href="#app-machine-wisdom-forge">More wisdom</a></div></div>`;
+let wisTimer=null;
+const startWisdom=()=>{const el=$('wis');if(!el)return;clearInterval(wisTimer);
+ const show=step=>{let i=store.get('wis',-1);i=(i+step+proverbs.length)%proverbs.length;store.set('wis',i);const q=proverbs[i];el.classList.add('fo');setTimeout(()=>{$('wq').textContent='“'+q[0]+'”';$('wt').textContent=q[1];$('wd').textContent='— '+q[2]+' · TL Pathak Group';el.classList.remove('fo')},180)};
+ const first=store.get('wis',-1)<0?Math.floor(Math.random()*proverbs.length):1;show(first);
+ $('wnext').onclick=()=>{show(1);clearInterval(wisTimer);wisTimer=setInterval(()=>show(1),15000)};
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)wisTimer=setInterval(()=>{if(document.body.contains(el))show(1);else clearInterval(wisTimer)},15000)};
+const ideas=[['🔥','Welding simulator'],['🖥️','CNC G-code trainer'],['⚡','Electrical wiring basics'],['🦺','Workshop safety quiz'],['💧','Hydraulics basics'],['⚖️','Sheet and pipe weight calculator'],['🚜','Forklift driving game'],['🗣️','Lessons in Hindi / Bengali'],['📐','Engineering drawing reading'],['🔩','Bolt and thread size finder']];
+const suggestBox=()=>`<div class="box sug" id="suggest"><div class="sgh"><span class="sgi">💡</span><div><h2>What should we build next?</h2><p>Tell us the lesson, tool, simulator or game you want. The most requested ones get made first.</p></div></div>
+ <div class="sgc" role="group" aria-label="Ideas">${ideas.map((x,i)=>`<button type="button" class="chip" data-idea="${i}" aria-pressed="false">${x[0]} ${esc(x[1])}</button>`).join('')}</div>
+ <form id="sgf" class="sgf"><textarea id="sgt" rows="2" maxlength="400" placeholder="Your own idea, e.g. a simulator for a shearing machine, a quiz for ITI fitters…" aria-label="Your idea"></textarea>
+ <div class="sgr"><input id="sgn" maxlength="60" placeholder="Your name (optional)" aria-label="Your name"><input id="sgw" maxlength="60" placeholder="You are a… student, operator, owner (optional)" aria-label="Who you are"></div>
+ <button class="bt sgb" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg>Send my idea on WhatsApp</button><small>Opens WhatsApp with your idea ready to send. No signup.</small></form></div>`;
+const featured=()=>`<a class="feat gm" href="#app-yantra-tycoon"><div class="pic gs"><img src="img/yantra-shot.webp" alt="Yantra Tycoon game screen with a TL Pathak factory" loading="lazy"></div><div><span class="k">🎮 Play free · Win ₹1,000</span><h2>Yantra Tycoon</h2><p>Build your own factory with TL Pathak machines. Deliver orders, fix breakdowns and clear 10 levels. Beat the final level and TL Pathak Group pays you ₹1,000.</p><span class="bt o">Play now ›</span></div></a>`;
+const hero=()=>`<section class="hero" aria-label="Featured tools"><div class="slides" id="slides">${slidesData.map((s,i)=>`<a class="slide${s.prods?' lt':''}" href="${s.href}">${s.prods?`<span class="prods">${s.prods.map((p,k)=>`<img src="${p}" alt="" class="p${k}" ${i?'loading="lazy"':''}>`).join('')}</span>`:s.img?`<img class="ph" src="${s.img}" alt="" ${i?'loading="lazy"':''}><span class="ov"></span>${s.ill?'<span class="illtag">Illustrative image</span>':''}`:skyline(s.bg[0],s.bg[1],i)}<span class="txt"><span class="k">${esc(s.k)}</span><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><span class="go">${esc(s.go)} ›</span></span>${s.il?`<span class="glow"></span><img class="art i3" src="${isrc(s.il)}" alt="">`:''}</a>`).join('')}</div>
+ <button class="harr l" type="button" data-sl="-1" aria-label="Previous">‹</button><button class="harr r" type="button" data-sl="1" aria-label="Next">›</button>
+ <div class="dots" id="dots">${slidesData.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><div class="fade"></div></section>`;
+
+const views={
+ home(){
+  const rec=recent.map(id=>apps.find(a=>a.id===id)).filter(Boolean),pop=sortL(apps.filter(a=>a.pop));
+  return hero()+`<div class="wrap over">
+  <h1 class="hh1">Free engineering lessons, calculators and machine simulators</h1>
+  ${kindTiles()}
+  ${wisdom()}
+  ${kinds.slice(0,2).map(kindRow).join('')}
+  ${featured()}
+  ${kinds.slice(2).map(kindRow).join('')}
+  ${rec.length?`<div class="box"><div class="bh"><h2>Pick up where you left off</h2></div><div class="rowx">${rec.slice(0,8).map(card).join('')}</div></div>`:''}
+  ${suggestBox()}
+  <div class="box"><div class="bh"><h2>Browse by department</h2><a href="#departments">All departments</a></div><div class="cats">${cats.map(c=>`<a href="#cat-${c.id}"><span class="cr" style="${tint(c.c)}"><img class="i3" src="${isrc(c.il)}" alt="" loading="lazy"></span><span>${esc(c.n)}</span></a>`).join('')}</div></div>
+  <div class="box presenter"><img class="lg" src="logo.png" alt="TL Pathak Group"><div><span class="pk">Presented by</span><h2>TL Pathak Group</h2><p>A Howrah machinery company with 60+ years in machine tools, sheet metal, construction and material handling machines. We built TLP Yantra Gurukul so anyone can learn, calculate and try machines for free.</p><div class="pst"><span><b>60+</b> years</span><span><b>60+</b> export countries</span><span><b>ISO</b> 9001:2008</span><span><b>${showrooms.length}</b> locations</span></div><div class="plinks"><a href="#showrooms">Showrooms and works ›</a><a href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak, please send your machine catalogue')}">Machine catalogue ›</a></div></div></div>
+</div>`;
+ },
+ list(title,base,cur){
+  let l=base.filter(a=>statusF==='all'||(statusF==='live'?a.type!=='soon':a.type==='soon'));l=sortL(l);
+  return `<div class="wrap lst"><aside class="filt"><h4>Type</h4>${kinds.map(k=>`<a href="#${k.id}" ${cur===k.id?'aria-current="page"':''}>${esc(k.n)}<span>${apps.filter(a=>a.k===k.id).length}</span></a>`).join('')}<hr><h4>Department</h4><a href="#all" ${cur==='all'?'aria-current="page"':''}>All tools<span>${apps.length}</span></a>${cats.map(c=>`<a href="#cat-${c.id}" ${cur==='cat-'+c.id?'aria-current="page"':''}>${esc(c.n)}<span>${apps.filter(a=>a.cat===c.id).length}</span></a>`).join('')}<hr><h4>Your list</h4><a href="#saved" ${cur==='saved'?'aria-current="page"':''}>Saved tools<span>${favs.length}</span></a></aside>
+  <div><div class="res"><div><h1>${esc(title)}</h1><span>${l.length} result${l.length===1?'':'s'}</span></div><div class="tools">${[['all','All'],['live','Live'],['soon','Coming soon']].map(s=>`<button class="chip" type="button" data-st="${s[0]}" aria-pressed="${statusF===s[0]}">${s[1]}</button>`).join('')}<select class="sel" id="sort" aria-label="Sort"><option value="live" ${sortF==='live'?'selected':''}>Sort: Popular</option><option value="az" ${sortF==='az'?'selected':''}>Sort: A to Z</option></select></div></div>
+  ${l.length?`<div class="gridp">${l.map(card).join('')}</div>`:`<div class="none">${cur==='saved'?'Tap the heart on any tool to save it here.':'No tool found. Tell us what you need on WhatsApp +91 96819 29247.'}</div>`}</div></div>`;
+ },
+ departments(){
+  const c=catOf(depSel),l=sortL(apps.filter(a=>a.cat===c.id));
+  return `<div class="wrap"><div class="dep"><nav>${cats.map(x=>`<button type="button" data-dep="${x.id}" aria-pressed="${x.id===c.id}"><img class="i3" src="${isrc(x.il)}" alt="" loading="lazy">${esc(x.n)}</button>`).join('')}</nav><div class="r"><div class="bh"><h2>${esc(c.n)}</h2><a href="#cat-${c.id}">View all</a></div><div class="gridp">${l.map(card).join('')}</div></div></div></div>`;
+ },
+ app(a){
+  const c=catOf(a.cat),f=favs.includes(a.id),s=a.type==='soon',more=sortL(apps.filter(x=>x.id!==a.id&&(x.cat===a.cat||x.pop)));
+  let body;
+  if(a.type==='calc')body=$('t-'+a.id).innerHTML;
+  else if(a.type==='html')body=`<iframe class="frame" id="appFrame" src="${esc(a.url)}" title="${esc(a.t)}"></iframe><p class="note">Sound and WhatsApp buttons work inside the app. <a href="${esc(a.url)}" target="_blank" rel="noopener">Open full screen ›</a></p>`;
+  else body=`<div class="soonp"><p>Our engineers are building this tool. Need help with it today? Our team will answer on WhatsApp.</p><a class="bt o" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak, I need help with: '+a.t)}">Ask an engineer now</a></div>`;
+  return `<div class="wrap"><div class="crumb"><a href="#home">Home</a> › <a href="#cat-${c.id}">${esc(c.n)}</a> › ${esc(a.t)}</div>
+  <div class="pdp"><div class="gal" style="${tint(c.c)}"><span class="badge" style="${s?'background:#5a6878':''}">${s?'Coming soon':'Live'}</span><img class="i3" src="${isrc(a.il)}" alt="" loading="lazy"></div>
+   <div class="pi"><h1>${esc(a.t)}</h1><a class="by" href="#cat-${c.id}">Visit the ${esc(c.n)} department</a><p>${esc(a.d)}</p>
+    <div class="price"><b>Free</b><span>₹0 · no signup, no limit</span></div>
+    <strong>About this tool</strong><ul>${(a.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="perks"><span>Works on phone</span><span>Made by machine experts</span><span>Instant result</span></div></div>
+   <div class="buy"><span class="st${s?' s':''}">${s?'Coming soon':'Ready to use'}</span><small style="display:flex;align-items:center;gap:8px"><img src="logo.png" alt="" style="height:30px">By TL Pathak Group · Howrah</small>
+    ${s?'':`<button class="bt y" type="button" id="useNow">Use tool now</button>`}
+    <a class="bt o" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak, I used your '+a.t+'. I have a question.')}">Need this machine? Ask us</a>
+    <button class="bt g" type="button" data-fav="${a.id}" aria-pressed="${f}">${f?'Saved ♥':'Save for later'}</button>
+    <button class="bt g" type="button" id="share">Copy link</button></div></div>
+  <section class="usebox" id="use"><h2>${s?'Launching soon':esc(a.t)}</h2>${body}</section>
+  <div class="box" style="margin-top:14px"><div class="bh"><h2>People also use</h2></div><div class="rowx">${more.map(card).join('')}</div></div></div>`;
+ }
+};
+
+const init={
+ 'press-brake'(){
+  const mats=[['Mild steel (MS)',450],['Stainless steel 304',700],['Galvanised (GI)',400],['Aluminium 5052',230],['High tensile steel',600],['Copper',250]];
+  const mat=$('pbMat'),T=$('pbT'),L=$('pbL'),V=$('pbV'),seg=$('pbAuto'),fig=$('pbFig');
+  mat.innerHTML=mats.map((m,i)=>`<option value="${i}">${esc(m[0])} · ${m[1]} N/mm²</option>`).join('');
+  const st=store.get('pb',{});if(st.m!=null){mat.value=st.m;T.value=st.t;L.value=st.l}
+  let auto=true,last={t:3,v:24};
+  const tons=[30,40,63,80,100,125,160,200,250,320,400,500,600,800],lens=[1250,1600,2500,3200,4000,5000,6000,8000];
+  const vFor=t=>Math.max(8,Math.round(t*(t<=12?8:t<=20?10:12)));
+  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const{t,v}=last,cx=W/2,sc=Math.min(W*0.5/Math.max(v*1.8,40),H*0.35/Math.max(v*0.6,12)),vw=v*sc,top=H*0.62,dp=Math.min(vw*0.6,H*0.26),th=Math.max(t*sc,2),sg=dp*0.55,pt=top-th*1.5+sg;
+   fig.innerHTML=`<path d="M${cx-vw*1.3} ${top}H${cx-vw/2}L${cx} ${top+dp}L${cx+vw/2} ${top}H${cx+vw*1.3}V${H-12}H${cx-vw*1.3}Z" fill="#cfe0f7"/>
+   <path d="M${cx-vw*1.5} ${top-th-sg*0.6}L${cx} ${top-th+sg}L${cx+vw*1.5} ${top-th-sg*0.6}" fill="none" stroke="#ffc21a" stroke-width="${th}" stroke-linejoin="round"/>
+   <path d="M${cx-vw*0.45} 12H${cx+vw*0.45}V${pt-vw*0.5}L${cx} ${pt}L${cx-vw*0.45} ${pt-vw*0.5}Z" fill="#fff"/>
+   ${W>380?`<text x="${cx+vw*0.6}" y="${top+dp*0.9}" fill="#fff" font-size="14">V ${v} mm</text><text x="${cx+vw*0.6}" y="${Math.max(30,pt-vw*0.3)}" fill="#fff" font-size="14">Punch</text><text x="${Math.max(8,cx-vw*1.5)}" y="${top-th-sg*0.6-12}" fill="#fff" font-size="14">${t} mm sheet</text>`:''}`};
+  const ro=new ResizeObserver(draw);ro.observe(fig);
+  const calc=()=>{const t=+T.value,m=mats[+mat.value]||mats[0],l=Math.max(100,+L.value||0);if(auto)V.value=vFor(t);const v=Math.max(4,+V.value||vFor(t));
+   const kN=1.42*m[1]*t*t*(l/1000)/v,tn=kN/9.81,need=tn*1.2,mt=tons.find(x=>x>=need),ml=lens.find(x=>x>=l+50),rec=mt&&ml?`${mt} T × ${ml} mm`:'Special heavy-duty machine';
+   $('pbTo').textContent=t+' mm';$('pbBig').innerHTML=`${tn<10?tn.toFixed(1):Math.round(tn)}<small>tonnes</small>`;
+   $('pbSub').textContent=`to bend ${t} mm ${m[0].split(' (')[0].toLowerCase()} over ${l} mm`;
+   $('pbFacts').innerHTML=[[(tn/(l/1000)).toFixed(1)+' t/m','per metre'],[Math.round(kN)+' kN','total force'],['≈'+(v*5/32).toFixed(1)+' mm','inside radius'],[Math.ceil(v*0.7)+' mm','min flange']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+   $('pbRec').textContent=rec;$('pbWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hi TL Pathak, I need a press brake (${rec}) to bend ${t} mm ${m[0]} over ${l} mm. Please share price.`)}`;
+   $('pbWork').textContent=`Your job: 1.42 × ${m[1]} × ${t}² × ${(l/1000).toFixed(2)} ÷ ${v} = ${Math.round(kN)} kN = ${tn.toFixed(1)} t. With 20% margin: ${need.toFixed(1)} t.`;
+   last={t,v};draw();store.set('pb',{m:mat.value,t:T.value,l:L.value})};
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=b.dataset.v==='1';seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+  V.addEventListener('input',()=>{auto=false;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));calc()});
+  [T,L,mat].forEach(el=>el.addEventListener('input',calc));calc();
+ },
+ 'lathe-rpm'(){
+  const lm=[['Mild steel',30,150],['Stainless steel',15,100],['Cast iron',20,100],['Aluminium',90,300],['Brass and bronze',60,200],['Alloy steel (EN24)',20,120]];
+  const mat=$('lMat'),D=$('lD'),Vc=$('lVc'),seg=$('lTool');let tool='carb';
+  mat.innerHTML=lm.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join('');
+  const setVc=()=>{const m=lm[+mat.value];Vc.value=tool==='hss'?m[1]:m[2]};
+  const calc=()=>{const d=+D.value,vc=Math.max(1,+Vc.value||1),rpm=1000*vc/(Math.PI*d),m=lm[+mat.value];
+   $('lDo').textContent=d+' mm';$('lBig').innerHTML=`${Math.round(rpm).toLocaleString('en-IN')}<small>RPM</small>`;
+   $('lSub').textContent=`for ${d} mm ${m[0].toLowerCase()} with a ${tool==='hss'?'HSS':'carbide'} tool`;
+   $('lFacts').innerHTML=[[vc+' m/min','cutting speed'],[Math.round(rpm*0.7).toLocaleString('en-IN'),'RPM for roughing'],[(d*2+50)+' mm','swing to look for']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+   $('lWork').textContent=`RPM = 1000 × ${vc} ÷ (3.1416 × ${d}) = ${Math.round(rpm)}`;
+   $('lRec').textContent=d<=200?'Light duty lathe, 1500 mm bed':d<=400?'Heavy duty lathe, 2500 mm bed':'Extra heavy all-geared lathe';
+   $('lWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hi TL Pathak, I turn ${d} mm ${m[0]} jobs. Please suggest a lathe and price.`)}`};
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setVc();calc()});
+  mat.addEventListener('input',()=>{setVc();calc()});[D,Vc].forEach(el=>el.addEventListener('input',calc));setVc();calc();
+ }
+};
+
+const startSlides=()=>{
+ const sl=$('slides');if(!sl)return;const n=slidesData.length;
+ const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+ const go=i=>sl.scrollTo({left:((i+n)%n)*sl.clientWidth});
+ sl.addEventListener('scroll',()=>{const i=idx();document.querySelectorAll('#dots button').forEach((d,k)=>d.setAttribute('aria-current',k===i))},{passive:true});
+ clearInterval(timer);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{if(!sl.matches(':hover'))go(idx()+1)},5000);
+ main.querySelector('.hero').addEventListener('click',e=>{const a=e.target.closest('[data-sl]'),d=e.target.closest('[data-dot]');if(a){e.preventDefault();go(idx()+ +a.dataset.sl)}if(d){e.preventDefault();go(+d.dataset.dot)}});
+};
+
+const navs=cur=>{
+ $('subnav').innerHTML=`<a href="#all" ${cur==='all'?'aria-current="page"':''}>☰ All</a>`+kinds.map(k=>`<a class="kn" href="#${k.id}" ${cur===k.id?'aria-current="page"':''}>${esc(k.n)}</a>`).join('')+`<span class="sep"></span>`+cats.filter(c=>c.id!=='fun').map(c=>`<a href="#cat-${c.id}" ${cur==='cat-'+c.id?'aria-current="page"':''}>${esc(c.n)}</a>`).join('')+`<a class="hot" href="#learn">Tool School</a><a href="#suggest">💡 Suggest an app</a><a href="#saved">Saved (${favs.length})</a>`;
+ const t=cur==='home'?'#home':cur==='learn'?'#learn':cur==='saved'?'#saved':'';
+ document.querySelectorAll('#tab a').forEach(a=>a.getAttribute('href')===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+};
+
+const openPlayer=a=>{let p=$('player');if(!p){p=document.createElement('div');p.id='player';document.body.appendChild(p)}
+ p.innerHTML=`<div class="pbar"><a class="pback" href="#home" aria-label="Back to TLP Yantra Gurukul">‹ <span>Home</span></a><img src="logo.png" alt="TL Pathak Group"><b>${esc(a.t)}</b><a class="pwa" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi TL Pathak, I used your '+a.t+' app and have a question.')}" aria-label="WhatsApp TL Pathak Group">WhatsApp</a></div><iframe src="${esc(a.url)}" title="${esc(a.t)}" allow="autoplay; fullscreen; microphone"></iframe>`;
+ p.style.display='flex';document.documentElement.classList.add('playing');document.title=a.t+' · TLP Yantra Gurukul'};
+const closePlayer=()=>{const p=$('player');if(p){p.style.display='none';p.innerHTML=''}document.documentElement.classList.remove('playing')};
+const fitFrame=()=>{const fr=$('appFrame');if(!fr)return;const fit=()=>{try{const d=fr.contentDocument;if(d&&d.body){fr.style.height=Math.max(560,d.documentElement.scrollHeight)+'px'}}catch(e){}};fr.addEventListener('load',()=>{fit();try{const ro2=new ResizeObserver(fit);ro2.observe(fr.contentDocument.body)}catch(e){}setTimeout(fit,600)})};
+const route=()=>{
+ clearInterval(timer);
+ const h=location.hash.slice(1)||'home';let cur=h;
+ closePlayer();if(query){const s=query.toLowerCase();const r=apps.filter(a=>(!qcat||a.cat===qcat)&&(a.t+' '+a.d+' '+catOf(a.cat).n+' '+(a.f||[]).join(' ')).toLowerCase().includes(s));main.innerHTML=views.list(`Results for “${query}”`,r,'');navs('');return}
+ if(h.startsWith('app-')){const a=apps.find(x=>x.id===h.slice(4));if(a&&a.type==='html'){openPlayer(a);recent=[a.id,...recent.filter(x=>x!==a.id)].slice(0,8);store.set('recent',recent);navs('cat-'+a.cat);return}closePlayer();if(a){main.innerHTML=views.app(a);document.title=a.t+' · TLP Yantra Gurukul';if(init[a.id])init[a.id]();if(a.type==='html')fitFrame();recent=[a.id,...recent.filter(x=>x!==a.id)].slice(0,8);store.set('recent',recent);cur='cat-'+a.cat}else{cur='home';main.innerHTML=views.home();startSlides()}}
+ else if(h.startsWith('cat-')){const c=catOf(h.slice(4));main.innerHTML=views.list(c.n+' tools',apps.filter(a=>a.cat===c.id),h);document.title=c.n+' · TLP Yantra Gurukul'}
+ else if(kinds.some(k=>k.id===h)){const k=kindOf(h);main.innerHTML=views.list(k.n,apps.filter(a=>a.k===k.id),h);document.title=k.n+' · TLP Yantra Gurukul'}
+ else if(h==='all'){main.innerHTML=views.list('Everything',apps,'all');document.title='All tools · TLP Yantra Gurukul'}
+ else if(h==='saved'){main.innerHTML=views.list('Saved tools',apps.filter(a=>favs.includes(a.id)),'saved');document.title='Saved · TLP Yantra Gurukul'}
+ else if(h==='showrooms'){main.innerHTML=`<div class="wrap"><div class="crumb"><a href="#home">Home</a> › Showrooms</div><div class="box"><div class="bh"><h1 style="font:700 24px Inter,sans-serif">TL Pathak Group showrooms and works</h1></div><p style="color:var(--mut);margin:0 0 14px">Visit any location to see machines running. Call or WhatsApp first so our team can be ready for you.</p>${shopGrid()}</div></div>`;document.title='Showrooms · TLP Yantra Gurukul'}
+ else if(h==='departments'){main.innerHTML=views.departments();document.title='Departments · TLP Yantra Gurukul'}
+ else{const sg=h==='suggest';cur='home';main.innerHTML=views.home();startSlides();startWisdom();if(sg)setTimeout(()=>{const el=$('suggest');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);document.title='TLP Yantra Gurukul · Free engineering lessons, calculators and machine simulators'}
+ navs(cur);
+};
+
+$('scat').innerHTML=`<option value="">All</option>`+cats.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('');
+$('fdeps').innerHTML=cats.map(c=>`<a href="#cat-${c.id}">${esc(c.n)}</a>`).join('');
+$('sform').addEventListener('submit',e=>{e.preventDefault();query=$('q').value.trim();qcat=$('scat').value;route();scrollTo(0,0)});
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{query=$('q').value.trim();qcat=$('scat').value;route()},200)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-idea]');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')}});
+document.addEventListener('submit',e=>{if(e.target.id!=='sgf')return;e.preventDefault();
+ const picked=[...document.querySelectorAll('[data-idea][aria-pressed=true]')].map(b=>ideas[+b.dataset.idea][1]),own=$('sgt').value.trim(),nm=$('sgn').value.trim(),who=$('sgw').value.trim();
+ if(!picked.length&&!own){toast('Tap an idea or type your own');$('sgt').focus();return}
+ const msg=['Hi TL Pathak Group, app idea for TLP Yantra Gurukul:',picked.length?'• '+picked.join('\n• '):'',own?'My idea: '+own:'',nm?'Name: '+nm:'',who?'I am: '+who:''].filter(Boolean).join('\n');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');toast('Thank you! Send it in WhatsApp 🙏')});
+main.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');
+ if(f){e.preventDefault();e.stopPropagation();const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);const on=favs.includes(id);toast(on?'Saved to your list':'Removed from your list');
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);if(b.classList.contains('bt'))b.textContent=on?'Saved ♥':'Save for later'});navs(location.hash.slice(1)||'home');return}
+ const st=e.target.closest('[data-st]');if(st){statusF=st.dataset.st;route();return}
+ const jb=e.target.closest('[data-job]');if(jb){const j=jobs[+jb.dataset.job];store.set('pb',{m:String(j.m),t:String(j.t),l:String(j.l)});location.hash='app-press-brake';return}
+ const dp=e.target.closest('[data-dep]');if(dp){depSel=dp.dataset.dep;route();return}
+ if(e.target.id==='useNow')$('use').scrollIntoView({behavior:'smooth'});
+ if(e.target.id==='share')navigator.clipboard?.writeText(location.href).then(()=>toast('Link copied'),()=>toast('Copy the link from the address bar'));
+});
+main.addEventListener('change',e=>{if(e.target.id==='sort'){sortF=e.target.value;route()}});
+$('totop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+addEventListener('hashchange',()=>{query='';$('q').value='';statusF='all';route();scrollTo(0,0)});
+$('yr').textContent=new Date().getFullYear();
+route();
+}
+</script>
+</body>
+</html>

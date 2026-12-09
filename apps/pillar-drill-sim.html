@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Industrial Drill Simulator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #121212;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #34495e 0%, #1a1a1a 100%);
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header */
+        #top-panel {
+            background: linear-gradient(to bottom, #111, #222);
+            border-bottom: 3px solid #f39c12;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+        }
+
+        .brand {
+            font-weight: 900;
+            color: #f39c12;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 2px solid #f39c12;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .hud-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: right;
+        }
+        
+        .stat-label { color: #7f8c8d; font-size: 10px; font-weight: bold; }
+        .stat-val { color: #fff; font-family: monospace; font-size: 20px; font-weight: bold; }
+
+        /* Right Panel - Gauges */
+        #gauges-panel {
+            position: absolute;
+            top: 100px; right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .gauge-wrap { text-align: center; width: 30px; }
+        .gauge-track {
+            width: 10px; height: 120px;
+            background: #222;
+            border: 1px solid #555;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin: 5px auto;
+        }
+        .gauge-fill {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
+            transition: height 0.1s;
+        }
+        #fill-heat { background: linear-gradient(to top, #f39c12, #c0392b); }
+        #fill-depth { background: linear-gradient(to top, #3498db, #2ecc71); }
+        .target-mark {
+            position: absolute; bottom: 80%; width: 100%; height: 2px; background: #fff;
+            box-shadow: 0 0 4px #fff; z-index: 5;
+        }
+
+        /* Controls */
+        #controls-panel {
+            padding: 20px;
+            background: linear-gradient(to top, #111, transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: auto;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 180px; height: 60px;
+            background: #222;
+            border: 2px solid #444;
+            border-radius: 30px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.8);
+        }
+        
+        #slider-knob {
+            width: 50px; height: 50px;
+            background: radial-gradient(circle at 30% 30%, #bdc3c7, #7f8c8d);
+            border-radius: 50%;
+            position: absolute; left: 50%; transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            cursor: grab;
+            border: 2px solid #95a5a6;
+            pointer-events: none;
+            transition: left 0.08s ease-out;
+        }
+        
+        .slider-arrows {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 14px;
+            box-sizing: border-box;
+            color: #7f8c8d;
+            font-weight: bold;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        #status-banner {
+            position: absolute;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: #f1c40f;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #555;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .btn-group { display: flex; gap: 15px; align-items: center; }
+
+        #btn-coolant {
+            width: 60px; height: 60px;
+            background: #1a252f;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            color: #3498db;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 10px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        #btn-coolant.active { background: #3498db; color: white; box-shadow: 0 0 15px #3498db; }
+
+        #btn-drill {
+            width: 90px; height: 90px;
+            background: radial-gradient(circle at 30% 30%, #e74c3c, #c0392b);
+            border: 4px solid #922b21;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: #5c1812; font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #641e16;
+            transition: transform 0.1s;
+        }
+        #btn-drill:active, #btn-drill.active {
+            transform: translateY(8px);
+            box-shadow: none;
+        }
+
+        /* Overlays */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 100; pointer-events: auto;
+            transition: opacity 0.3s;
+            opacity: 0; visibility: hidden;
+        }
+        .overlay.show { opacity: 1; visibility: visible; }
+        
+        .overlay h1 { color: #f39c12; margin: 0 0 10px 0; font-size: 32px; text-align: center; text-transform: uppercase; }
+        .overlay p { color: #aaa; text-align: center; max-width: 320px; margin-bottom: 30px; font-size: 18px; }
+        
+        .btn-main {
+            background: #27ae60; color: white; border: none; padding: 15px 40px;
+            font-size: 18px; font-weight: bold; border-radius: 4px; cursor: pointer;
+            box-shadow: 0 4px 0 #1e8449;
+        }
+        .btn-main:active { transform: translateY(4px); box-shadow: none; }
+
+        /* Success Modal Specifics */
+        .trivia-box {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #7f8c8d;
+            max-width: 80%;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .trivia-title {
+            color: #f1c40f;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .trivia-text {
+            color: #ecf0f1;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        .appreciation-text {
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 600px) {
+            #gauges-panel { transform: scale(0.8); right: -10px; top: 70px; }
+            .slider-container { width: 140px; }
+            #btn-drill { width: 70px; height: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="ui-layer">
+    <div id="top-panel">
+        <div class="brand">TL PATHAK GROUP</div>
+        <div class="hud-stats">
+            <div class="stat-box">
+                <div class="stat-label">SCORE</div>
+                <div class="stat-val" id="ui-score">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">LEFT</div>
+                <div class="stat-val" id="ui-batch">10</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-banner">ALIGN RED X UNDER DRILL BIT</div>
+
+    <div id="gauges-panel">
+        <div class="gauge-wrap">
+            <div class="stat-label">HEAT</div>
+            <div class="gauge-track"><div id="fill-heat" class="gauge-fill"></div></div>
+        </div>
+        <div class="gauge-wrap">
+            <div class="stat-label">DEPTH</div>
+            <div class="gauge-track">
+                <div class="target-mark"></div>
+                <div id="fill-depth" class="gauge-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="controls-panel">
+        <div class="slider-container" id="slider-area">
+            <div class="slider-arrows"><span>◀</span><span>▶</span></div>
+            <div id="slider-knob"></div>
+        </div>
+        <div class="btn-group">
+            <div id="btn-coolant" onclick="toggleCoolant()">
+                <div>FLUID</div>
+                <div style="font-size:20px">💧</div>
+            </div>
+            <div id="btn-drill">DRILL</div>
+        </div>
+    </div>
+</div>
+
+<div id="start-screen" class="overlay show">
+    <h1>Drill Simulator</h1>
+    <p>Slide the vice to align the workpiece.<br>Drill the red mark.<br>Use coolant.</p>
+    <button class="btn-main" onclick="initGame()">POWER ON</button>
+</div>
+
+<div id="success-screen" class="overlay">
+    <h1>JOB COMPLETE</h1>
+    <div class="appreciation-text" id="success-appreciation">Excellent Alignment!</div>
+    
+    <div class="trivia-box">
+        <div class="trivia-title">Drill Trivia</div>
+        <div class="trivia-text" id="success-trivia">The first electric drill was invented in 1889.</div>
+    </div>
+    
+    <button class="btn-main" onclick="nextPiece()">NEXT PIECE</button>
+</div>
+
+<div id="end-screen" class="overlay">
+    <h1 id="end-title">BATCH DONE</h1>
+    <p id="end-msg">Final Score: 0</p>
+    <button class="btn-main" onclick="resetGame()">NEXT BATCH</button>
+</div>
+
+<script>
+    // --- CONFIG & STATE ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    const CONFIG = {
+        virtualHeight: 900, // Canvas logic height
+        drillMaxTravel: 100, // Max travel so bit goes cleanly through 30px workpiece
+        drillSpeed: 3.5,
+        heatRate: 0.75,
+        coolRatePassive: 0.45,
+        coolRateActive: 3.0,
+        maxHeat: 100,
+        targetDepth: 100, // Relative to piece surface
+        alignSpeed: 6
+    };
+
+    let state = {
+        running: false,
+        loopStarted: false,
+        width: 0, height: 0, scale: 1,
+        score: 0, piecesLeft: 10,
+        
+        // Machine state
+        drillY: 0, // Extension
+        drillRPM: 0,
+        heat: 0,
+        
+        // Inputs
+        inputAlign: 0, // -1, 0, 1
+        inputDrill: false,
+        inputCoolant: false,
+        
+        // Piece
+        piece: null, // { x: offset from center, targetX, depth, ... }
+        
+        // Particles
+        particles: [],
+        
+        // Audio Context
+        audioCtx: null
+    };
+
+    const MATERIALS = [
+        { name: 'Mild Steel', color: '#546e7a', hard: 1.2, chip: '#95a5a6' },
+        { name: 'Stainless', color: '#99a3a4', hard: 1.8, chip: '#d5d8dc' },
+        { name: 'Brass', color: '#d4ac0d', hard: 0.9, chip: '#f1c40f' }
+    ];
+
+    const TRIVIA = [
+        "The first electric drill was invented in 1889 by Arthur James Arnot.",
+        "Twist drills were invented by Steven A. Morse in 1861.",
+        "Drill bits are often coated with Titanium Nitride (TiN) for durability.",
+        "A 'chuck' is the clamp that holds the drill bit in place.",
+        "Cutting fluid helps remove chips and reduces heat friction.",
+        "The angle of a standard drill bit point is usually 118 degrees.",
+        "Pillar drills are also commonly known as Drill Presses.",
+        "High Speed Steel (HSS) bits can withstand higher temperatures than carbon steel.",
+        "Peck drilling is a technique used to clear chips from deep holes.",
+        "The spiral grooves on a drill bit are called 'flutes'."
+    ];
+
+    const APPRECIATION = [
+        "Masterful Precision!",
+        "Excellent Alignment!",
+        "Smooth Operation!",
+        "Perfect Cut!",
+        "Great Technique!",
+        "Spot On!",
+        "Machining Expert!"
+    ];
+
+    // --- AUDIO ---
+    const AudioSys = {
+        ctx: null,
+        oscMotor: null, gainMotor: null,
+        oscDrill: null, gainDrill: null,
+        
+        init() {
+            try {
+                if (this.ctx) return;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                this.ctx = new AC();
+                
+                // Motor Hum
+                this.oscMotor = this.ctx.createOscillator();
+                this.oscMotor.type = 'sawtooth';
+                this.oscMotor.frequency.value = 50;
+                this.gainMotor = this.ctx.createGain();
+                this.gainMotor.gain.value = 0;
+                
+                const f1 = this.ctx.createBiquadFilter();
+                f1.type = 'lowpass'; f1.frequency.value = 300;
+                
+                this.oscMotor.connect(f1);
+                f1.connect(this.gainMotor);
+                this.gainMotor.connect(this.ctx.destination);
+                this.oscMotor.start();
+
+                // Drill Noise
+                this.oscDrill = this.ctx.createOscillator();
+                this.oscDrill.type = 'square';
+                this.oscDrill.frequency.value = 600;
+                this.gainDrill = this.ctx.createGain();
+                this.gainDrill.gain.value = 0;
+                
+                const f2 = this.ctx.createBiquadFilter();
+                f2.type = 'bandpass'; f2.frequency.value = 1000;
+                
+                this.oscDrill.connect(f2);
+                f2.connect(this.gainDrill);
+                this.gainDrill.connect(this.ctx.destination);
+                this.oscDrill.start();
+            } catch (e) {
+                // Gracefully disable audio if blocked by browser policy
+                this.ctx = null;
+            }
+        },
+        
+        setMotor(active) {
+            try {
+                if (!this.ctx || !this.gainMotor) return;
+                const vol = active ? 0.18 : 0.04;
+                this.gainMotor.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.1);
+            } catch (e) {}
+        },
+        
+        setCutting(active) {
+            try {
+                if (!this.ctx || !this.gainDrill) return;
+                const vol = active ? 0.25 : 0;
+                this.gainDrill.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.05);
+                if (active) this.oscDrill.frequency.setValueAtTime(600 + Math.random() * 200, this.ctx.currentTime);
+            } catch (e) {}
+        },
+
+        playCrash() {
+            try {
+                if (!this.ctx) return;
+                const o = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                o.frequency.value = 100;
+                o.frequency.exponentialRampToValueAtTime(10, this.ctx.currentTime + 0.5);
+                g.gain.value = 0.5;
+                g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.5);
+                o.connect(g); g.connect(this.ctx.destination);
+                o.start(); o.stop(this.ctx.currentTime + 0.5);
+            } catch (e) {}
+        }
+    };
+
+    // --- INIT & LOOP ---
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        state.width = canvas.width;
+        state.height = canvas.height;
+        state.scale = Math.min(state.height / CONFIG.virtualHeight, state.width / 520);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function initGame() {
+        AudioSys.init();
+        try {
+            if (AudioSys.ctx && AudioSys.ctx.state === 'suspended') AudioSys.ctx.resume();
+        } catch (e) {}
+        document.getElementById('start-screen').classList.remove('show');
+        resetGame();
+    }
+
+    function resetGame() {
+        document.getElementById('end-screen').classList.remove('show');
+        document.getElementById('success-screen').classList.remove('show');
+        state.score = 0;
+        state.piecesLeft = 10;
+        state.particles = [];
+        state.inputDrill = false;
+        state.inputAlign = 0;
+        document.getElementById('btn-drill').classList.remove('active');
+        state.running = true;
+        spawnPiece();
+        if (!state.loopStarted) {
+            state.loopStarted = true;
+            requestAnimationFrame(loop);
+        }
+    }
+
+    function spawnPiece() {
+        const mat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)];
+        state.piece = {
+            mat: mat,
+            x: (Math.random() * 240) - 120, // Start misaligned
+            targetX: (Math.random() * 60) - 30, // Target offset on piece
+            depth: 0,
+            completed: false,
+            slideIn: -500 // Slide-in animation
+        };
+        state.drillY = 0;
+        state.heat = 0;
+        updateUI();
+    }
+
+    // --- INPUTS ---
+    // Slider
+    const slider = document.getElementById('slider-area');
+    const knob = document.getElementById('slider-knob');
+    let isSliding = false;
+    
+    function handleSlide(cx) {
+        const rect = slider.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        if (cx < center - 15) { state.inputAlign = -1; knob.style.left = '20%'; }
+        else if (cx > center + 15) { state.inputAlign = 1; knob.style.left = '80%'; }
+        else { state.inputAlign = 0; knob.style.left = '50%'; }
+    }
+    function endSlide() { isSliding = false; state.inputAlign = 0; knob.style.left = '50%'; }
+
+    slider.addEventListener('mousedown', e => { e.preventDefault(); isSliding = true; handleSlide(e.clientX); });
+    window.addEventListener('mousemove', e => { if (isSliding) handleSlide(e.clientX); });
+    window.addEventListener('mouseup', () => { if (isSliding) endSlide(); });
+    slider.addEventListener('touchstart', e => { e.preventDefault(); isSliding = true; handleSlide(e.touches[0].clientX); }, { passive: false });
+    slider.addEventListener('touchmove', e => { e.preventDefault(); if (isSliding) handleSlide(e.touches[0].clientX); }, { passive: false });
+    window.addEventListener('touchend', () => { if (isSliding) endSlide(); });
+
+    // Buttons
+    const btnDrill = document.getElementById('btn-drill');
+    const setDrill = (on) => { 
+        if (!state.running && on) return;
+        state.inputDrill = on; 
+        btnDrill.classList.toggle('active', on); 
+        AudioSys.setMotor(on); 
+    };
+    btnDrill.addEventListener('mousedown', (e) => { e.preventDefault(); setDrill(true); });
+    window.addEventListener('mouseup', () => { if (state.inputDrill) setDrill(false); });
+    btnDrill.addEventListener('mouseleave', () => { if (state.inputDrill) setDrill(false); });
+    btnDrill.addEventListener('touchstart', (e) => { e.preventDefault(); setDrill(true); }, { passive: false });
+    btnDrill.addEventListener('touchend', (e) => { e.preventDefault(); setDrill(false); }, { passive: false });
+    btnDrill.addEventListener('touchcancel', () => setDrill(false));
+
+    window.toggleCoolant = () => {
+        state.inputCoolant = !state.inputCoolant;
+        document.getElementById('btn-coolant').classList.toggle('active', state.inputCoolant);
+    };
+
+    // Keyboard
+    window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { state.inputAlign = -1; knob.style.left = '20%'; }
+        if (e.key === 'ArrowRight') { state.inputAlign = 1; knob.style.left = '80%'; }
+        if (e.code === 'Space') { e.preventDefault(); setDrill(true); }
+        if (e.key === 'c' || e.key === 'C') toggleCoolant();
+    });
+    window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') endSlide();
+        if (e.code === 'Space') setDrill(false);
+    });
+
+    // --- LOGIC ---
+    function update() {
+        if (!state.running || !state.piece) return;
+
+        // 1. Piece Animation & Movement
+        if (state.piece.slideIn < 0) {
+            state.piece.slideIn += (0 - state.piece.slideIn) * 0.18;
+            if (state.piece.slideIn > -2) state.piece.slideIn = 0;
+        }
+        
+        // Move Vice (Only if drill is retracted above workpiece)
+        if (state.drillY < 20 && state.piece.slideIn === 0) {
+            state.piece.x += state.inputAlign * CONFIG.alignSpeed;
+            // Clamp movement to table width
+            state.piece.x = Math.max(-180, Math.min(180, state.piece.x));
+        }
+
+        // 2. Drill Physics
+        if (state.inputDrill) state.drillRPM = Math.min(2000, state.drillRPM + 80);
+        else state.drillRPM = Math.max(0, state.drillRPM - 40);
+
+        // 3. Collision & Drilling
+        // Visual geometry:
+        // Workpiece top surface Y = 535 (tableY 600 - 20 - 45)
+        // Drill tip Y = 480 + drillY
+        // Exact visual contact occurs at drillY = 55
+        const CONTACT_EXT = 55;
+        let cutting = false;
+        let crash = false;
+        
+        // Workpiece spans [pX - 60, pX + 60]; Vice jaws span [pX - 100, pX - 60] & [pX + 60, pX + 100]
+        if (state.drillY >= CONTACT_EXT && state.piece.slideIn === 0) {
+            const pX = state.piece.x;
+            if (0 > pX - 58 && 0 < pX + 58) {
+                cutting = true;
+            } else if ((0 >= pX - 100 && 0 <= pX - 58) || (0 >= pX + 58 && 0 <= pX + 100)) {
+                crash = true;
+            }
+        }
+
+        const banner = document.getElementById('status-banner');
+        if (state.inputDrill) {
+            if (crash) {
+                AudioSys.playCrash();
+                gameOver("CRASH: Drill hit the Vice Jaws!");
+                return;
+            }
+            
+            // Feed Rate
+            let resistance = cutting ? state.piece.mat.hard : 0;
+            if (state.piece.completed) resistance = 0.1;
+            
+            const step = CONFIG.drillSpeed / (1 + resistance);
+            state.drillY += step;
+            
+            if (cutting && !state.piece.completed) {
+                // Heat
+                let heatGen = CONFIG.heatRate * resistance;
+                if (state.inputCoolant) heatGen *= 0.15;
+                state.heat += heatGen;
+                
+                // Depth progress
+                state.piece.depth += step * 1.4;
+                AudioSys.setCutting(true);
+                
+                // Spawn Chips right at workpiece surface
+                if (Math.random() > 0.15) {
+                    spawnChip(state.piece.mat.chip);
+                }
+                
+                banner.innerText = state.heat > 65 ? "WARNING: HIGH HEAT! USE FLUID!" : `DRILLING ${state.piece.mat.name.toUpperCase()}...`;
+                banner.style.color = state.heat > 65 ? "#e74c3c" : "#2ecc71";
+
+                if (state.piece.depth >= CONFIG.targetDepth) {
+                    completePiece();
+                    return;
+                }
+            } else {
+                AudioSys.setCutting(false);
+                banner.innerText = state.drillY >= CONTACT_EXT ? "MISSED WORKPIECE! RETRACT & ALIGN" : "LOWERING SPINDLE...";
+                banner.style.color = "#f39c12";
+            }
+        } else {
+            // Retract
+            state.drillY = Math.max(0, state.drillY - CONFIG.drillSpeed * 2);
+            AudioSys.setCutting(false);
+            const err = Math.abs(state.piece.x + state.piece.targetX);
+            if (err < 6) {
+                banner.innerText = "ALIGNED! HOLD DRILL BUTTON";
+                banner.style.color = "#2ecc71";
+            } else {
+                banner.innerText = "SLIDE VICE TO ALIGN RED X";
+                banner.style.color = "#f1c40f";
+            }
+        }
+        
+        state.drillY = Math.min(state.drillY, CONFIG.drillMaxTravel);
+
+        // Cooling
+        let cool = state.inputCoolant ? CONFIG.coolRateActive : CONFIG.coolRatePassive;
+        state.heat = Math.max(0, state.heat - cool);
+        
+        if (state.heat >= CONFIG.maxHeat) {
+            AudioSys.playCrash();
+            gameOver("DRILL MELTED: Use Coolant!");
+            return;
+        }
+
+        // Fluids
+        if (state.inputCoolant) spawnFluid();
+
+        // Particles
+        updateParticles();
+        
+        updateUI();
+    }
+
+    function spawnChip(color) {
+        // Spawn right where drill bit enters the workpiece surface (y = 535)
+        state.particles.push({
+            type: 'chip',
+            x: (Math.random() - 0.5) * 8,
+            y: 535,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -(Math.random() * 9 + 4),
+            life: 1.0,
+            color: color,
+            rot: Math.random() * 6,
+            vRot: (Math.random() - 0.5) * 0.6
+        });
+    }
+
+    function spawnFluid() {
+        // Nozzle is at (-40, 450) aiming at bit contact (0, 535)
+        state.particles.push({
+            type: 'fluid',
+            x: -40, y: 450,
+            vx: 2.2 + Math.random() * 0.8,
+            vy: 4.5,
+            life: 0.65,
+            color: 'rgba(52, 152, 219, 0.65)',
+            size: Math.random() * 3 + 1.5
+        });
+        
+        // Splash at surface if drilling
+        if (state.inputDrill && state.drillY >= 50) {
+             state.particles.push({
+                type: 'fluid',
+                x: 0, y: 535,
+                vx: (Math.random() - 0.5) * 8,
+                vy: -Math.random() * 5,
+                life: 0.4,
+                color: 'rgba(200, 240, 255, 0.75)',
+                size: 2
+            });
+        }
+    }
+
+    function updateParticles() {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+            let p = state.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.02;
+            if (p.type === 'chip') {
+                p.vy += 0.8; // Gravity
+                p.rot += p.vRot;
+            }
+            if (p.type === 'fluid') {
+                p.vy += 0.2;
+            }
+            if (p.life <= 0) state.particles.splice(i, 1);
+        }
+    }
+
+    function completePiece() {
+        state.piece.completed = true;
+        // Calc Score
+        const err = Math.abs(state.piece.x + state.piece.targetX);
+        let pts = 0;
+        if (err < 2) pts = 100;
+        else if (err < 10) pts = 50;
+        else pts = 10;
+        state.score += pts;
+        
+        // Pause and Show Success Screen
+        state.running = false; // Stop loop temporarily? Or just pause logic.
+        // We need loop for particles maybe? Let's just stop updates but allow draw.
+        // Actually simple: just show overlay.
+        
+        AudioSys.setCutting(false);
+        AudioSys.setMotor(false);
+        state.inputDrill = false; // Reset button
+        document.getElementById('btn-drill').classList.remove('active');
+
+        // Pick Random Text
+        const app = APPRECIATION[Math.floor(Math.random() * APPRECIATION.length)];
+        const triv = TRIVIA[Math.floor(Math.random() * TRIVIA.length)];
+        
+        document.getElementById('success-appreciation').innerText = app;
+        document.getElementById('success-trivia').innerText = triv;
+        document.getElementById('success-screen').classList.add('show');
+    }
+
+    window.nextPiece = function() {
+        document.getElementById('success-screen').classList.remove('show');
+        
+        if (state.piecesLeft > 1) {
+            state.piecesLeft--;
+            state.running = true; // Resume
+            spawnPiece();
+        } else {
+            gameOver("BATCH COMPLETE");
+        }
+    }
+
+    function gameOver(msg) {
+        state.running = false;
+        AudioSys.setMotor(false);
+        AudioSys.setCutting(false);
+        document.getElementById('end-title').innerText = state.piecesLeft > 1 ? "FAILURE" : "SUCCESS";
+        document.getElementById('end-msg').innerText = msg + `\nFinal Score: ${state.score}`;
+        document.getElementById('end-screen').classList.add('show');
+    }
+
+    function updateUI() {
+        document.getElementById('ui-score').innerText = state.score;
+        document.getElementById('ui-batch').innerText = state.piecesLeft;
+        document.getElementById('fill-heat').style.height = Math.min(100, (state.heat / CONFIG.maxHeat) * 100) + "%";
+        const depthPct = state.piece ? Math.min(100, (state.piece.depth / CONFIG.targetDepth) * 80) : 0;
+        document.getElementById('fill-depth').style.height = depthPct + "%";
+    }
+
+    // --- DRAWING ---
+    function draw() {
+        // Reset & Clear
+        ctx.setTransform(1,0,0,1,0,0);
+        ctx.clearRect(0,0,state.width, state.height);
+        
+        // Camera Setup (Centered X, Scaled)
+        ctx.translate(state.width/2, 50);
+        ctx.scale(state.scale, state.scale);
+
+        // --- MACHINE DRAWING (Front View High-Res) ---
+
+        // 1. COLUMN (Backbone)
+        const colGrad = ctx.createLinearGradient(-40, 0, 40, 0);
+        colGrad.addColorStop(0, '#34495e');
+        colGrad.addColorStop(0.3, '#95a5a6'); // Highlight
+        colGrad.addColorStop(0.8, '#2c3e50');
+        ctx.fillStyle = colGrad;
+        ctx.fillRect(-40, 100, 80, 700);
+
+        // 2. TABLE (Y=600)
+        const tableY = 600;
+        ctx.fillStyle = '#2c3e50'; ctx.fillRect(-50, tableY, 100, 60); // Clamp collar
+        ctx.fillStyle = '#7f8c8d'; ctx.fillRect(-150, tableY - 20, 300, 20); // Top plate
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-150, tableY, 300, 5); // Shadow
+
+        // 3. BASE (Bottom)
+        const baseY = 800;
+        ctx.fillStyle = '#1a1a1a';
+        ctx.beginPath();
+        ctx.moveTo(-120, baseY); ctx.lineTo(120, baseY);
+        ctx.lineTo(140, baseY+50); ctx.lineTo(-140, baseY+50);
+        ctx.fill();
+
+        // 4. VICE & WORKPIECE
+        if (state.piece) {
+            const px = state.piece.x + state.piece.slideIn;
+            const viceY = tableY - 20; 
+            
+            // Vice Base
+            ctx.fillStyle = '#2c3e50'; ctx.fillRect(px - 100, viceY - 15, 200, 15);
+            // Jaws
+            ctx.fillStyle = '#555';
+            ctx.fillRect(px - 100, viceY - 55, 40, 40); // Left Jaw
+            ctx.fillRect(px + 60, viceY - 55, 40, 40);  // Right Jaw
+            
+            // Workpiece
+            ctx.fillStyle = state.piece.mat.color;
+            ctx.fillRect(px - 60, viceY - 45, 120, 30);
+            
+            // Target Mark
+            const tx = px + state.piece.targetX;
+            const py = viceY - 45;
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(tx-5, py); ctx.lineTo(tx+5, py+30);
+            ctx.moveTo(tx+5, py); ctx.lineTo(tx-5, py+30);
+            ctx.stroke();
+            
+            // Hole
+            if (state.piece.completed) {
+                ctx.fillStyle = '#111'; ctx.fillRect(tx-6, py, 12, 30);
+            }
+            
+            // Screw Handle
+            ctx.fillStyle = '#95a5a6'; ctx.fillRect(px + 100, viceY - 40, 60, 10); 
+            ctx.fillStyle = '#c0392b'; ctx.fillRect(px + 160, viceY - 50, 5, 30); 
+        }
+
+        // 5. HEAD (Top Y=100)
+        const headY = 100;
+        ctx.fillStyle = '#2c3e50';
+        ctx.beginPath();
+        ctx.moveTo(-60, headY); ctx.lineTo(60, headY);
+        ctx.lineTo(70, headY + 200); ctx.lineTo(-70, headY + 200);
+        ctx.fill();
+        ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2; ctx.strokeRect(-60, headY, 120, 200);
+        
+        // Branding
+        ctx.fillStyle = '#f39c12';
+        ctx.font = '900 16px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText("TL PATHAK", 0, headY + 50);
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText("GROUP", 0, headY + 65);
+
+        // 6. MOTOR
+        ctx.fillStyle = '#111'; ctx.fillRect(-50, headY - 80, 100, 80);
+        ctx.fillStyle = '#333';
+        for(let i=0; i<80; i+=10) ctx.fillRect(-50, headY - 80 + i, 100, 2);
+
+        // 7. QUILL ASSEMBLY
+        const quillY = headY + 200; 
+        const extension = state.drillY;
+        
+        const qGrad = ctx.createLinearGradient(-20, 0, 20, 0);
+        qGrad.addColorStop(0, '#7f8c8d'); qGrad.addColorStop(0.5, '#fff'); qGrad.addColorStop(1, '#7f8c8d');
+        ctx.fillStyle = qGrad;
+        ctx.fillRect(-20, quillY, 40, 50 + extension);
+        
+        const chuckY = quillY + 50 + extension;
+        ctx.fillStyle = '#111';
+        ctx.beginPath(); ctx.moveTo(-25, chuckY); ctx.lineTo(25, chuckY);
+        ctx.lineTo(15, chuckY+40); ctx.lineTo(-15, chuckY+40); ctx.fill();
+        
+        const bitY = chuckY + 40;
+        ctx.fillStyle = '#bdc3c7';
+        const w = state.drillRPM > 0 ? Math.sin(Date.now()) : 0;
+        ctx.fillRect(-6 + w, bitY, 12, 90);
+        
+        if (state.drillRPM > 0) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 2; ctx.beginPath();
+            const off = (Date.now() / 5) % 20;
+            for(let i=0; i<90; i+=15) {
+                ctx.moveTo(-6, bitY + i + off); ctx.lineTo(6, bitY + i + 10 + off);
+            }
+            ctx.stroke();
+        }
+        
+        if (state.heat > 10) {
+            ctx.fillStyle = `rgba(231, 76, 60, ${state.heat/100})`;
+            ctx.fillRect(-6, bitY, 12, 90);
+        }
+
+        // Subtle alignment guide line from drill tip down to workpiece
+        if (state.running && state.drillY < 55) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(241, 196, 15, 0.35)';
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, bitY + 90);
+            ctx.lineTo(0, 535);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // 8. HANDLE
+        const handleX = 70; const handleY = headY + 100;
+        ctx.save();
+        ctx.translate(handleX, handleY);
+        ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(0,0, 15, 0, Math.PI*2); ctx.fill();
+        
+        const rot = state.drillY * 0.05; 
+        ctx.strokeStyle = '#95a5a6'; ctx.lineWidth = 6;
+        for(let i=0; i<3; i++) {
+            const angle = rot + (i * (Math.PI*2/3));
+            const ax = Math.cos(angle) * 60;
+            const ay = Math.sin(angle) * 60;
+            ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(ax, ay); ctx.stroke();
+            ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(ax, ay, 8, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+
+        // 9. COOLANT NOZZLE
+        ctx.strokeStyle = '#2980b9'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-60, headY + 150); 
+        ctx.quadraticCurveTo(-80, headY + 250, -40, 450); ctx.stroke();
+        ctx.fillStyle = '#f39c12'; ctx.fillRect(-42, 445, 5, 10);
+
+        // 10. PARTICLES
+        state.particles.forEach(p => {
+            ctx.save(); ctx.translate(p.x, p.y);
+            if (p.type === 'chip') {
+                ctx.rotate(p.rot); ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.moveTo(-3,-3); ctx.lineTo(3,0); ctx.lineTo(-3,3); ctx.fill();
+            } else {
+                ctx.fillStyle = p.color; ctx.globalAlpha = p.life;
+                ctx.beginPath(); ctx.arc(0,0, p.size, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.restore();
+        });
+    }
+
+    function loop() {
+        // We always draw even if not running to keep screen updated
+        update();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    // Start
+    window.onload = () => {
+        resize();
+        draw(); // Render the machine immediately behind the start screen
+    };
+
+</script>
+</body>
+</html>
