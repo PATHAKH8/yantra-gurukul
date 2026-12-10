@@ -37,7 +37,7 @@ ol{margin:6px 0 0;padding-left:20px}
 <div class="card"><h2>Recently changed pages</h2><div id="recent"><p class="note">Loading…</p></div></div>
 <div class="card"><h2>All pages</h2><div id="all"><p class="note">Loading…</p></div></div>
 <div class="card"><h2>Settings</h2>
-<p class="note">Your Search Console property. Use <b>sc-domain:tlpathakgroup.com</b> if the whole domain is added (recommended), or the full address like <b>https://gurukul.tlpathakgroup.com/</b>.</p>
+<p class="note">Your Search Console property. Already set to <b>https://gurukul.tlpathakgroup.com/</b> (your verified property). If you later add the whole domain, use <b>sc-domain:tlpathakgroup.com</b>.</p>
 <input id="prop" aria-label="Search Console property"></div>
 </main>
 <script>
@@ -45,7 +45,7 @@ ol{margin:6px 0 0;padding-left:20px}
 const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{const v=localStorage.getItem('ygidx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem('ygidx_'+k,JSON.stringify(v))}catch(e){}};
-let prop=get('prop','sc-domain:tlpathakgroup.com'),done=get('done',{});
+let prop=get('prop','https://gurukul.tlpathakgroup.com/'),done=get('done',{});
 const insp=u=>`https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(prop)}&id=${encodeURIComponent(u)}`;
 const short=u=>u.replace(/^https?:\/\/[^/]+/,'')||'/';
 function links(){$('gsc').href=`https://search.google.com/search-console?resource_id=${encodeURIComponent(prop)}`;$('smap').href=`https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(prop)}`}
@@ -60,7 +60,7 @@ async function load(){
   $('all').innerHTML=items.map(i=>row(i.u,'Last changed '+i.d)).join('')}
  catch(e){$('all').innerHTML='<p class="note">Could not read the sitemap.</p>'}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;done[a.dataset.k]=Date.now();set('done',done);setTimeout(()=>{document.querySelectorAll(`.row[data-u="${CSS.escape(a.dataset.k)}"]`).forEach(r=>{r.classList.add('done');r.querySelector('a').textContent='Asked ✓'})},300)});
-$('prop').addEventListener('change',e=>{prop=e.target.value.trim()||'sc-domain:tlpathakgroup.com';set('prop',prop);load()});
+$('prop').addEventListener('change',e=>{prop=e.target.value.trim()||'https://gurukul.tlpathakgroup.com/';set('prop',prop);load()});
 load();
 </script>
 </body>
